@@ -1,7 +1,8 @@
 # Benchmark suites
 
-> Status: **v0.1.0** as of 2026-11-26. Three template declarations ship; none
-> has a threshold, and none has been run against a recorded or hardware
+> Status: **v0.1.0** as of 2026-11-30. Three template declarations and one
+> pre-registered M2 suite ship. The templates have no thresholds; the M2 suite
+> has one and no dataset yet. None has been run against a recorded or hardware
 > dataset.
 
 ## Shipped declarations
@@ -11,10 +12,16 @@
 | `suites/template-position-accuracy.yaml` | `position_error` | L4 | `recorded` | none |
 | `suites/template-scalar-latency.yaml` | `scalar` | L4 | `recorded` | none |
 | `suites/template-success-rate.yaml` | `success_rate` | L3 | `mock` | none |
+| `suites/m2-action-error-v2.yaml` | `scalar` | L4 | `recorded` | first-step action MAE ≤1° |
 
 A template with zero thresholds produces an `inconclusive`, informational
 report. That is intentional: a threshold must be registered before the data is
 collected and must cite its source.
+
+`m2-action-error-v2` is the first non-template suite. Its first-step
+action-MAE threshold is pre-registered from the `jcheng-learning` M2 v2
+protocol (`docs/m2/EVAL-v2.md` there); no dataset or report exists yet. Do not
+run it against the 2026-11-30 learning samples, and do not reuse `ep_0050`.
 
 The loader rejects `L4` with synthetic/mock data and `L5` with anything other
 than `data_source: hardware`.

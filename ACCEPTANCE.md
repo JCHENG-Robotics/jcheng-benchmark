@@ -20,7 +20,7 @@
 | Unit and CLI tests | `python3 -m pytest -q` | L1 | pass (61 tests, 2026-11-30; 50 at the first snapshot) | `tests/`; `tools/live/tests/` |
 | Synthetic self-test | `jcheng-benchmark run --spec tests/fixtures/synthetic/suite.yaml ...` | L2 | pass (synthetic data only) | `tests/fixtures/synthetic/`; gate output |
 | Live-probe confinement | `python3 -m pytest -q tests/test_live_probe_boundary.py` | L0 | pass (local, 2026-11-26) | `tests/test_live_probe_boundary.py`; `tools/live/` |
-| Recorded-data replay | `jcheng-benchmark run ...` with a recorded dataset | L4 | not run | No dataset ships |
+| Recorded-data replay | `jcheng-benchmark run ...` with a recorded dataset | L4 | not run | No dataset ships; `m2-action-error-v2` is pre-registered but unrun |
 | Hardware suite benchmark | — | L5 | not applicable (no suite) | The migrated probe snapshot is not a suite result; see below |
 
 ## 2. Verified claims

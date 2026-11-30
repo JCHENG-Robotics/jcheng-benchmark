@@ -153,7 +153,7 @@ means "the declared gate passed for the declared data source"; it does not mean
 | Current suite (harness + quarantined probe tests) | 61 tests pass (L0/L1, 2026-11-30) | `tests/`; `tools/live/tests/`; gate |
 | Position, scalar and success metrics compute the declared aggregates | Partially verified (synthetic) | `tests/test_stats.py`, `tests/test_runner.py` |
 | A report records level, data source, operator, host and both SHA-256 hashes | Partially verified (synthetic) | `tests/test_reports.py`, synthetic self-test in the gate |
-| A recorded-data replay suite has been run | Unverified | No dataset ships; M2 is not started |
+| A recorded-data replay suite has been run | Unverified (suite pre-registered; no dataset/report yet) | `benchmarks/suites/m2-action-error-v2.yaml` |
 | A hardware benchmark has been run | Unverified | No hardware access by design |
 | Host/DDS snapshot measured read-only | Verified (hardware, read-only; 2026-11-17) | [`evidence/host_benchmark_20261117_session4/`](evidence/host_benchmark_20261117_session4/README.md); migrated, not re-run here |
 
