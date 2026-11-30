@@ -1,7 +1,8 @@
 # jcheng-benchmark roadmap
 
-> Status: **v0.1.0** as of 2026-11-26. The offline harness and its protocol are
-> in place; no suite has run. A 2026-11-17 read-only host/DDS snapshot was
+> Status: **v0.1.0** as of 2026-11-30. The offline harness and its protocol are
+> in place; no suite has run. CI targets Python 3.12 only on the Jazzy/Ubuntu
+> 24.04 toolchain (2026-11-28). A 2026-11-17 read-only host/DDS snapshot was
 > migrated with its quarantined probe from the frozen baseline.
 
 ## Current state
@@ -12,6 +13,7 @@
 | Offline suite, metric and report runner | Complete (2026-11-26) | `src/jcheng_benchmark/`; `tests/` |
 | Benchmark protocol v1 | Complete (2026-11-26) | `docs/BENCHMARK_PROTOCOL.md` |
 | Synthetic self-test of the harness | Complete (2026-11-26, synthetic only) | `tests/fixtures/synthetic/`; gate |
+| CI toolchain (Python 3.12, Jazzy/Ubuntu 24.04) | Complete (2026-11-28) | `.github/workflows/ci.yml` |
 | Baseline host/DDS live probe | Complete (migrated 2026-11-26; measured 2026-11-17) | `tools/live/`; `evidence/host_benchmark_20261117_session4/` |
 | Recorded-data replay benchmark | Not started | No dataset ships |
 | Hardware benchmark | Not started | No hardware access by design |
@@ -54,11 +56,12 @@
 
 ## Dependencies
 
-- `jcheng-interfaces` v0.1.0 is the ecosystem contract source, but this
+- `jcheng-interfaces` v0.3.0 is the ecosystem contract source, but this
   repository **consumes no contract** and defines none outside itself. A future
   report contract must be promoted there, not here.
-- Python 3.10+ and PyYAML 6.x. No ROS distribution is required for the harness;
-  the quarantined probe is the only component that uses one.
+- Python 3.10+ (`requires-python >=3.10`) and PyYAML 6.x. CI targets 3.12 only;
+  the harness needs no ROS distribution, and the quarantined probe is the only
+  component that uses one.
 - Recorded datasets remain outside the repository; the report records their
   SHA-256.
 - Any future hardware capture needs separate, explicit operator authorization

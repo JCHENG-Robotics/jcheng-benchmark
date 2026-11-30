@@ -11,7 +11,8 @@ probe under [`tools/live/`](tools/live/README.md) is the only live path; it is
 not installed, not imported by the harness and produces raw snapshots rather
 than benchmark reports.
 
-> Status: **Experimental** as of 2026-11-26. Version 0.1.0. No benchmark
+> Status: **Experimental** as of 2026-11-30. Version 0.1.0. CI targets Python
+> 3.12 only on the Jazzy/Ubuntu 24.04 toolchain (2026-11-28). No benchmark
 > dataset or suite result ships with the repository; the harness is exercised
 > only by synthetic self-tests, so no accuracy, latency or hardware claim is
 > made. One read-only host/DDS snapshot (2026-11-17) was migrated with its
@@ -105,7 +106,9 @@ See [`tools/live/README.md`](tools/live/README.md) for safety and usage, and
 
 ## Requirements
 
-- Python 3.10 or newer (the host runs 3.12; CI covers 3.10 and 3.12).
+- Python 3.10 or newer is supported by the package (`requires-python >=3.10`).
+  CI targets **Python 3.12 only**, matching the Jazzy/Ubuntu 24.04 default
+  toolchain (2026-11-28); the local gate passes on Python 3.12.
 - `PyYAML` 6.x at runtime; `pytest` 7.4+ for tests.
 - No ROS distribution, no DDS middleware, no camera, serial, CAN or GPIO
   device, and no robot access for the harness. The quarantined probe may use a
@@ -147,6 +150,7 @@ means "the declared gate passed for the declared data source"; it does not mean
 | Claim | Status | Evidence |
 |---|---|---|
 | Suite, sample and threshold validation rejects malformed input | Partially verified (synthetic) | `tests/test_runner.py`, `tests/test_cli.py` |
+| Current suite (harness + quarantined probe tests) | 61 tests pass (L0/L1, 2026-11-30) | `tests/`; `tools/live/tests/`; gate |
 | Position, scalar and success metrics compute the declared aggregates | Partially verified (synthetic) | `tests/test_stats.py`, `tests/test_runner.py` |
 | A report records level, data source, operator, host and both SHA-256 hashes | Partially verified (synthetic) | `tests/test_reports.py`, synthetic self-test in the gate |
 | A recorded-data replay suite has been run | Unverified | No dataset ships; M2 is not started |
