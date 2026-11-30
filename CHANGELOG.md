@@ -8,6 +8,9 @@ All notable changes to this project are documented here. Format based on
 
 ### Changed
 
+- Documentation sync (2026-11-30): README, ROADMAP and ACCEPTANCE record the
+  Python 3.12-only CI target (Jazzy/Ubuntu 24.04) and the current 61-test
+  suite. No code or evidence change.
 - CI targets Python 3.12 only, matching the Jazzy/Ubuntu 24.04 default
   toolchain.
 

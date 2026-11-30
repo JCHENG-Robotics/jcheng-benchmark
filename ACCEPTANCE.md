@@ -1,6 +1,7 @@
 # Acceptance report — jcheng-benchmark
 
-> Status: **inconclusive** as of 2026-11-26 for v0.1.0.
+> Status: **inconclusive** as of 2026-11-30 for v0.1.0, CI on Python 3.12
+> (Jazzy/Ubuntu 24.04 toolchain, 2026-11-28).
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: the offline benchmark harness, its protocol, the repository gate and
 > the quarantined live probe migrated from the baseline.
@@ -16,7 +17,7 @@
 |---|---|---|---|---|
 | Repository structure and boundary | `bash scripts/check_repo_gate.sh` | L0 | pass (local, 2026-11-26) | `scripts/check_repo_gate.sh` |
 | Shipped suite validation | `jcheng-benchmark validate --spec benchmarks/suites/*.yaml` | L0 | pass | `benchmarks/suites/` |
-| Unit and CLI tests | `python3 -m pytest -q` | L1 | pass (50 tests) | `tests/` |
+| Unit and CLI tests | `python3 -m pytest -q` | L1 | pass (61 tests, 2026-11-30; 50 at the first snapshot) | `tests/`; `tools/live/tests/` |
 | Synthetic self-test | `jcheng-benchmark run --spec tests/fixtures/synthetic/suite.yaml ...` | L2 | pass (synthetic data only) | `tests/fixtures/synthetic/`; gate output |
 | Live-probe confinement | `python3 -m pytest -q tests/test_live_probe_boundary.py` | L0 | pass (local, 2026-11-26) | `tests/test_live_probe_boundary.py`; `tools/live/` |
 | Recorded-data replay | `jcheng-benchmark run ...` with a recorded dataset | L4 | not run | No dataset ships |
@@ -45,6 +46,7 @@
 | Live read-only acquisition | Out of scope for v0.1; M4 | No dataset-producing live data path exists |
 | Report-schema compatibility with another repository | Repo-local v1 only | A future consumer may need a promoted contract |
 | Long-run or large-dataset behaviour | Only small synthetic fixtures were run | Memory and runtime at production scale are unknown |
+| CI Python 3.12 target | The workflow targets 3.12 only (2026-11-28); the local 2026-11-30 run used the same interpreter, but CI itself was not re-observed here | A 3.10-only consumer is no longer covered by CI |
 
 ## 4. Limitations
 
@@ -66,7 +68,7 @@
 
 | Role | Name | Date |
 |---|---|---|
-| Operator | JerichoCheng | 2026-11-26 |
+| Operator | JerichoCheng | 2026-11-30 |
 | Reviewer | pending | — |
 
 ## 6. Machine-readable report
