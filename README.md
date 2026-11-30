@@ -13,7 +13,8 @@ than benchmark reports.
 
 > Status: **Experimental** as of 2026-11-30. Version 0.1.0. CI targets Python
 > 3.12 only on the Jazzy/Ubuntu 24.04 toolchain (2026-11-28). No benchmark
-> dataset or suite result ships with the repository; the harness is exercised
+> dataset or suite result ships with the repository; the `m2-action-error-v2`
+> suite is pre-registered but unrun, and the harness is exercised
 > only by synthetic self-tests, so no accuracy, latency or hardware claim is
 > made. One read-only host/DDS snapshot (2026-11-17) was migrated with its
 > probe from the frozen `jcheng-manipulation` baseline; it is not a suite
