@@ -16,6 +16,10 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Pre-registered `m2-action-error-v2` (L4, recorded): a first-step action-MAE
+  threshold of ≤1° for the next PiPER X holdout, with the source in
+  `limitations`. No dataset or report ships; do not run it against the
+  2026-11-30 learning samples.
 - Migrated the read-only host/DDS probe from the frozen `jcheng-manipulation`
   v1.0.0 baseline (`a08b8b6`): `tools/live/host_benchmark.py`,
   `tools/live/run_benchmark.sh` and their tests. The probe is quarantined: not
