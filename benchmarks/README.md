@@ -13,6 +13,7 @@
 | `suites/template-scalar-latency.yaml` | `scalar` | L4 | `recorded` | none |
 | `suites/template-success-rate.yaml` | `success_rate` | L3 | `mock` | none |
 | `suites/m2-action-error-v2.yaml` | `scalar` | L4 | `recorded` | first-step action MAE ≤1° |
+| `suites/k27-action-error-v1.yaml` | `scalar` | L4 | `recorded` | none (proposal; no data ships) |
 
 A template with zero thresholds produces an `inconclusive`, informational
 report. That is intentional: a threshold must be registered before the data is
