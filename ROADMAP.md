@@ -1,8 +1,10 @@
 # jcheng-benchmark roadmap
 
 > Status: **v0.2.0 release candidate** as of 2026-12-03. The offline harness and its protocol are
-> in place; no suite has run. CI targets Python 3.12 only on the Jazzy/Ubuntu
-> 24.04 toolchain (2026-11-28). A 2026-11-17 read-only host/DDS snapshot was
+> in place; no suite has run. `m2-action-error-v2` is pre-registered and
+> `k27-action-error-v1` is proposed without a threshold. CI targets Python 3.12
+> only on the Jazzy/Ubuntu 24.04 toolchain (2026-11-28). A 2026-11-17 read-only
+> host/DDS snapshot was
 > migrated with its quarantined probe from the frozen baseline.
 
 ## Current state
@@ -16,6 +18,7 @@
 | CI toolchain (Python 3.12, Jazzy/Ubuntu 24.04) | Complete (2026-11-28) | `.github/workflows/ci.yml` |
 | Baseline host/DDS live probe | Complete (migrated 2026-11-26; measured 2026-11-17) | `tools/live/`; `evidence/host_benchmark_20261117_session4/` |
 | Recorded-data replay benchmark | In progress (2026-11-30): `m2-action-error-v2` pre-registered; dataset/report pending | `benchmarks/suites/m2-action-error-v2.yaml` |
+| K27 cross-session action-error suite | Proposed (2026-12-02), unrun; session-held-out 0813/0814/0815/0817→0818→0826; command-target only, no threshold | `benchmarks/suites/k27-action-error-v1.yaml` |
 | Hardware benchmark | Not started | No hardware access by design |
 | Cross-repository report contract | Not started | Repo-local v1 only |
 

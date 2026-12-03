@@ -14,7 +14,8 @@ than benchmark reports.
 > Status: **Experimental** as of 2026-12-03. Version 0.2.0 release candidate. CI targets Python
 > 3.12 only on the Jazzy/Ubuntu 24.04 toolchain (2026-11-28). No benchmark
 > dataset or suite result ships with the repository; the `m2-action-error-v2`
-> suite is pre-registered but unrun, and the harness is exercised
+> and `k27-action-error-v1` suites are declared but unrun (K27 is proposed with
+> no threshold), and the harness is exercised
 > only by synthetic self-tests, so no accuracy, latency or hardware claim is
 > made. One read-only host/DDS snapshot (2026-11-17) was migrated with its
 > probe from the frozen `jcheng-manipulation` baseline; it is not a suite
@@ -151,10 +152,11 @@ means "the declared gate passed for the declared data source"; it does not mean
 | Claim | Status | Evidence |
 |---|---|---|
 | Suite, sample and threshold validation rejects malformed input | Partially verified (synthetic) | `tests/test_runner.py`, `tests/test_cli.py` |
-| Current suite (harness + quarantined probe tests) | 61 tests pass (L0/L1, 2026-11-30) | `tests/`; `tools/live/tests/`; gate |
+| Current suite (harness + quarantined probe tests) | 61 tests pass (L0/L1, 2026-12-03) | `tests/`; `tools/live/tests/`; gate |
 | Position, scalar and success metrics compute the declared aggregates | Partially verified (synthetic) | `tests/test_stats.py`, `tests/test_runner.py` |
 | A report records level, data source, operator, host and both SHA-256 hashes | Partially verified (synthetic) | `tests/test_reports.py`, synthetic self-test in the gate |
-| A recorded-data replay suite has been run | Unverified (suite pre-registered; no dataset/report yet) | `benchmarks/suites/m2-action-error-v2.yaml` |
+| A recorded-data replay suite has been run | Unverified (suites declared; no dataset/report yet) | `benchmarks/suites/m2-action-error-v2.yaml`; `benchmarks/suites/k27-action-error-v1.yaml` |
+| K27 cross-session suite is proposed without a threshold | Proposed, unrun (2026-12-02) | `benchmarks/suites/k27-action-error-v1.yaml`; split 0813/0814/0815/0817→0818→0826; command-target only |
 | A hardware benchmark has been run | Unverified | No hardware access by design |
 | Host/DDS snapshot measured read-only | Verified (hardware, read-only; 2026-11-17) | [`evidence/host_benchmark_20261117_session4/`](evidence/host_benchmark_20261117_session4/README.md); migrated, not re-run here |
 
