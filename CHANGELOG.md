@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-03
+
 ### Changed
 
 - Documentation sync (2026-11-30): README, ROADMAP and ACCEPTANCE record the

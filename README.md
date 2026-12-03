@@ -11,7 +11,7 @@ probe under [`tools/live/`](tools/live/README.md) is the only live path; it is
 not installed, not imported by the harness and produces raw snapshots rather
 than benchmark reports.
 
-> Status: **Experimental** as of 2026-11-30. Version 0.1.0. CI targets Python
+> Status: **Experimental** as of 2026-12-03. Version 0.2.0 release candidate. CI targets Python
 > 3.12 only on the Jazzy/Ubuntu 24.04 toolchain (2026-11-28). No benchmark
 > dataset or suite result ships with the repository; the `m2-action-error-v2`
 > suite is pre-registered but unrun, and the harness is exercised

@@ -3,7 +3,7 @@
 # datasets, is not imported by any runtime repository and has no hardware path
 # (JCHENG-Robotics/.github docs/repo-taxonomy.md, layer BENCH).
 name: jcheng-benchmark
-version: 0.1.0
+version: 0.2.0
 layer: bench
 status: experimental
 

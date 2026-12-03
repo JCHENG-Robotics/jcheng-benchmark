@@ -1,6 +1,7 @@
 # Acceptance report — jcheng-benchmark
 
-> Status: **inconclusive** as of 2026-11-30 for v0.1.0, CI on Python 3.12
+> Status: **inconclusive** as of 2026-11-30 for the v0.1.0 evidence set;
+> v0.2.0 reuses it. CI on Python 3.12
 > (Jazzy/Ubuntu 24.04 toolchain, 2026-11-28).
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: the offline benchmark harness, its protocol, the repository gate and
