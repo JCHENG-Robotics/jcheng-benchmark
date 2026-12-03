@@ -5,4 +5,4 @@ suite and a recorded JSONL dataset, computes the declared metrics and writes a
 provenance-labelled report.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

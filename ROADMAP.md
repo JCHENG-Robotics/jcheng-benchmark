@@ -1,6 +1,6 @@
 # jcheng-benchmark roadmap
 
-> Status: **v0.1.0** as of 2026-11-30. The offline harness and its protocol are
+> Status: **v0.2.0 release candidate** as of 2026-12-03. The offline harness and its protocol are
 > in place; no suite has run. CI targets Python 3.12 only on the Jazzy/Ubuntu
 > 24.04 toolchain (2026-11-28). A 2026-11-17 read-only host/DDS snapshot was
 > migrated with its quarantined probe from the frozen baseline.

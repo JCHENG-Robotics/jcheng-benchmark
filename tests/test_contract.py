@@ -40,7 +40,7 @@ def test_version_matches_package_and_manifest() -> None:
     manifest = yaml.safe_load(
         (ROOT / "capability.yaml").read_text(encoding="utf-8")
     )
-    assert version == __version__ == manifest["version"] == "0.1.0"
+    assert version == __version__ == manifest["version"] == "0.2.0"
 
 
 def test_capability_manifest_is_offline_and_read_only() -> None:
