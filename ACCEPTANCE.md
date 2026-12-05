@@ -1,6 +1,6 @@
 # Acceptance report — jcheng-benchmark
 
-> Status: **inconclusive** as of 2026-12-03 for the v0.1.0 evidence set;
+> Status: **inconclusive** as of 2026-12-06 for the v0.1.0 evidence set;
 > v0.2.0 reuses it. CI on Python 3.12
 > (Jazzy/Ubuntu 24.04 toolchain, 2026-11-28).
 > Operator: JerichoCheng. Reviewer: pending.
@@ -19,8 +19,9 @@
 |---|---|---|---|---|
 | Repository structure and boundary | `bash scripts/check_repo_gate.sh` | L0 | pass (local, 2026-11-26) | `scripts/check_repo_gate.sh` |
 | Shipped suite validation | `jcheng-benchmark validate --spec benchmarks/suites/*.yaml` | L0 | pass | `benchmarks/suites/` |
-| Unit and CLI tests | `python3 -m pytest -q` | L1 | pass (61 tests, 2026-12-03; 50 at the first snapshot) | `tests/`; `tools/live/tests/` |
+| Unit and CLI tests | `python3 -m pytest -q` | L1 | pass (62 tests, 2026-12-06; 50 at the first snapshot) | `tests/`; `tools/live/tests/` |
 | Declared suites validate | `jcheng-benchmark validate --spec benchmarks/suites/*.yaml` | L0 | pass (`m2-action-error-v2`, `k27-action-error-v1`) | `benchmarks/suites/` |
+| Physical-unit guard | `python3 -m pytest -q tests/test_runner.py` | L1 | pass — `rad`/`m` without `source_unit` rejected; mismatch rejected; reports echo it; legacy m2 is `legacy_mixed` and refused at run | `src/jcheng_benchmark/model.py`; `src/jcheng_benchmark/runner.py`; `tests/test_runner.py` |
 | Synthetic self-test | `jcheng-benchmark run --spec tests/fixtures/synthetic/suite.yaml ...` | L2 | pass (synthetic data only) | `tests/fixtures/synthetic/`; gate output |
 | Live-probe confinement | `python3 -m pytest -q tests/test_live_probe_boundary.py` | L0 | pass (local, 2026-11-26) | `tests/test_live_probe_boundary.py`; `tools/live/` |
 | Recorded-data replay | `jcheng-benchmark run ...` with a recorded dataset | L4 | not run | No dataset ships; `m2-action-error-v2` is pre-registered but unrun |
@@ -34,6 +35,7 @@
 | Position error, scalar aggregates and success rate are computed as declared | L1 | `tests/test_stats.py`, `tests/test_runner.py` |
 | L4 requires a recorded/hardware source and L5 requires hardware data | L1 | `tests/test_runner.py` |
 | A report records level, data source, operator, host, suite hash and dataset hash | L1–L2 | `tests/test_reports.py`, `tests/test_cli.py` |
+| Physical-unit scalar metrics require a matching `source_unit` and echo it in the report | L1 | `tests/test_runner.py`; `src/jcheng_benchmark/model.py` |
 | The harness has no ROS, DDS, device, subprocess or network path | L0 | `tests/test_no_hardware.py`; `capability.yaml` |
 | The quarantined live probe has no publisher, device, container-restart or motion path, and `src/` never references it | L0 | `tests/test_live_probe_boundary.py` |
 | A host/DDS snapshot was measured read-only on 2026-11-17 | L5 (read-only snapshot, not a suite) | `evidence/host_benchmark_20261117_session4/`; migrated, not re-run here |

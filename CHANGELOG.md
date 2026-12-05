@@ -6,6 +6,17 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+### Changed
+
+- `source_unit` is required for `rad`/`m` scalar metrics (2026-12-05): the
+  loader rejects a physical unit without a matching `source_unit`, and a
+  mismatch between `unit` and `source_unit` is rejected so a metre/radian
+  source cannot be thresholded. Reports echo `source_unit`.
+  `k27-action-error-v1` declares its radian `source_unit`. The frozen
+  `m2-action-error-v2` keeps its bytes, loads as `legacy_mixed` and is refused
+  at run time (unresolved metric debt) until a unit-consistent suite replaces
+  it. Tests: `tests/test_runner.py`.
+
 ## [0.2.0] — 2026-12-03
 
 ### Changed
