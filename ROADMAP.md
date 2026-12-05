@@ -1,11 +1,13 @@
 # jcheng-benchmark roadmap
 
-> Status: **v0.2.0 release candidate** as of 2026-12-03. The offline harness and its protocol are
+> Status: **v0.2.0 release candidate** as of 2026-12-06. The offline harness and its protocol are
 > in place; no suite has run. `m2-action-error-v2` is pre-registered and
 > `k27-action-error-v1` is proposed without a threshold. CI targets Python 3.12
 > only on the Jazzy/Ubuntu 24.04 toolchain (2026-11-28). A 2026-11-17 read-only
 > host/DDS snapshot was
-> migrated with its quarantined probe from the frozen baseline.
+> migrated with its quarantined probe from the frozen baseline. On 2026-12-05
+> physical-unit (`rad`/`m`) metrics require a matching `source_unit`; the legacy
+> m2 suite is frozen as `legacy_mixed` and refused at run time.
 
 ## Current state
 
@@ -18,7 +20,8 @@
 | CI toolchain (Python 3.12, Jazzy/Ubuntu 24.04) | Complete (2026-11-28) | `.github/workflows/ci.yml` |
 | Baseline host/DDS live probe | Complete (migrated 2026-11-26; measured 2026-11-17) | `tools/live/`; `evidence/host_benchmark_20261117_session4/` |
 | Recorded-data replay benchmark | In progress (2026-11-30): `m2-action-error-v2` pre-registered; dataset/report pending | `benchmarks/suites/m2-action-error-v2.yaml` |
-| K27 cross-session action-error suite | Proposed (2026-12-02), unrun; session-held-out 0813/0814/0815/0817→0818→0826; command-target only, no threshold | `benchmarks/suites/k27-action-error-v1.yaml` |
+| K27 cross-session action-error suite | Proposed (2026-12-02), unrun; session-held-out 0813/0814/0815/0817→0818→0826; command-target only, no threshold; declares radian `source_unit` | `benchmarks/suites/k27-action-error-v1.yaml` |
+| Physical-unit metric guard | Complete, offline (2026-12-05): `rad`/`m` metrics require a matching `source_unit`; mismatch rejected; reports echo it; legacy m2 is `legacy_mixed` and refused at run time | `src/jcheng_benchmark/model.py`; `src/jcheng_benchmark/runner.py`; `tests/test_runner.py` |
 | Hardware benchmark | Not started | No hardware access by design |
 | Cross-repository report contract | Not started | Repo-local v1 only |
 
