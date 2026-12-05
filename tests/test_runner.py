@@ -333,3 +333,52 @@ def test_unknown_operator_is_flagged(tmp_path: Path) -> None:
     spec = make_suite(tmp_path)
     report = run_suite(spec, write_samples(tmp_path, position_rows()))
     assert any("not suitable as evidence" in item for item in report["limitations"])
+
+
+def test_scalar_source_unit_must_match_metric_unit(tmp_path: Path) -> None:
+    with pytest.raises(BenchmarkError, match="source_unit"):
+        make_suite(
+            tmp_path,
+            metrics=[
+                {
+                    "id": "joint_mae",
+                    "kind": "scalar",
+                    "unit": "rad",
+                    "source": "joint_mae_rad",
+                    "aggregate": "mean",
+                }
+            ],
+            thresholds=[],
+        )
+
+    spec = make_suite(
+        tmp_path,
+        metrics=[
+            {
+                "id": "joint_mae",
+                "kind": "scalar",
+                "unit": "rad",
+                "source": "joint_mae_rad",
+                "aggregate": "mean",
+                "source_unit": "rad",
+            }
+        ],
+        thresholds=[],
+    )
+    assert spec.metrics[0].source_unit == "rad"
+
+    with pytest.raises(BenchmarkError, match="source_unit"):
+        make_suite(
+            tmp_path,
+            metrics=[
+                {
+                    "id": "joint_mae",
+                    "kind": "scalar",
+                    "unit": "rad",
+                    "source": "joint_mae_rad",
+                    "aggregate": "mean",
+                    "source_unit": "m",
+                }
+            ],
+            thresholds=[],
+        )

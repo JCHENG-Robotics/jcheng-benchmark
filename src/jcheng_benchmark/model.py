@@ -24,6 +24,9 @@ COMPARATORS = ("<=", "<", ">=", ">")
 _SLUG = re.compile(r"^[a-z][a-z0-9_-]*$")
 
 
+LEGACY_MIXED_SUITES = {"m2-action-error-v2"}
+
+
 class BenchmarkError(ValueError):
     """A suite or dataset violates the benchmark contract."""
 
@@ -35,6 +38,8 @@ class MetricSpec:
     unit: str
     source: str | None = None
     aggregate: str | None = None
+    source_unit: str | None = None
+    legacy_mixed: bool = False
 
     @property
     def produced_aggregates(self) -> tuple[str, ...]:
@@ -107,7 +112,7 @@ def _number(value: Any, where: str) -> float:
     return float(value)
 
 
-def _metric(raw: Any, index: int, where: str) -> MetricSpec:
+def _metric(raw: Any, index: int, where: str, *, allow_legacy: bool = False) -> MetricSpec:
     item = _mapping(raw, f"{where}.metrics[{index}]")
     metric_id = _text(item, "id", f"{where}.metrics[{index}]")
     assert metric_id is not None
@@ -129,6 +134,9 @@ def _metric(raw: Any, index: int, where: str) -> MetricSpec:
     )
     aggregate = _text(
         item, "aggregate", f"{where}.metrics[{index}]", required=False, default=None
+    )
+    source_unit = _text(
+        item, "source_unit", f"{where}.metrics[{index}]", required=False, default=None
     )
 
     if kind == "position_error":
@@ -154,12 +162,28 @@ def _metric(raw: Any, index: int, where: str) -> MetricSpec:
             raise BenchmarkError(
                 f"{where}.metrics[{index}].aggregate must be one of {AGGREGATES}"
             )
+        if unit in {"rad", "m"} and source_unit is None:
+            if allow_legacy:
+                return MetricSpec(
+                    id=metric_id, kind=kind, unit=unit, source=source,
+                    aggregate=aggregate, source_unit=None, legacy_mixed=True,
+                )
+            raise BenchmarkError(
+                f"{where}.metrics[{index}] uses physical unit {unit} but declares "
+                "no source_unit; set source_unit so a mixed-unit source cannot bypass the guard"
+            )
+        if source_unit is not None and source_unit != unit:
+            raise BenchmarkError(
+                f"{where}.metrics[{index}] unit {unit} does not match source_unit "
+                f"{source_unit}; a metre/radian mismatch cannot be thresholded"
+            )
         return MetricSpec(
             id=metric_id,
             kind=kind,
             unit=unit,
             source=source,
             aggregate=aggregate,
+            source_unit=source_unit,
         )
 
     # success_rate
@@ -271,7 +295,7 @@ def load_suite(path: str | Path) -> SuiteSpec:
     metrics: list[MetricSpec] = []
     seen: set[str] = set()
     for index, raw_metric in enumerate(raw_metrics):
-        metric = _metric(raw_metric, index, where)
+        metric = _metric(raw_metric, index, where, allow_legacy=suite_id in LEGACY_MIXED_SUITES)
         if metric.id in seen:
             raise BenchmarkError(f"{where}.metrics has duplicate id {metric.id!r}")
         seen.add(metric.id)

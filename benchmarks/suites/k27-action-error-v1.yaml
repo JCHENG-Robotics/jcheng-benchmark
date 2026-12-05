@@ -17,11 +17,13 @@ metrics:
     source: action_mae_rad
     aggregate: mean
     unit: rad
+    source_unit: rad
   - id: continuity
     kind: scalar
     source: continuity_rad_per_step
     aggregate: p95
     unit: rad
+    source_unit: rad
 thresholds: []
 limitations:
   - No threshold is registered. A threshold must cite its source and be fixed
