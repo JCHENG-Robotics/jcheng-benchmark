@@ -8,7 +8,13 @@ import socket
 import sys
 from pathlib import Path
 
-from .adapters import AdapterError, application_samples, simulation_samples, write_jsonl
+from .adapters import (
+    AdapterError,
+    application_samples,
+    evidence_samples,
+    simulation_samples,
+    write_jsonl,
+)
 from .compare import compare_files
 from .model import BenchmarkError, load_suite
 from .report import write_json, write_markdown
@@ -84,7 +90,11 @@ def _parser() -> argparse.ArgumentParser:
     adapt_parser = subparsers.add_parser(
         "adapt", help="convert repository-native records to v2 JSONL samples"
     )
-    adapt_parser.add_argument("--kind", choices=("simulation", "application"), required=True)
+    adapt_parser.add_argument(
+        "--kind",
+        choices=("simulation", "application", "l2", "l3"),
+        required=True,
+    )
     adapt_parser.add_argument("--input", action="append", required=True, help="source record path")
     adapt_parser.add_argument("--out", required=True, help="output JSONL path")
 
@@ -234,6 +244,10 @@ def _adapt(args: argparse.Namespace) -> int:
         samples = []
         for path in args.input:
             samples.extend(simulation_samples(path))
+    elif args.kind in ("l2", "l3"):
+        samples = []
+        for path in args.input:
+            samples.extend(evidence_samples(path, args.kind))
     else:
         samples = application_samples(args.input)
     write_jsonl(samples, args.out)

@@ -1,8 +1,8 @@
 # Evidence storage
 
-> Status: **two harness report bundles and one migrated live snapshot** as of
-> 2026-12-06. Both harness bundles are `inconclusive` by design: no threshold is
-> registered. The replay dataset is recorded data, not hardware.
+> Status: **three harness report bundles and one migrated live snapshot** as of
+> 2026-12-06. The replay bundles are `inconclusive` (no threshold); the SGC E2E
+> bundle passes a pre-registered plumbing gate. None is a hardware result.
 
 ## 1. Directory naming
 
@@ -81,6 +81,9 @@ Reports are append-only:
   `skill-replay-agreement-by-trial-v1`, `sample_unit: trial`, 8 rows in 3
   groups, independent count 3, no threshold, result `inconclusive`. This
   bundle closes H-05.
+- `benchmark_20261206_sgc_e2e/` — `sgc-offline-e2e-v1`, 4 replay records,
+  `classification_match` 1.0, threshold `rate >= 1.0` (plumbing only), `pass`.
+  The scenario's vial/rack conditions are not assessed.
 
 The synthetic fixture under `tests/fixtures/synthetic/` is a harness self-test
 and is not stored here as evidence.
