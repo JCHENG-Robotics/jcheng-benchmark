@@ -1,0 +1,54 @@
+{
+  "dataset": {
+    "path": "../benchmark-data/20261206_skill_replay/samples.jsonl",
+    "samples": 8,
+    "sha256": "c67d1746b90a36b7930beb83539a9ce1ada7d7a4d1cbc68cc5a45d2d72c3a5eb",
+    "trials": 3
+  },
+  "generated_at": "2026-12-06T05:27:02Z",
+  "host": "operator workstation",
+  "limitations": [
+    "This measures replay classification agreement, not a robot success rate.",
+    "The Generation-1 corpus has 12 records; 8 are comparable to the traditional provider and 4 are replay-only (incomparable and excluded).",
+    "A comparable sample is true only when the current provider reproduces the recorded execution, physical outcome and failure code; a replay itself is never counted as a new execution.",
+    "The suite consumes a dataset derived from the jcheng-skills `replay-report.v1` output; the dataset is exported outside this repository.",
+    "No threshold is registered, so the result is informational/inconclusive until a threshold is pre-registered with a cited source.",
+    "Mock records must not be mixed into this dataset; a mock record can only exercise the harness.",
+    "A replay match does not validate a skill on hardware.",
+    "The dataset is an external recording identified by SHA-256; the report does not verify how it was captured.",
+    "A benchmark threshold is a project gate, not a safety certification."
+  ],
+  "metrics": {
+    "classification_match": {
+      "count": 8,
+      "declared_aggregate": "rate",
+      "kind": "success_rate",
+      "rate": 1.0,
+      "source": "classification_match",
+      "unit": "ratio"
+    }
+  },
+  "notes": [
+    "Eight comparable records; three trial groups; informational only"
+  ],
+  "operator": "automated ZCode session",
+  "report_kind": "benchmark-report",
+  "result": "inconclusive",
+  "result_reason": "suite declares no thresholds; the result is informational",
+  "schema_version": 1,
+  "suite": {
+    "data_source": "recorded",
+    "description": "Agreement between a recorded skill outcome and the current traditional offline provider on the jcheng-skills Generation-1 replay corpus. This is a classification-agreement suite, not a physical task-success suite.",
+    "id": "skill-replay-agreement-v1",
+    "level": "L4",
+    "min_samples": 8,
+    "path": "benchmarks/suites/skill-replay-agreement-v1.yaml",
+    "sha256": "6c9e7e9274304697efeef2592ed263d7b064264773ed444f6d4590e3f6a3ac67",
+    "title": "Skill replay classification agreement"
+  },
+  "thresholds": [],
+  "tool": {
+    "name": "jcheng-benchmark",
+    "version": "0.2.0"
+  }
+}

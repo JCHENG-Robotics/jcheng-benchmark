@@ -8,6 +8,11 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Ran `skill-replay-agreement-v1` on 8 comparable Generation-1 replay records:
+  8/8 classification match across 3 trial groups, result `inconclusive`
+  because no threshold is registered. The dataset is outside the repository;
+  the report is `evidence/benchmark_20261206_skill_replay/`. The samples are
+  correlated, not 8 independent trials.
 - OCU Generation-1 unified protocol v2 (2026-12-06): additive
   `jcheng.benchmark.suite.v2` and `jcheng.benchmark.run.v2` with a run manifest
   (repository SHA, dataset fingerprint, configuration hash, backend, seed,
@@ -17,27 +22,12 @@ All notable changes to this project are documented here. Format based on
   runner are unchanged. Adds four OCU suites and the
   `evidence/20261206_ocu_unified/` run bundles. See
   `docs/UNIFIED_PROTOCOL.md`.
-
-### Changed
-
-- `source_unit` is required for `rad`/`m` scalar metrics (2026-12-05): the
-  loader rejects a physical unit without a matching `source_unit`, and a
-  mismatch between `unit` and `source_unit` is rejected so a metre/radian
-  source cannot be thresholded. Reports echo `source_unit`.
-  `k27-action-error-v1` declares its radian `source_unit`. The frozen
-  `m2-action-error-v2` keeps its bytes, loads as `legacy_mixed` and is refused
-  at run time (unresolved metric debt) until a unit-consistent suite replaces
-  it. Tests: `tests/test_runner.py`.
+- `benchmarks/suites/skill-replay-agreement-v1.yaml`: an L4 `recorded`
+  classification-agreement suite for the `jcheng-skills` Generation-1 replay
+  report. It measures replay agreement, not a physical success rate; no
+  threshold is registered.
 
 ## [0.2.0] — 2026-12-03
-
-### Changed
-
-- Documentation sync (2026-11-30): README, ROADMAP and ACCEPTANCE record the
-  Python 3.12-only CI target (Jazzy/Ubuntu 24.04) and the current 61-test
-  suite. No code or evidence change.
-- CI targets Python 3.12 only, matching the Jazzy/Ubuntu 24.04 default
-  toolchain.
 
 ### Added
 
@@ -61,6 +51,22 @@ All notable changes to this project are documented here. Format based on
 - `scripts/check_repo_gate.sh` now checks the probe's shell/Python syntax, its
   confinement and its documentation; `pytest` also collects
   `tools/live/tests`.
+
+### Changed
+
+- `source_unit` is required for `rad`/`m` scalar metrics (2026-12-05): the
+  loader rejects a physical unit without a matching `source_unit`, and a
+  mismatch between `unit` and `source_unit` is rejected so a metre/radian
+  source cannot be thresholded. Reports echo `source_unit`.
+  `k27-action-error-v1` declares its radian `source_unit`. The frozen
+  `m2-action-error-v2` keeps its bytes, loads as `legacy_mixed` and is refused
+  at run time (unresolved metric debt) until a unit-consistent suite replaces
+  it. Tests: `tests/test_runner.py`.
+- Documentation sync (2026-11-30): README, ROADMAP and ACCEPTANCE record the
+  Python 3.12-only CI target (Jazzy/Ubuntu 24.04) and the current 61-test
+  suite. No code or evidence change.
+- CI targets Python 3.12 only, matching the Jazzy/Ubuntu 24.04 default
+  toolchain.
 
 ## [0.1.0] — 2026-11-26
 
