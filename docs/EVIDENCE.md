@@ -1,7 +1,8 @@
 # Evidence storage
 
-> Status: **v0.1.0 plus one migrated live snapshot** as of 2026-11-26. No
-> `benchmark-report` v1 result has been recorded.
+> Status: **three harness report bundles and one migrated live snapshot** as of
+> 2026-12-06. The replay bundles are `inconclusive` (no threshold); the SGC E2E
+> bundle passes a pre-registered plumbing gate. None is a hardware result.
 
 ## 1. Directory naming
 
@@ -69,14 +70,17 @@ Reports are append-only:
 
 ## 6. Current contents
 
-- `host_benchmark_20261117_session4/` — the only evidence bundle; a read-only
-  host/DDS snapshot migrated on 2026-11-26 from the frozen
-  `jcheng-manipulation` baseline. It is not a harness report and no suite
-  threshold was evaluated.
+- `host_benchmark_20261117_session4/` — a read-only host/DDS snapshot migrated
+  on 2026-11-26 from the frozen `jcheng-manipulation` baseline. It is not a
+  harness report and no suite threshold was evaluated.
+- `benchmark_20261206_skill_replay/` — `skill-replay-agreement-v1`, 8 rows,
+  3 trials, no threshold, `inconclusive`; the rows are correlated.
+- `benchmark_20261206_sgc_e2e/` — `sgc-offline-e2e-v1`, 4 replay records,
+  `classification_match` 1.0, threshold `rate >= 1.0` (plumbing only), `pass`.
+  The scenario's vial/rack conditions are not assessed.
 
-`v0.1.0` has no recorded dataset and no harness benchmark result. The synthetic
-fixture under `tests/fixtures/synthetic/` is a harness self-test and is not
-stored here as evidence.
+The synthetic fixture under `tests/fixtures/synthetic/` is a harness self-test
+and is not stored here as evidence.
 
 ## 7. Migrated live-probe snapshots
 

@@ -14,6 +14,12 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `sgc-offline-e2e-v1` (2026-12-06): an L4 recorded suite for the
+  scenario→applications→skills replay chain. Four historical records preserve
+  their classification (2 succeeded, 2 failed) and all four pass the candidate
+  consumer rules; the pre-registered `rate >= 1.0` is a plumbing gate, not a
+  reagent-transfer success rate. The scenario's vial/rack conditions are not
+  assessed. Report: `evidence/benchmark_20261206_sgc_e2e/`.
 - Ran `skill-replay-agreement-v1` on 8 comparable Generation-1 replay records:
   8/8 classification match across 3 trial groups, result `inconclusive`
   because no threshold is registered. The dataset is outside the repository;
