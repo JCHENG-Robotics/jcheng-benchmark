@@ -1,0 +1,35 @@
+schema_version: 1
+suite: k27-action-error-v1
+title: K27 cross-session action prediction
+level: L4
+data_source: recorded
+description: >-
+  Replay suite for the legacy K27 16-D teleop command target. Train on the
+  0813/0814/0815/0817 sessions, validate on 0818 and test on 0826, exactly as
+  the HXM-20261202 run. Samples are exported offline; the corpus and model
+  checkpoints stay outside the repository. A sample carries the action MAE and
+  the per-step continuity of the predicted command sequence. The state channel is
+  a command cache, so this suite measures command-target prediction only.
+min_samples: 1000
+metrics:
+  - id: action_mae
+    kind: scalar
+    source: action_mae_rad
+    aggregate: mean
+    unit: rad
+    source_unit: rad
+  - id: continuity
+    kind: scalar
+    source: continuity_rad_per_step
+    aggregate: p95
+    unit: rad
+    source_unit: rad
+thresholds: []
+limitations:
+  - No threshold is registered. A threshold must cite its source and be fixed
+    before the data is collected.
+  - The target is the teleop command, not a measured joint state; no physical
+    accuracy, dynamics or task-success claim is supported.
+  - The split is session-held-out and pinned by the corpus manifest; do not
+    substitute a random frame split.
+  - This suite does not replace a closed-loop or hardware benchmark.

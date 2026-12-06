@@ -147,6 +147,11 @@ def _metric_values(
 ) -> dict[str, dict[str, float | int]]:
     metrics: dict[str, dict[str, float | int]] = {}
     for metric in spec.metrics:
+        if metric.legacy_mixed:
+            raise BenchmarkError(
+                f"suite {spec.suite} metric {metric.id} is a legacy mixed-unit "
+                "metric; it cannot be run until a unit-consistent suite replaces it"
+            )
         values: list[float] | list[bool] = []
         for index, sample in enumerate(dataset.samples):
             sample_id = sample["sample_id"]
@@ -168,6 +173,8 @@ def _metric_values(
         }
         if metric.source is not None:
             entry["source"] = metric.source
+        if metric.source_unit is not None:
+            entry["source_unit"] = metric.source_unit
         if metric.aggregate is not None:
             entry["declared_aggregate"] = metric.aggregate
         entry.update(stats)

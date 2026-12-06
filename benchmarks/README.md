@@ -1,8 +1,9 @@
 # Benchmark suites
 
-> Status: **v0.2.0 candidate** as of 2026-12-06. Four declarations ship: three
-> templates and one skill replay classification-agreement suite. None has a
-> threshold, and none has been run against a recorded or hardware dataset.
+> Status: **v0.2.0 candidate** as of 2026-12-06. Six declarations ship: three
+> templates, two pre-registered action-error suites and one skill replay
+> classification-agreement suite. None has been run against a recorded or
+> hardware dataset.
 
 ## Shipped declarations
 
@@ -11,15 +12,22 @@
 | `suites/template-position-accuracy.yaml` | `position_error` | L4 | `recorded` | none |
 | `suites/template-scalar-latency.yaml` | `scalar` | L4 | `recorded` | none |
 | `suites/template-success-rate.yaml` | `success_rate` | L3 | `mock` | none |
+| `suites/m2-action-error-v2.yaml` | `scalar` | L4 | `recorded` | first-step action MAE ≤1° |
+| `suites/k27-action-error-v1.yaml` | `scalar` | L4 | `recorded` | none (proposal; no data ships) |
 | `suites/skill-replay-agreement-v1.yaml` | `success_rate` (`classification_match`) | L4 | `recorded` | none (informational) |
-
-The skill replay suite consumes the `jcheng-skills` `replay-report.v1` output.
-Its sample is a boolean `classification_match`; a replay is never counted as a
-new execution and a match is never a physical task success.
 
 A template with zero thresholds produces an `inconclusive`, informational
 report. That is intentional: a threshold must be registered before the data is
 collected and must cite its source.
+
+`m2-action-error-v2` is the first non-template suite. Its first-step
+action-MAE threshold is pre-registered from the `jcheng-learning` M2 v2
+protocol (`docs/m2/EVAL-v2.md` there); no dataset or report exists yet. Do not
+run it against the 2026-11-30 learning samples, and do not reuse `ep_0050`.
+
+The skill replay suite consumes the `jcheng-skills` `replay-report.v1` output.
+Its sample is a boolean `classification_match`; a replay is never counted as a
+new execution and a match is never a physical task success.
 
 The loader rejects `L4` with synthetic/mock data and `L5` with anything other
 than `data_source: hardware`.

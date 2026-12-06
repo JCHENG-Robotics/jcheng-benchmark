@@ -6,13 +6,26 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
-### Changed
+### Added
 
-- CI targets Python 3.12 only, matching the Jazzy/Ubuntu 24.04 default
-  toolchain.
+- `benchmarks/suites/skill-replay-agreement-v1.yaml`: an L4 `recorded`
+  classification-agreement suite for the `jcheng-skills` Generation-1 replay
+  report. It measures replay agreement, not a physical success rate; no
+  threshold is registered.
+
+## [0.2.0] — 2026-12-03
 
 ### Added
 
+- Pre-registered `m2-action-error-v2` (L4, recorded): a first-step action-MAE
+  threshold of ≤1° for the next PiPER X holdout, with the source in
+  `limitations`. No dataset or report ships; do not run it against the
+  2026-11-30 learning samples.
+- Proposed `k27-action-error-v1` (L4, recorded): a K27 cross-session
+  action-error replay suite for the legacy 16-D teleop command target, with a
+  session-held-out split (0813/0814/0815/0817 → 0818 → 0826). No threshold,
+  dataset or report ships; the state channel is a command cache, so the suite
+  measures command-target prediction only.
 - Migrated the read-only host/DDS probe from the frozen `jcheng-manipulation`
   v1.0.0 baseline (`a08b8b6`): `tools/live/host_benchmark.py`,
   `tools/live/run_benchmark.sh` and their tests. The probe is quarantined: not
@@ -24,10 +37,22 @@ All notable changes to this project are documented here. Format based on
 - `scripts/check_repo_gate.sh` now checks the probe's shell/Python syntax, its
   confinement and its documentation; `pytest` also collects
   `tools/live/tests`.
-- `benchmarks/suites/skill-replay-agreement-v1.yaml`: an L4 `recorded`
-  classification-agreement suite for the `jcheng-skills` Generation-1 replay
-  report. It measures replay agreement, not a physical success rate; no
-  threshold is registered.
+
+### Changed
+
+- `source_unit` is required for `rad`/`m` scalar metrics (2026-12-05): the
+  loader rejects a physical unit without a matching `source_unit`, and a
+  mismatch between `unit` and `source_unit` is rejected so a metre/radian
+  source cannot be thresholded. Reports echo `source_unit`.
+  `k27-action-error-v1` declares its radian `source_unit`. The frozen
+  `m2-action-error-v2` keeps its bytes, loads as `legacy_mixed` and is refused
+  at run time (unresolved metric debt) until a unit-consistent suite replaces
+  it. Tests: `tests/test_runner.py`.
+- Documentation sync (2026-11-30): README, ROADMAP and ACCEPTANCE record the
+  Python 3.12-only CI target (Jazzy/Ubuntu 24.04) and the current 61-test
+  suite. No code or evidence change.
+- CI targets Python 3.12 only, matching the Jazzy/Ubuntu 24.04 default
+  toolchain.
 
 ## [0.1.0] — 2026-11-26
 
