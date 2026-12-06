@@ -1,0 +1,7 @@
+host: operator workstation
+os: Linux (workstation)
+python: 3.12.3
+PyYAML: 6.0.1
+container: none
+load: none; the harness is CPU-only and offline
+tree extra: not used by this suite

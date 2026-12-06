@@ -68,6 +68,8 @@ class SuiteSpec:
     limitations: tuple[str, ...]
     path: Path
     sha256: str
+    sample_unit: str = "sample"
+    min_groups: int | None = None
 
 
 def _mapping(value: Any, where: str) -> dict[str, Any]:
@@ -289,6 +291,22 @@ def load_suite(path: str | Path) -> SuiteSpec:
 
     min_samples = _integer(root, "min_samples", where, 1)
 
+    sample_unit = root.get("sample_unit", "sample")
+    if sample_unit not in ("sample", "trial"):
+        raise BenchmarkError(
+            f"{where}.sample_unit must be 'sample' or 'trial'"
+        )
+    min_groups = root.get("min_groups")
+    if min_groups is not None:
+        if sample_unit != "trial":
+            raise BenchmarkError(
+                f"{where}.min_groups requires sample_unit: trial"
+            )
+        if type(min_groups) is not int or min_groups < 2:
+            raise BenchmarkError(
+                f"{where}.min_groups must be an integer >= 2"
+            )
+
     raw_metrics = _list(root, "metrics", where)
     if not raw_metrics:
         raise BenchmarkError(f"{where}.metrics must not be empty")
@@ -333,4 +351,6 @@ def load_suite(path: str | Path) -> SuiteSpec:
         limitations=tuple(item.strip() for item in raw_limitations),
         path=suite_path,
         sha256=hashlib.sha256(raw).hexdigest(),
+        sample_unit=sample_unit,
+        min_groups=min_groups,
     )

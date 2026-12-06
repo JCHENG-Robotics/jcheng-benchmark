@@ -16,6 +16,7 @@
 | `suites/m2-action-error-v2.yaml` | `scalar` | L4 | `recorded` | first-step action MAE ≤1° |
 | `suites/k27-action-error-v1.yaml` | `scalar` | L4 | `recorded` | none (proposal; no data ships) |
 | `suites/skill-replay-agreement-v1.yaml` | `success_rate` (`classification_match`) | L4 | `recorded` | none (ran; inconclusive) |
+| `suites/skill-replay-agreement-by-trial-v1.yaml` | `success_rate` (`classification_match`), `sample_unit: trial` | L4 | `recorded` | none (ran; inconclusive) |
 
 A template with zero thresholds produces an `inconclusive`, informational
 report. That is intentional: a threshold must be registered before the data is

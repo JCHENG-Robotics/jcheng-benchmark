@@ -1,7 +1,8 @@
 # Evidence storage
 
-> Status: **v0.1.0 plus one migrated live snapshot** as of 2026-11-26. No
-> `benchmark-report` v1 result has been recorded.
+> Status: **two harness report bundles and one migrated live snapshot** as of
+> 2026-12-06. Both harness bundles are `inconclusive` by design: no threshold is
+> registered. The replay dataset is recorded data, not hardware.
 
 ## 1. Directory naming
 
@@ -69,14 +70,20 @@ Reports are append-only:
 
 ## 6. Current contents
 
-- `host_benchmark_20261117_session4/` — the only evidence bundle; a read-only
-  host/DDS snapshot migrated on 2026-11-26 from the frozen
-  `jcheng-manipulation` baseline. It is not a harness report and no suite
-  threshold was evaluated.
+- `host_benchmark_20261117_session4/` — a read-only host/DDS snapshot migrated
+  on 2026-11-26 from the frozen `jcheng-manipulation` baseline. It is not a
+  harness report and no suite threshold was evaluated.
+- `benchmark_20261206_skill_replay/` — the first harness report. Suite
+  `skill-replay-agreement-v1`, 8 rows, 3 trials, no threshold, result
+  `inconclusive`. The eight rows are correlated and are not eight independent
+  experiments; the bundle's README states this.
+- `benchmark_20261206_skill_replay_groups/` — the group-aware rerun. Suite
+  `skill-replay-agreement-by-trial-v1`, `sample_unit: trial`, 8 rows in 3
+  groups, independent count 3, no threshold, result `inconclusive`. This
+  bundle closes H-05.
 
-`v0.1.0` has no recorded dataset and no harness benchmark result. The synthetic
-fixture under `tests/fixtures/synthetic/` is a harness self-test and is not
-stored here as evidence.
+The synthetic fixture under `tests/fixtures/synthetic/` is a harness self-test
+and is not stored here as evidence.
 
 ## 7. Migrated live-probe snapshots
 
