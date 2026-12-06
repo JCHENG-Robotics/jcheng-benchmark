@@ -73,8 +73,14 @@ Reports are append-only:
 - `host_benchmark_20261117_session4/` — a read-only host/DDS snapshot migrated
   on 2026-11-26 from the frozen `jcheng-manipulation` baseline. It is not a
   harness report and no suite threshold was evaluated.
-- `benchmark_20261206_skill_replay/` — `skill-replay-agreement-v1`, 8 rows,
-  3 trials, no threshold, `inconclusive`; the rows are correlated.
+- `benchmark_20261206_skill_replay/` — the first harness report. Suite
+  `skill-replay-agreement-v1`, 8 rows, 3 trials, no threshold, result
+  `inconclusive`. The eight rows are correlated and are not eight independent
+  experiments; the bundle's README states this.
+- `benchmark_20261206_skill_replay_groups/` — the group-aware rerun. Suite
+  `skill-replay-agreement-by-trial-v1`, `sample_unit: trial`, 8 rows in 3
+  groups, independent count 3, no threshold, result `inconclusive`. This
+  bundle closes H-05.
 - `benchmark_20261206_sgc_e2e/` — `sgc-offline-e2e-v1`, 4 replay records,
   `classification_match` 1.0, threshold `rate >= 1.0` (plumbing only), `pass`.
   The scenario's vial/rack conditions are not assessed.

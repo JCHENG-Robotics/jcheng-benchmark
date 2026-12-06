@@ -96,9 +96,32 @@ limitations:
 | `data_source` | yes | `hardware`, `recorded`, `synthetic` or `mock` |
 | `description` | no | Empty allowed; state the question |
 | `min_samples` | yes | Integer >= 1; below it the result is `inconclusive` |
+| `sample_unit` | no | `sample` (default) or `trial`; declares the independent unit |
+| `min_groups` | no | Integer >= 2; requires `sample_unit: trial`; below it the result is `inconclusive` |
 | `metrics` | yes | Non-empty list; ids unique |
 | `thresholds` | no | List; empty means informational, result `inconclusive` |
 | `limitations` | no | List of strings; copied into the report |
+
+### Units of analysis
+
+A row is not automatically an independent experiment. A camera session, a
+grasp trial or a repeated frame produces correlated rows. Declare
+`sample_unit: trial` when the dataset has a `trial` field that names the
+independent unit:
+
+- every row must carry a non-empty `trial`; a missing group aborts the run;
+- metrics are computed inside each trial and the suite-level value is the
+  **mean of the per-trial values** (macro), not the pooled row value;
+- the report exposes `dataset.groups`, `dataset.group_field`, per-group values
+  under `groups`, and `unit_of_analysis: trial` on each metric;
+- thresholds evaluate the macro value;
+- `min_groups` is compared with the number of groups, never the row count;
+- a `trial` on a suite that does not declare `sample_unit: trial` is only
+  counted as `dataset.trials` and does not change the pooled aggregation.
+
+The default `sample_unit: sample` preserves the historical per-row behaviour.
+Do not use it to claim independence for a dataset whose rows share a session.
+
 
 ### Metric entries
 
@@ -139,7 +162,7 @@ names them.
 | Field | Required | Rule |
 |---|---|---|
 | `sample_id` | yes | Non-empty string, unique across the file |
-| `trial` | no | Non-empty string; reports count distinct trials |
+| `trial` | no | Non-empty string; reports count distinct trials. Required when the suite declares `sample_unit: trial`, where it is the independent group |
 | `measured_m` | for `position_error` | `[x, y, z]`, three finite numbers, metres |
 | `reference_m` | for `position_error` | `[x, y, z]`, three finite numbers, metres |
 | scalar source field | for `scalar` | Finite number; bool is not a number |
@@ -165,20 +188,24 @@ Aggregates:
 - `p50`, `p95` — nearest-rank percentiles: sort ascending and take the
   `ceil(p/100 * n)`-th value (1-based). No interpolation.
 - `max`, `min` — extremes.
-- `count` — number of samples.
-- `rate` — success rate.
+- `count` — number of samples, or the number of groups when
+  `sample_unit: trial`.
+- `rate` — success rate; with `sample_unit: trial` it is the macro mean of the
+  per-trial rates, and `pooled_rate` and `group_count` are also reported.
 
 The nearest-rank definition is part of the protocol. A report is comparable
-with another report only if both use the same aggregate definition.
+with another report only if both use the same aggregate definition and the
+same unit of analysis.
 
 ## 7. Result semantics and exit codes
 
 | Condition | Result | Exit |
 |---|---|---|
-| Dataset valid, `n >= min_samples`, thresholds non-empty, all pass | `pass` | 0 |
-| Dataset valid, `n >= min_samples`, at least one threshold fails | `fail` | 1 |
+| Dataset valid, `n >= min_samples` and groups >= `min_groups`, thresholds non-empty, all pass | `pass` | 0 |
+| Dataset valid, `n >= min_samples` and groups >= `min_groups`, at least one threshold fails | `fail` | 1 |
 | Dataset empty | `inconclusive` | 2 |
 | `n < min_samples` | `inconclusive` | 2 |
+| `groups < min_groups` | `inconclusive` | 2 |
 | No thresholds declared | `inconclusive` | 2 |
 | Invalid suite or dataset | error (no report) | 2 |
 

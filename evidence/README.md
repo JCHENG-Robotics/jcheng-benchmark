@@ -1,8 +1,9 @@
 # Evidence
 
-> Status: **two harness report bundles and one migrated live-probe snapshot**
-> as of 2026-12-06. Both harness bundles are recorded-data results; neither is
-> hardware validation.
+> Status: **three harness report bundles and one migrated live-probe snapshot**
+> as of 2026-12-06. The replay bundles are `inconclusive` (no threshold); the
+> SGC E2E bundle passes a pre-registered plumbing gate. None is hardware
+> validation.
 
 Harness runs go in one subdirectory per run:
 
@@ -26,7 +27,12 @@ not evidence, and is not stored here.
 
 - [`benchmark_20261206_skill_replay/`](benchmark_20261206_skill_replay/README.md)
   — `skill-replay-agreement-v1`, 8 rows, 3 trials, no threshold,
-  `inconclusive`; the rows are correlated.
+  `inconclusive`. The eight rows are correlated and are not eight independent
+  experiments.
+- [`benchmark_20261206_skill_replay_groups/`](benchmark_20261206_skill_replay_groups/README.md)
+  — `skill-replay-agreement-by-trial-v1`, `sample_unit: trial`, 8 rows in 3
+  groups, independent count 3, no threshold, `inconclusive`. This is the
+  H-05 group-aware report; it does not replace the earlier one.
 - [`benchmark_20261206_sgc_e2e/`](benchmark_20261206_sgc_e2e/README.md)
   — `sgc-offline-e2e-v1`, 4 replay records, `classification_match` 1.0,
   `pass` against the pre-registered plumbing gate. Not a scenario success rate.

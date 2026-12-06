@@ -19,7 +19,7 @@ from typing import Any
 
 from . import __version__
 from .model import BenchmarkError, SuiteSpec, ThresholdSpec
-from .stats import success_summary, summarize
+from .stats import mean, success_summary, summarize
 
 _OPS = {
     "<=": operator.le,
@@ -142,10 +142,39 @@ def _flag(
     return value
 
 
+def _group_indices(
+    spec: SuiteSpec, dataset: Dataset
+) -> dict[str, list[int]] | None:
+    """Return the declared independent group for every sample.
+
+    A suite that declares ``sample_unit: trial`` must carry a non-empty
+    ``trial`` on every sample; a missing group is an error, not an implicit
+    single group. The declaration is how the report stops treating correlated
+    frames as independent samples.
+    """
+
+    if spec.sample_unit != "trial":
+        return None
+    groups: dict[str, list[int]] = {}
+    for index, sample in enumerate(dataset.samples):
+        trial = sample.get("trial")
+        if not isinstance(trial, str) or not trial.strip():
+            raise BenchmarkError(
+                f"sample {index} ({sample['sample_id']}): sample_unit trial "
+                "requires a non-empty trial"
+            )
+        groups.setdefault(trial.strip(), []).append(index)
+    return groups
+
+
 def _metric_values(
     spec: SuiteSpec, dataset: Dataset
-) -> dict[str, dict[str, float | int]]:
-    metrics: dict[str, dict[str, float | int]] = {}
+) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]] | None]:
+    groups = _group_indices(spec, dataset)
+    group_metrics: dict[str, dict[str, dict[str, Any]]] = (
+        {group: {} for group in groups} if groups is not None else {}
+    )
+    metrics: dict[str, dict[str, Any]] = {}
     for metric in spec.metrics:
         if metric.legacy_mixed:
             raise BenchmarkError(
@@ -163,11 +192,35 @@ def _metric_values(
                 values.append(_number(sample, metric.source, index, sample_id))
             else:
                 values.append(_flag(sample, metric.source, index, sample_id))
-        if metric.kind == "success_rate":
-            stats = success_summary(values)
+        if groups is None:
+            if metric.kind == "success_rate":
+                stats = success_summary(values)
+            else:
+                stats = summarize(values)
         else:
-            stats = summarize(values)
-        entry: dict[str, float | int | str] = {
+            group_values: list[float] = []
+            for group, indices in groups.items():
+                selected = [values[index] for index in indices]
+                if metric.kind == "success_rate":
+                    group_stats = success_summary(selected)
+                    group_values.append(float(group_stats["rate"]))
+                else:
+                    group_stats = summarize(selected)
+                    group_values.append(float(group_stats["mean"]))
+                group_metrics[group][metric.id] = group_stats
+            if metric.kind == "success_rate":
+                pooled = success_summary(values)
+                stats = {
+                    "count": len(values),
+                    "rate": mean(group_values),
+                    "pooled_rate": pooled["rate"],
+                    "group_count": len(groups),
+                }
+            else:
+                stats = summarize(group_values)
+                stats["sample_count"] = len(values)
+                stats["pooled_mean"] = mean(float(value) for value in values)
+        entry: dict[str, Any] = {
             "kind": metric.kind,
             "unit": metric.unit,
         }
@@ -177,9 +230,22 @@ def _metric_values(
             entry["source_unit"] = metric.source_unit
         if metric.aggregate is not None:
             entry["declared_aggregate"] = metric.aggregate
+        if groups is not None:
+            entry["unit_of_analysis"] = "trial"
+            entry["group_count"] = len(groups)
         entry.update(stats)
         metrics[metric.id] = entry
-    return metrics
+    if groups is None:
+        return metrics, None
+    grouped = [
+        {
+            "id": group,
+            "samples": len(indices),
+            "metrics": group_metrics[group],
+        }
+        for group, indices in sorted(groups.items())
+    ]
+    return metrics, grouped
 
 
 def _evaluate_threshold(
@@ -216,6 +282,12 @@ def _limitations(spec: SuiteSpec, operator_name: str) -> list[str]:
     items.append(
         "A benchmark threshold is a project gate, not a safety certification."
     )
+    if spec.sample_unit == "trial":
+        items.append(
+            "The unit of analysis is the declared trial: the suite-level rate "
+            "is the mean of the per-trial rates, and the number of trials, not "
+            "the number of rows, is the independent sample count."
+        )
     if spec.thresholds:
         items.append(
             "Thresholds apply to the declared aggregates only and do not "
@@ -249,8 +321,9 @@ def run_suite(
     dataset = read_dataset(data_path)
 
     metrics: dict[str, dict[str, Any]] = {}
+    groups: list[dict[str, Any]] | None = None
     if dataset.samples:
-        metrics = _metric_values(spec, dataset)
+        metrics, groups = _metric_values(spec, dataset)
 
     threshold_results: list[dict[str, Any]] = []
     for threshold in spec.thresholds:
@@ -280,11 +353,23 @@ def run_suite(
         reasons.append(
             "suite declares no thresholds; the result is informational"
         )
+    below_groups = (
+        groups is not None
+        and spec.min_groups is not None
+        and len(groups) < spec.min_groups
+    )
+    if below_groups:
+        reasons.append(
+            f"{len(groups)} group(s) is below min_groups {spec.min_groups}; "
+            "the unit of analysis is the declared group, not the row"
+        )
     failed = [item for item in threshold_results if not item["pass"]]
     if failed:
         reasons.append(f"{len(failed)} threshold(s) failed")
 
     if not dataset.samples or len(dataset.samples) < spec.min_samples:
+        result = "inconclusive"
+    elif below_groups:
         result = "inconclusive"
     elif not spec.thresholds:
         result = "inconclusive"
@@ -324,6 +409,8 @@ def run_suite(
             "data_source": spec.data_source,
             "description": spec.description,
             "min_samples": spec.min_samples,
+            "sample_unit": spec.sample_unit,
+            "min_groups": spec.min_groups,
             "path": str(spec.path),
             "sha256": spec.sha256,
         },
@@ -332,7 +419,10 @@ def run_suite(
             "sha256": dataset.sha256,
             "samples": len(dataset.samples),
             "trials": len(set(trials)) if trials else None,
+            "groups": len(groups) if groups is not None else None,
+            "group_field": "trial" if groups is not None else None,
         },
+        "groups": groups,
         "metrics": metrics,
         "thresholds": threshold_results,
         "result": result,

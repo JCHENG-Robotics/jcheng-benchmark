@@ -1,0 +1,35 @@
+schema_version: 1
+suite: skill-replay-agreement-by-trial-v1
+title: Skill replay classification agreement by trial
+level: L4
+data_source: recorded
+description: >-
+  Agreement between a recorded skill outcome and the current traditional
+  offline provider, aggregated at the declared trial (camera session or
+  recording) rather than the frame. This is a classification-agreement suite,
+  not a physical task-success suite.
+min_samples: 8
+sample_unit: trial
+min_groups: 3
+metrics:
+  - id: classification_match
+    kind: success_rate
+    source: classification_match
+    unit: ratio
+thresholds: []
+limitations:
+  - This measures replay classification agreement, not a robot success rate.
+  - The dataset has 8 rows in 3 trial groups (`side-20261205`,
+    `grasp-20261201`, `align-20261205`); rows inside a group are correlated.
+  - The suite-level rate is the mean of the three per-trial rates; the
+    independent sample count is 3, not 8.
+  - A comparable sample is true only when the current provider reproduces the
+    recorded execution, physical outcome and failure code; a replay itself is
+    never counted as a new execution.
+  - The suite consumes a dataset derived from the jcheng-skills
+    `replay-report.v1` output; the dataset is exported outside this repository.
+  - No threshold is registered, so the result is informational/inconclusive
+    until a threshold is pre-registered with a cited source.
+  - Mock records must not be mixed into this dataset; a mock record can only
+    exercise the harness.
+  - A replay match does not validate a skill on hardware.

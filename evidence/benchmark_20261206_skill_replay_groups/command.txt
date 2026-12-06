@@ -1,0 +1,7 @@
+# Exact command, repository and inputs for this bundle.
+# Commit: a7a7a2e6ecdc1de66fa39bb668c292e8c636d071 (base origin/main)
+# The new suite and group-aware runner were uncommitted at run time; the final
+# commit SHA is the one that contains this file and is recorded by the PR.
+cd jcheng-benchmark
+PYTHONPATH=src python3 -m jcheng_benchmark validate --spec benchmarks/suites/skill-replay-agreement-by-trial-v1.yaml
+PYTHONPATH=src python3 -m jcheng_benchmark run --spec benchmarks/suites/skill-replay-agreement-by-trial-v1.yaml --data ../../benchmark-data/20261206_skill_replay/samples.jsonl --json evidence/benchmark_20261206_skill_replay_groups/report.json --markdown evidence/benchmark_20261206_skill_replay_groups/report.md --operator "automated ZCode session" --host "operator workstation" --note "H-05: 8 rows in 3 trial groups; unit of analysis is the trial, not the frame"

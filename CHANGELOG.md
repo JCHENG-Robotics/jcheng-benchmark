@@ -14,6 +14,16 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Group-aware unit of analysis (2026-12-06): a v1 suite may declare
+  `sample_unit: trial` and `min_groups`. Metrics are then computed per trial
+  and the suite-level value is the macro mean of the per-trial values; the
+  report exposes `dataset.groups`, `dataset.group_field`, per-group values and
+  `unit_of_analysis`. A missing `trial` aborts the run. The default
+  `sample_unit: sample` keeps the historical pooled behaviour. Adds
+  `benchmarks/suites/skill-replay-agreement-by-trial-v1.yaml` and the
+  `evidence/benchmark_20261206_skill_replay_groups/` bundle: the 8 replay rows
+  are 3 trial groups, the independent count is 3, and the result stays
+  `inconclusive` because no threshold is registered. This closes H-05.
 - `sgc-offline-e2e-v1` (2026-12-06): an L4 recorded suite for the
   scenario→applications→skills replay chain. Four historical records preserve
   their classification (2 succeeded, 2 failed) and all four pass the candidate
