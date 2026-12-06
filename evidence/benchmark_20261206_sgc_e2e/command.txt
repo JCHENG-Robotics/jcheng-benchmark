@@ -1,0 +1,7 @@
+# Exact command, repository and inputs for this bundle.
+# Base: origin/main a7a7a2e6ecdc1de66fa39bb668c292e8c636d071.
+# The suite and report were uncommitted at run time; the containing commit is
+# recorded by the PR.
+cd jcheng-benchmark
+PYTHONPATH=src python3 -m jcheng_benchmark validate --spec benchmarks/suites/sgc-offline-e2e-v1.yaml
+PYTHONPATH=src python3 -m jcheng_benchmark run --spec benchmarks/suites/sgc-offline-e2e-v1.yaml --data ../../benchmark-data/20261206_sgc_e2e/samples.jsonl --json evidence/benchmark_20261206_sgc_e2e/report.json --markdown evidence/benchmark_20261206_sgc_e2e/report.md --operator "automated ZCode session" --host "operator workstation" --note "SGC offline E2E: scenario->applications->skills replay; scenario conditions not assessed"

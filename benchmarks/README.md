@@ -16,6 +16,7 @@
 | `suites/m2-action-error-v2.yaml` | `scalar` | L4 | `recorded` | first-step action MAE ≤1° |
 | `suites/k27-action-error-v1.yaml` | `scalar` | L4 | `recorded` | none (proposal; no data ships) |
 | `suites/skill-replay-agreement-v1.yaml` | `success_rate` (`classification_match`) | L4 | `recorded` | none (ran; inconclusive) |
+| `suites/sgc-offline-e2e-v1.yaml` | `success_rate` (`classification_match`) | L4 | `recorded` | rate >= 1.0 (plumbing gate) |
 
 A template with zero thresholds produces an `inconclusive`, informational
 report. That is intentional: a threshold must be registered before the data is

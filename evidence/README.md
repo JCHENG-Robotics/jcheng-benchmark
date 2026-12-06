@@ -1,10 +1,10 @@
 # Evidence
 
-> Status: **one migrated live-probe snapshot bundle** as of 2026-11-26. No
-> `benchmark-report` v1 result has been recorded.
+> Status: **two harness report bundles and one migrated live-probe snapshot**
+> as of 2026-12-06. Both harness bundles are recorded-data results; neither is
+> hardware validation.
 
-`v0.1.0` ships no recorded dataset and no harness benchmark result. Harness runs
-go in one subdirectory per run:
+Harness runs go in one subdirectory per run:
 
 ```text
 evidence/benchmark_<YYYYMMDD>_<suite-slug>/
@@ -21,6 +21,15 @@ including the hardware-authorization record, are in
 
 The synthetic fixture under `tests/fixtures/synthetic/` is a harness self-test,
 not evidence, and is not stored here.
+
+## Harness reports
+
+- [`benchmark_20261206_skill_replay/`](benchmark_20261206_skill_replay/README.md)
+  — `skill-replay-agreement-v1`, 8 rows, 3 trials, no threshold,
+  `inconclusive`; the rows are correlated.
+- [`benchmark_20261206_sgc_e2e/`](benchmark_20261206_sgc_e2e/README.md)
+  — `sgc-offline-e2e-v1`, 4 replay records, `classification_match` 1.0,
+  `pass` against the pre-registered plumbing gate. Not a scenario success rate.
 
 ## Migrated live-probe evidence
 
