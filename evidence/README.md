@@ -28,8 +28,11 @@ not evidence, and is not stored here.
   — `skill-replay-agreement-v1`, 8 rows, 3 trials, no threshold,
   `inconclusive`; the rows are correlated.
 - [`benchmark_20261206_sgc_e2e/`](benchmark_20261206_sgc_e2e/README.md)
-  — `sgc-offline-e2e-v1`, 4 replay records, `classification_match` 1.0,
-  `pass` against the pre-registered plumbing gate. Not a scenario success rate.
+  — the first `sgc-offline-e2e-v1` run; superseded by the closure rerun.
+- [`benchmark_20261206_sgc_e2e_r2/`](benchmark_20261206_sgc_e2e_r2/README.md)
+  — the closure rerun after the producer fix: 4 replay records,
+  `classification_match` 1.0, `pass` against the pre-registered plumbing gate,
+  reproducible. Not a scenario success rate.
 
 ## Migrated live-probe evidence
 

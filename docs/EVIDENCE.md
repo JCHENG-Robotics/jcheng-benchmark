@@ -75,9 +75,11 @@ Reports are append-only:
   harness report and no suite threshold was evaluated.
 - `benchmark_20261206_skill_replay/` — `skill-replay-agreement-v1`, 8 rows,
   3 trials, no threshold, `inconclusive`; the rows are correlated.
-- `benchmark_20261206_sgc_e2e/` — `sgc-offline-e2e-v1`, 4 replay records,
-  `classification_match` 1.0, threshold `rate >= 1.0` (plumbing only), `pass`.
-  The scenario's vial/rack conditions are not assessed.
+- `benchmark_20261206_sgc_e2e/` — the first `sgc-offline-e2e-v1` run; kept but
+  superseded by the closure rerun.
+- `benchmark_20261206_sgc_e2e_r2/` — the closure rerun: 4 replay records,
+  `classification_match` 1.0, threshold `rate >= 1.0` (plumbing only), `pass`,
+  reproducible. The scenario's vial/rack conditions are not assessed.
 
 The synthetic fixture under `tests/fixtures/synthetic/` is a harness self-test
 and is not stored here as evidence.
