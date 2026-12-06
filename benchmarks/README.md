@@ -2,8 +2,9 @@
 
 > Status: **v0.2.0 candidate** as of 2026-12-06. Six declarations ship: three
 > templates, two pre-registered action-error suites and one skill replay
-> classification-agreement suite. None has been run against a recorded or
-> hardware dataset.
+> classification-agreement suite. The skill replay suite has been run on 8
+> comparable records; its result is **inconclusive** because no threshold is
+> registered. The other suites have not been run.
 
 ## Shipped declarations
 
@@ -14,7 +15,7 @@
 | `suites/template-success-rate.yaml` | `success_rate` | L3 | `mock` | none |
 | `suites/m2-action-error-v2.yaml` | `scalar` | L4 | `recorded` | first-step action MAE ≤1° |
 | `suites/k27-action-error-v1.yaml` | `scalar` | L4 | `recorded` | none (proposal; no data ships) |
-| `suites/skill-replay-agreement-v1.yaml` | `success_rate` (`classification_match`) | L4 | `recorded` | none (informational) |
+| `suites/skill-replay-agreement-v1.yaml` | `success_rate` (`classification_match`) | L4 | `recorded` | none (ran; inconclusive) |
 
 A template with zero thresholds produces an `inconclusive`, informational
 report. That is intentional: a threshold must be registered before the data is
@@ -27,7 +28,11 @@ run it against the 2026-11-30 learning samples, and do not reuse `ep_0050`.
 
 The skill replay suite consumes the `jcheng-skills` `replay-report.v1` output.
 Its sample is a boolean `classification_match`; a replay is never counted as a
-new execution and a match is never a physical task success.
+new execution and a match is never a physical task success. It was run on
+2026-12-06 against 8 comparable records (3 trial groups): 8/8 classification
+match, result `inconclusive` (no threshold). The dataset is outside the
+repository; the report is
+[`evidence/benchmark_20261206_skill_replay/`](../evidence/benchmark_20261206_skill_replay/README.md).
 
 The loader rejects `L4` with synthetic/mock data and `L5` with anything other
 than `data_source: hardware`.

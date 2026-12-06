@@ -8,6 +8,11 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Ran `skill-replay-agreement-v1` on 8 comparable Generation-1 replay records:
+  8/8 classification match across 3 trial groups, result `inconclusive`
+  because no threshold is registered. The dataset is outside the repository;
+  the report is `evidence/benchmark_20261206_skill_replay/`. The samples are
+  correlated, not 8 independent trials.
 - OCU Generation-1 unified protocol v2 (2026-12-06): additive
   `jcheng.benchmark.suite.v2` and `jcheng.benchmark.run.v2` with a run manifest
   (repository SHA, dataset fingerprint, configuration hash, backend, seed,
