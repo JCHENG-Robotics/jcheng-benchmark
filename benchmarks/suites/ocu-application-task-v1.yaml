@@ -1,0 +1,67 @@
+# OCU Generation-1: application task orchestration on a mock gateway.
+#
+# Samples come from jcheng-applications hash-chained run records. These are
+# offline/mock runs; no motion is executed and no hardware is contacted.
+schema_version: 2
+suite: ocu-application-task-v1
+title: OCU offline application task and recovery
+level: L3
+data_source: mock
+applicability:
+  perception: "not covered"
+  kinematics: "not covered; the gateway owns motion"
+  task_policy: "recipe sequence and declared branches"
+  learned_model: "not covered"
+  history_experience: "not covered"
+  recovery: "bounded declared recovery only"
+metrics:
+  - id: task_success_rate
+    field: success
+    kind: success_rate
+    unit: ratio
+    aggregate: rate
+    direction: higher_is_better
+  - id: step_success_rate
+    field: step_success_rate
+    kind: value
+    unit: ratio
+    aggregate: mean
+    direction: higher_is_better
+  - id: timeout_rate
+    field: timeout
+    kind: rate
+    unit: ratio
+    aggregate: rate
+    direction: lower_is_better
+  - id: constraint_violation_rate
+    field: constraint_violation
+    kind: rate
+    unit: ratio
+    aggregate: rate
+    direction: lower_is_better
+  - id: completion_time_s
+    field: completion_time_s
+    kind: duration_s
+    unit: s
+    aggregate: mean
+    direction: informational
+thresholds:
+  - metric: constraint_violation_rate
+    aggregate: rate
+    op: "<="
+    value: 0.0
+    tier: safety
+  - metric: timeout_rate
+    aggregate: rate
+    op: "<="
+    value: 0.0
+    tier: safety
+  - metric: task_success_rate
+    aggregate: rate
+    op: ">="
+    value: 0.9
+    tier: performance
+limitations:
+  - "Mock gateway only: a success is a protocol and sequencing result, not motion."
+  - "Completion time includes mock latency only and is not a cycle-time claim."
+  - "Recovery coverage is limited to the declared branches and bounded policy in the source run."
