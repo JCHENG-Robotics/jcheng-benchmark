@@ -1,8 +1,8 @@
 # Benchmark suites
 
-> Status: **v0.1.0** as of 2026-11-26. Three template declarations ship; none
-> has a threshold, and none has been run against a recorded or hardware
-> dataset.
+> Status: **v0.2.0 candidate** as of 2026-12-06. Four declarations ship: three
+> templates and one skill replay classification-agreement suite. None has a
+> threshold, and none has been run against a recorded or hardware dataset.
 
 ## Shipped declarations
 
@@ -11,6 +11,11 @@
 | `suites/template-position-accuracy.yaml` | `position_error` | L4 | `recorded` | none |
 | `suites/template-scalar-latency.yaml` | `scalar` | L4 | `recorded` | none |
 | `suites/template-success-rate.yaml` | `success_rate` | L3 | `mock` | none |
+| `suites/skill-replay-agreement-v1.yaml` | `success_rate` (`classification_match`) | L4 | `recorded` | none (informational) |
+
+The skill replay suite consumes the `jcheng-skills` `replay-report.v1` output.
+Its sample is a boolean `classification_match`; a replay is never counted as a
+new execution and a match is never a physical task success.
 
 A template with zero thresholds produces an `inconclusive`, informational
 report. That is intentional: a threshold must be registered before the data is

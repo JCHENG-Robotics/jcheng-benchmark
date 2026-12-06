@@ -24,6 +24,10 @@ All notable changes to this project are documented here. Format based on
 - `scripts/check_repo_gate.sh` now checks the probe's shell/Python syntax, its
   confinement and its documentation; `pytest` also collects
   `tools/live/tests`.
+- `benchmarks/suites/skill-replay-agreement-v1.yaml`: an L4 `recorded`
+  classification-agreement suite for the `jcheng-skills` Generation-1 replay
+  report. It measures replay agreement, not a physical success rate; no
+  threshold is registered.
 
 ## [0.1.0] — 2026-11-26
 
