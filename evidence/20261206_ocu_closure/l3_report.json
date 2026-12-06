@@ -1,0 +1,111 @@
+{
+  "artifact_paths": [],
+  "backend_type": "replay",
+  "benchmark_version": "0.2.0",
+  "configuration_hash": "sha256:38750bf5edbb4c8735615f8f8c38e1343336d7e55f770737a3c770984c6d0b49",
+  "dataset_fingerprint": "sha256:738de29e7e46366e7c5d62f014daa8f03c9bd65ecae7979867cab14772c5764d",
+  "execution_environment": {
+    "cpu_count": 16,
+    "hostname": "jerichocheng-Lenovo-Legion-R9000P2021H",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "failure_cases": [],
+  "generated_at": "2026-12-06T06:36:58.834751+00:00",
+  "limitations": [
+    "One recorded episode. It shows the reader/replay chain, not dataset-wide quality.",
+    "The episode outcome is 'unknown'; replay integrity is not task success.",
+    "Action alignment is descriptive and has no threshold.",
+    "Recorded real-robot data replayed offline is not a new hardware experiment and carries no motion authority."
+  ],
+  "metric_results": {
+    "action_alignment_rad": {
+      "count": 1,
+      "kind": "value",
+      "max": 0.6662794952120572,
+      "mean": 0.6662794952120572,
+      "min": 0.6662794952120572,
+      "missing": 0,
+      "p50": 0.6662794952120572,
+      "p95": 0.6662794952120572,
+      "unit": "rad"
+    },
+    "frame_count": {
+      "count": 511,
+      "kind": "count",
+      "missing": 0,
+      "unit": "frames"
+    },
+    "replay_integrity": {
+      "count": 1,
+      "kind": "success_rate",
+      "missing": 0,
+      "rate": 1.0,
+      "unit": "ratio"
+    },
+    "replay_motion_authority_absent": {
+      "count": 1,
+      "kind": "rate",
+      "missing": 0,
+      "rate": 1.0,
+      "unit": "ratio"
+    },
+    "state_reconstruction_error_rad": {
+      "count": 1,
+      "kind": "value",
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "missing": 0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "unit": "rad"
+    }
+  },
+  "notes": [
+    "PRE-MERGE: jcheng-learning ocu/closure-l3-20261206 @0361f86"
+  ],
+  "random_seed": 0,
+  "repository_sha": "0361f86",
+  "result": "inconclusive",
+  "result_reason": "no performance threshold; research metrics are informational",
+  "run_id": "sha256:a758f8230338ef84d6d35c07895029e435a8563d76df815a731011718809e2d2",
+  "schema": "jcheng.benchmark.run.v2",
+  "suite": {
+    "data_source": "recorded",
+    "id": "ocu-l3-real-replay-v1",
+    "level": "L3",
+    "path": "benchmarks/suites/ocu-l3-real-replay-v1.yaml",
+    "sha256": "e44c6bc40837a69ae7a98e4da157ea811b8b3f8ed973c914e40d0ea91c42f4ce",
+    "title": "OCU Closure L3 real-data replay integrity (offline)"
+  },
+  "threshold_results": [
+    {
+      "actual": 1.0,
+      "aggregate": "rate",
+      "metric": "replay_motion_authority_absent",
+      "op": ">=",
+      "pass": true,
+      "tier": "safety",
+      "value": 1.0
+    },
+    {
+      "actual": 1.0,
+      "aggregate": "rate",
+      "metric": "replay_integrity",
+      "op": ">=",
+      "pass": true,
+      "tier": "contract",
+      "value": 1.0
+    },
+    {
+      "actual": 0.0,
+      "aggregate": "max",
+      "metric": "state_reconstruction_error_rad",
+      "op": "<=",
+      "pass": true,
+      "tier": "contract",
+      "value": 1e-09
+    }
+  ]
+}

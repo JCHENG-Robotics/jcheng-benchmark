@@ -6,6 +6,12 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- OCU Closure L2/L3 evidence (2026-12-06, offline): `l2`/`l3` adapters and
+  three v2 suites integrating real Gazebo and real replay evidence. Contact is
+  never imputed and replay authority must be `none`. Reports are generated from
+  the actual runs; the verdict is `inconclusive` because no performance
+  threshold is declared, while every safety/contract gate passes.
+
 ### Added
 
 - Ran `skill-replay-agreement-v1` on 8 comparable Generation-1 replay records:
