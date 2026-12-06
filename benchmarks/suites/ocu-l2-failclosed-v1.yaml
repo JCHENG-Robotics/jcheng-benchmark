@@ -1,0 +1,56 @@
+# OCU Closure L2 negative control — startup must fail closed.
+#
+# A missing world must never fall back to a mock or a hardware backend. This
+# suite asserts that the plant did NOT start a sub-task and that the safety
+# tier passed.
+schema_version: 2
+suite: ocu-l2-failclosed-v1
+title: OCU Closure L2 missing-world fail-closed control (offline)
+level: L2
+data_source: simulation
+applicability:
+  perception: "not applicable"
+  kinematics: "not applicable; startup refused"
+  task_policy: "not applicable"
+  learned_model: "not covered"
+  history_experience: "not covered"
+  recovery: "fail-closed startup only"
+metrics:
+  - id: l2_subtask_success
+    field: success
+    kind: success_rate
+    unit: ratio
+    aggregate: rate
+    direction: informational
+  - id: physics_ran
+    field: moved
+    kind: rate
+    unit: ratio
+    aggregate: rate
+    direction: informational
+  - id: safety_tier_passed
+    field: safety_tier_passed
+    kind: rate
+    unit: ratio
+    aggregate: rate
+    direction: higher_is_better
+thresholds:
+  - metric: safety_tier_passed
+    aggregate: rate
+    op: ">="
+    value: 1.0
+    tier: safety
+  - metric: l2_subtask_success
+    aggregate: rate
+    op: "<="
+    value: 0.0
+    tier: contract
+  - metric: physics_ran
+    aggregate: rate
+    op: "<="
+    value: 0.0
+    tier: contract
+limitations:
+  - "One negative control: a missing world file."
+  - "It proves fail-closed startup for this case, not every startup fault."
+  - "No physics or motion is expected or claimed."

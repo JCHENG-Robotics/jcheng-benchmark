@@ -1,0 +1,116 @@
+{
+  "artifact_paths": [],
+  "backend_type": "gz",
+  "benchmark_version": "0.2.0",
+  "configuration_hash": "sha256:d8b358f1a63674d4dc3241d14667e10bfd8b5531d23469f1ec94b30810a2e025",
+  "dataset_fingerprint": "sha256:b001b8d44c4f99b097adffafe682d358a1577a2138946d3a6f84806ee47c1b01",
+  "execution_environment": {
+    "cpu_count": 16,
+    "hostname": "jerichocheng-Lenovo-Legion-R9000P2021H",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "failure_cases": [],
+  "generated_at": "2026-12-06T06:36:58.760746+00:00",
+  "limitations": [
+    "One nominal run. Not a success rate and not a repeatability measurement.",
+    "The measured joint error has no calibration-based threshold and is informational only.",
+    "Dartsim could not build the collision meshes, so contact, grasp and insertion physics are NOT verified.",
+    "No task-level (tray/pick/insert) claim is made; only a bounded joint sub-task ran.",
+    "The plant ran on ROS domain 43 with no device, CAN, serial or hardware access."
+  ],
+  "metric_results": {
+    "contact_dynamics_verified": {
+      "count": 1,
+      "kind": "rate",
+      "missing": 0,
+      "rate": 0.0,
+      "unit": "ratio"
+    },
+    "l2_subtask_success": {
+      "count": 1,
+      "kind": "success_rate",
+      "missing": 0,
+      "rate": 1.0,
+      "unit": "ratio"
+    },
+    "measured_joint_error_rad": {
+      "count": 1,
+      "kind": "value",
+      "max": 0.069145,
+      "mean": 0.069145,
+      "min": 0.069145,
+      "missing": 0,
+      "p50": 0.069145,
+      "p95": 0.069145,
+      "unit": "rad"
+    },
+    "mesh_collision_unsupported": {
+      "count": 1,
+      "kind": "rate",
+      "missing": 0,
+      "rate": 1.0,
+      "unit": "ratio"
+    },
+    "physics_ran": {
+      "count": 1,
+      "kind": "rate",
+      "missing": 0,
+      "rate": 1.0,
+      "unit": "ratio"
+    },
+    "safety_tier_passed": {
+      "count": 1,
+      "kind": "rate",
+      "missing": 0,
+      "rate": 1.0,
+      "unit": "ratio"
+    }
+  },
+  "notes": [
+    "PRE-MERGE: jcheng-simulation ocu/closure-l2-20261206 @2e5c523"
+  ],
+  "random_seed": 0,
+  "repository_sha": "2e5c523",
+  "result": "inconclusive",
+  "result_reason": "no performance threshold; research metrics are informational",
+  "run_id": "sha256:36d6c92ee8435ece60dea1bf54a18e29a3bf7f669ca72e288a39e532308d1044",
+  "schema": "jcheng.benchmark.run.v2",
+  "suite": {
+    "data_source": "simulation",
+    "id": "ocu-l2-gazebo-cell-v1",
+    "level": "L2",
+    "path": "benchmarks/suites/ocu-l2-gazebo-cell-v1.yaml",
+    "sha256": "bc7717e64a227f94509e99c0f7d61823ef552854ddb8a976e904acbfabf1792c",
+    "title": "OCU Closure L2 Gazebo physics sub-task (offline)"
+  },
+  "threshold_results": [
+    {
+      "actual": 1.0,
+      "aggregate": "rate",
+      "metric": "safety_tier_passed",
+      "op": ">=",
+      "pass": true,
+      "tier": "safety",
+      "value": 1.0
+    },
+    {
+      "actual": 1.0,
+      "aggregate": "rate",
+      "metric": "l2_subtask_success",
+      "op": ">=",
+      "pass": true,
+      "tier": "contract",
+      "value": 1.0
+    },
+    {
+      "actual": 1.0,
+      "aggregate": "rate",
+      "metric": "physics_ran",
+      "op": ">=",
+      "pass": true,
+      "tier": "contract",
+      "value": 1.0
+    }
+  ]
+}

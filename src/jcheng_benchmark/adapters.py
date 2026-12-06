@@ -80,6 +80,89 @@ def simulation_samples(path: str | Path) -> list[dict[str, Any]]:
     return [simulation_sample(payload)]
 
 
+def l2_gazebo_sample(record: dict[str, Any]) -> dict[str, Any]:
+    """Map an OCU Closure L2 Gazebo evidence record to one v2 sample.
+
+    ``success`` means the documented L2 sub-task reached its measured end state.
+    It never implies contact/grasp or task-level success.
+    """
+
+    if record.get("workstream") != "L2":
+        raise AdapterError("not an L2 evidence record")
+    outcome = str(record.get("outcome", ""))
+    errors = record.get("measured_minus_commanded_rad") or {}
+    max_error = None
+    if isinstance(errors, dict) and errors:
+        values = [
+            abs(float(value))
+            for value in errors.values()
+            if isinstance(value, (int, float)) and not isinstance(value, bool)
+        ]
+        max_error = max(values) if values else None
+    return {
+        "sample_id": f"l2-{record.get('scenario', 'unknown')}",
+        "source": "jcheng-simulation",
+        "backend_type": "gz",
+        "level": "L2",
+        "data_source": "simulation",
+        "success": outcome == "PASS_L2_SUBTASK",
+        "scenario": record.get("scenario"),
+        "gazebo_version": record.get("gazebo_version"),
+        "physics_engine": record.get("physics_engine"),
+        "world_sha256": record.get("world_sha256"),
+        "moved": bool(record.get("moved")),
+        "measured_error_rad": max_error,
+        "mesh_collision_unsupported": bool(record.get("mesh_collision_unsupported")),
+        "contact_dynamics_verified": False,
+        "safety_tier_passed": outcome != "FAIL_OPEN",
+        "reason": outcome,
+    }
+
+
+def l3_replay_sample(record: dict[str, Any]) -> dict[str, Any]:
+    """Map an OCU Closure L3 replay evidence record to one v2 sample."""
+
+    replay = record.get("replay")
+    if record.get("workstream") != "L3" or not isinstance(replay, dict):
+        raise AdapterError("not an L3 replay evidence record")
+    integrity = bool(
+        replay.get("monotonic")
+        and replay.get("valid_frames") == replay.get("frame_count")
+        and replay.get("source_class") == "own-real"
+        and record.get("replay_checked_twice") is True
+    )
+    return {
+        "sample_id": f"l3-{replay.get('dataset_id')}-{replay.get('episode_id')}",
+        "source": "jcheng-learning",
+        "backend_type": "replay",
+        "level": "L3",
+        "data_source": "recorded",
+        "success": integrity,
+        "replay_mode": replay.get("mode"),
+        "frame_count": replay.get("frame_count"),
+        "valid_frames": replay.get("valid_frames"),
+        "dataset_fingerprint": replay.get("dataset_root_hash"),
+        "state_reconstruction_max_abs_diff": replay.get("state_measurement_max_abs_diff"),
+        "action_alignment_max_abs_diff": replay.get("action_alignment_max_abs_diff"),
+        "motion_authority": replay.get("motion_authority", "none"),
+        "safety_tier_passed": replay.get("motion_authority") == "none",
+        "reason": "replay_integrity",
+    }
+
+
+def evidence_samples(path: str | Path, kind: str) -> list[dict[str, Any]]:
+    """Read one L2/L3 evidence JSON file."""
+
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        raise AdapterError("evidence record must be an object")
+    if kind == "l2":
+        return [l2_gazebo_sample(payload)]
+    if kind == "l3":
+        return [l3_replay_sample(payload)]
+    raise AdapterError(f"unknown evidence kind {kind!r}")
+
+
 def _evidence_class(finished: dict[str, Any], started: Any) -> Any:
     value = finished.get("evidence_class")
     if value is None and isinstance(started, dict):
