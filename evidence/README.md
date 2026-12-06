@@ -1,9 +1,9 @@
 # Evidence
 
-> Status: **three harness report bundles and one migrated live-probe snapshot**
-> as of 2026-12-06. The replay bundles are `inconclusive` (no threshold); the
-> SGC E2E bundle passes a pre-registered plumbing gate. None is hardware
-> validation.
+> Status: **four harness report bundles and one migrated live-probe
+> snapshot** as of 2026-12-06. The replay bundles are `inconclusive` (no
+> threshold); the SGC E2E closure rerun passes a pre-registered plumbing gate.
+> None is hardware validation.
 
 Harness runs go in one subdirectory per run:
 
@@ -34,8 +34,11 @@ not evidence, and is not stored here.
   groups, independent count 3, no threshold, `inconclusive`. This is the
   H-05 group-aware report; it does not replace the earlier one.
 - [`benchmark_20261206_sgc_e2e/`](benchmark_20261206_sgc_e2e/README.md)
-  — `sgc-offline-e2e-v1`, 4 replay records, `classification_match` 1.0,
-  `pass` against the pre-registered plumbing gate. Not a scenario success rate.
+  — the first `sgc-offline-e2e-v1` run; superseded by the closure rerun.
+- [`benchmark_20261206_sgc_e2e_r2/`](benchmark_20261206_sgc_e2e_r2/README.md)
+  — the closure rerun after the producer fix: 4 replay records,
+  `classification_match` 1.0, `pass` against the pre-registered plumbing gate,
+  reproducible. Not a scenario success rate.
 
 ## Migrated live-probe evidence
 

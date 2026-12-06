@@ -1,0 +1,12 @@
+# Two runs, same suite and dataset, independent output paths.
+# Fields compared: metrics, thresholds, result, result_reason, dataset, suite.
+# All equal; generated_at differs (expected).
+run1: evidence/benchmark_20261206_sgc_e2e_r2/report.json
+run2: /tmp/sgc-e2e-rerun.json (not committed)
+dataset_sha256: 0b0330ac986d6dfa3226d573e74aa14d6797d4762325e21a3a58c305ad3c21da
+metrics_equal: true
+thresholds_equal: true
+result_equal: true
+result_reason_equal: true
+dataset_block_equal: true
+suite_block_equal: true
