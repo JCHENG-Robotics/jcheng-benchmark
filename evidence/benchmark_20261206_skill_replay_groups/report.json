@@ -1,0 +1,95 @@
+{
+  "dataset": {
+    "group_field": "trial",
+    "groups": 3,
+    "path": "../../benchmark-data/20261206_skill_replay/samples.jsonl",
+    "samples": 8,
+    "sha256": "c67d1746b90a36b7930beb83539a9ce1ada7d7a4d1cbc68cc5a45d2d72c3a5eb",
+    "trials": 3
+  },
+  "generated_at": "2026-12-06T06:11:39Z",
+  "groups": [
+    {
+      "id": "align-20261205",
+      "metrics": {
+        "classification_match": {
+          "count": 1,
+          "rate": 1.0
+        }
+      },
+      "samples": 1
+    },
+    {
+      "id": "grasp-20261201",
+      "metrics": {
+        "classification_match": {
+          "count": 3,
+          "rate": 1.0
+        }
+      },
+      "samples": 3
+    },
+    {
+      "id": "side-20261205",
+      "metrics": {
+        "classification_match": {
+          "count": 4,
+          "rate": 1.0
+        }
+      },
+      "samples": 4
+    }
+  ],
+  "host": "operator workstation",
+  "limitations": [
+    "This measures replay classification agreement, not a robot success rate.",
+    "The dataset has 8 rows in 3 trial groups (`side-20261205`, `grasp-20261201`, `align-20261205`); rows inside a group are correlated.",
+    "The suite-level rate is the mean of the three per-trial rates; the independent sample count is 3, not 8.",
+    "A comparable sample is true only when the current provider reproduces the recorded execution, physical outcome and failure code; a replay itself is never counted as a new execution.",
+    "The suite consumes a dataset derived from the jcheng-skills `replay-report.v1` output; the dataset is exported outside this repository.",
+    "No threshold is registered, so the result is informational/inconclusive until a threshold is pre-registered with a cited source.",
+    "Mock records must not be mixed into this dataset; a mock record can only exercise the harness.",
+    "A replay match does not validate a skill on hardware.",
+    "The dataset is an external recording identified by SHA-256; the report does not verify how it was captured.",
+    "A benchmark threshold is a project gate, not a safety certification.",
+    "The unit of analysis is the declared trial: the suite-level rate is the mean of the per-trial rates, and the number of trials, not the number of rows, is the independent sample count."
+  ],
+  "metrics": {
+    "classification_match": {
+      "count": 8,
+      "declared_aggregate": "rate",
+      "group_count": 3,
+      "kind": "success_rate",
+      "pooled_rate": 1.0,
+      "rate": 1.0,
+      "source": "classification_match",
+      "unit": "ratio",
+      "unit_of_analysis": "trial"
+    }
+  },
+  "notes": [
+    "H-05: 8 rows in 3 trial groups; unit of analysis is the trial, not the frame"
+  ],
+  "operator": "automated ZCode session",
+  "report_kind": "benchmark-report",
+  "result": "inconclusive",
+  "result_reason": "suite declares no thresholds; the result is informational",
+  "schema_version": 1,
+  "suite": {
+    "data_source": "recorded",
+    "description": "Agreement between a recorded skill outcome and the current traditional offline provider, aggregated at the declared trial (camera session or recording) rather than the frame. This is a classification-agreement suite, not a physical task-success suite.",
+    "id": "skill-replay-agreement-by-trial-v1",
+    "level": "L4",
+    "min_groups": 3,
+    "min_samples": 8,
+    "path": "benchmarks/suites/skill-replay-agreement-by-trial-v1.yaml",
+    "sample_unit": "trial",
+    "sha256": "7d64509326c9ae28bfc6e67741f449766e1ddbab4ff1bc66c865065fcfafec8a",
+    "title": "Skill replay classification agreement by trial"
+  },
+  "thresholds": [],
+  "tool": {
+    "name": "jcheng-benchmark",
+    "version": "0.2.0"
+  }
+}

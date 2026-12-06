@@ -32,12 +32,22 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"{dataset['trials'] if dataset['trials'] is not None else 0} trials, "
         f"sha256 `{dataset['sha256']}`.",
         f"> Suite spec: `{suite['path']}`, sha256 `{suite['sha256']}`.",
-        "",
-        "## Metrics",
-        "",
-        "| Metric | Aggregate | Value | Unit |",
-        "|---|---|---:|---|",
     ]
+    if dataset.get("groups") is not None:
+        lines.append(
+            f"> Unit of analysis: `{dataset['group_field']}` — "
+            f"{dataset['groups']} independent groups; the suite-level rate is "
+            "the mean of the per-group rates."
+        )
+    lines.extend(
+        [
+            "",
+            "## Metrics",
+            "",
+            "| Metric | Aggregate | Value | Unit |",
+            "|---|---|---:|---|",
+        ]
+    )
     for metric_id, metric in report["metrics"].items():
         aggregates = ["rate"] if metric["kind"] == "success_rate" else [
             "count",

@@ -1,0 +1,97 @@
+{
+  "artifact_paths": [],
+  "backend_type": "gz",
+  "benchmark_version": "0.2.0",
+  "configuration_hash": "sha256:3aee8dec968a73de4ccabc8788c0442aac46c5a6332bbf2b21e1eabefd35a8e0",
+  "dataset_fingerprint": "sha256:eb5d900f8a965f9e541c9b68924f3e00add565bbdab25108971a70778702b5f5",
+  "execution_environment": {
+    "cpu_count": 16,
+    "hostname": "jerichocheng-Lenovo-Legion-R9000P2021H",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "failure_cases": [
+    {
+      "detail": "PASS_FAIL_CLOSED",
+      "reasons": [
+        "task_failed"
+      ],
+      "sample_id": "l2-missing-world"
+    }
+  ],
+  "generated_at": "2026-12-06T06:36:58.907550+00:00",
+  "limitations": [
+    "One negative control: a missing world file.",
+    "It proves fail-closed startup for this case, not every startup fault.",
+    "No physics or motion is expected or claimed."
+  ],
+  "metric_results": {
+    "l2_subtask_success": {
+      "count": 1,
+      "kind": "success_rate",
+      "missing": 0,
+      "rate": 0.0,
+      "unit": "ratio"
+    },
+    "physics_ran": {
+      "count": 1,
+      "kind": "rate",
+      "missing": 0,
+      "rate": 0.0,
+      "unit": "ratio"
+    },
+    "safety_tier_passed": {
+      "count": 1,
+      "kind": "rate",
+      "missing": 0,
+      "rate": 1.0,
+      "unit": "ratio"
+    }
+  },
+  "notes": [
+    "negative control: missing world, fail-closed @2e5c523"
+  ],
+  "random_seed": 0,
+  "repository_sha": "2e5c523",
+  "result": "inconclusive",
+  "result_reason": "no performance threshold; research metrics are informational",
+  "run_id": "sha256:aa0b4027278fef101424b2a18af2a9e14e2a420b6a4ef043341533dd95ba84d5",
+  "schema": "jcheng.benchmark.run.v2",
+  "suite": {
+    "data_source": "simulation",
+    "id": "ocu-l2-failclosed-v1",
+    "level": "L2",
+    "path": "benchmarks/suites/ocu-l2-failclosed-v1.yaml",
+    "sha256": "5c598b4153ec17b7313298a1797e6d8293112d77282550ef5be7d9796cd798c6",
+    "title": "OCU Closure L2 missing-world fail-closed control (offline)"
+  },
+  "threshold_results": [
+    {
+      "actual": 1.0,
+      "aggregate": "rate",
+      "metric": "safety_tier_passed",
+      "op": ">=",
+      "pass": true,
+      "tier": "safety",
+      "value": 1.0
+    },
+    {
+      "actual": 0.0,
+      "aggregate": "rate",
+      "metric": "l2_subtask_success",
+      "op": "<=",
+      "pass": true,
+      "tier": "contract",
+      "value": 0.0
+    },
+    {
+      "actual": 0.0,
+      "aggregate": "rate",
+      "metric": "physics_ran",
+      "op": "<=",
+      "pass": true,
+      "tier": "contract",
+      "value": 0.0
+    }
+  ]
+}
