@@ -1,0 +1,75 @@
+# OCU Generation-1: simulation cell task (L1 kinematic / L0 mock).
+#
+# Pre-registered acceptance thresholds for the offline pick/insert task. A pass
+# means the declared L1 geometry and sequencing checks hold; it is not a
+# physics, contact or hardware result. Placement error is evaluated over the
+# samples that reached a placement; the report records how many did not.
+schema_version: 2
+suite: ocu-simulation-cell-v1
+title: OCU offline cell pick/insert task
+level: L1
+data_source: simulation
+applicability:
+  perception: "not covered"
+  kinematics: "URDF FK/IK waypoints and joint limits"
+  task_policy: "fixed waypoint sequence only"
+  learned_model: "not covered"
+  history_experience: "not covered"
+  recovery: "bounded fail-closed outcomes only"
+metrics:
+  - id: task_success_rate
+    field: success
+    kind: success_rate
+    unit: ratio
+    aggregate: rate
+    direction: higher_is_better
+  - id: placement_error_mm
+    field: placement_error_m
+    kind: error_mm
+    unit: mm
+    aggregate: p95
+    direction: lower_is_better
+  - id: ik_residual_mm
+    field: ik_residual_m
+    kind: error_mm
+    unit: mm
+    aggregate: max
+    direction: lower_is_better
+  - id: timeout_rate
+    field: timeout
+    kind: rate
+    unit: ratio
+    aggregate: rate
+    direction: lower_is_better
+  - id: completion_time_s
+    field: completion_time_s
+    kind: duration_s
+    unit: s
+    aggregate: mean
+    direction: informational
+thresholds:
+  - metric: timeout_rate
+    aggregate: rate
+    op: "<="
+    value: 0.0
+    tier: safety
+  - metric: ik_residual_mm
+    aggregate: max
+    op: "<="
+    value: 10.0
+    tier: contract
+  - metric: task_success_rate
+    aggregate: rate
+    op: ">="
+    value: 0.9
+    tier: performance
+  - metric: placement_error_mm
+    aggregate: p95
+    op: "<="
+    value: 15.0
+    tier: performance
+limitations:
+  - "L0/L1 only: no contact, friction, compliance, servo tracking or calibration."
+  - "Placement error covers samples that reached a placement; failures are counted separately."
+  - "The cell dimensions and camera pose are engineering assumptions, not measurements."
+  - "No real robot, DDS domain or device is involved."

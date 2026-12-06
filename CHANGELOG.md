@@ -8,6 +8,15 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- OCU Generation-1 unified protocol v2 (2026-12-06): additive
+  `jcheng.benchmark.suite.v2` and `jcheng.benchmark.run.v2` with a run manifest
+  (repository SHA, dataset fingerprint, configuration hash, backend, seed,
+  environment, failure cases), tiered safety/contract/performance/research
+  gates, extended metric kinds, adapters for simulation and application run
+  records, and a paired episode/run bootstrap comparison. v1 suites and the v1
+  runner are unchanged. Adds four OCU suites and the
+  `evidence/20261206_ocu_unified/` run bundles. See
+  `docs/UNIFIED_PROTOCOL.md`.
 - `benchmarks/suites/skill-replay-agreement-v1.yaml`: an L4 `recorded`
   classification-agreement suite for the `jcheng-skills` Generation-1 replay
   report. It measures replay agreement, not a physical success rate; no

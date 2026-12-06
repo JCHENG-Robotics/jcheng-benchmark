@@ -103,8 +103,12 @@ def test_ci_runs_the_repository_gate() -> None:
 
 
 def test_every_shipped_suite_validates() -> None:
+    import yaml
+    from jcheng_benchmark.unified import load_suite as load_unified_suite
+
     paths = sorted((ROOT / "benchmarks" / "suites").glob("*.yaml"))
     assert paths, "at least one suite declaration must ship"
     for path in paths:
-        spec = load_suite(path)
+        version = yaml.safe_load(path.read_text(encoding="utf-8")).get("schema_version")
+        spec = load_unified_suite(path) if version == 2 else load_suite(path)
         assert spec.metrics

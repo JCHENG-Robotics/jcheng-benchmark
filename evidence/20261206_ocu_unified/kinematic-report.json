@@ -1,0 +1,123 @@
+{
+  "artifact_paths": [],
+  "backend_type": "kinematic",
+  "benchmark_version": "0.2.0",
+  "configuration_hash": "sha256:3f138cdfb7f501d709f1467f75534bfa252b1038f16eefddcf987955cd365477",
+  "dataset_fingerprint": "sha256:3faca008f85d3f58136cba9e88d0eda34fbb294873d6ad2d2215f456bdf10793",
+  "execution_environment": {
+    "cpu_count": 16,
+    "hostname": "jerichocheng-Lenovo-Legion-R9000P2021H",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "failure_cases": [],
+  "generated_at": "2026-12-06T04:24:44.530939+00:00",
+  "limitations": [
+    "L0/L1 only: no contact, friction, compliance, servo tracking or calibration.",
+    "Placement error covers samples that reached a placement; failures are counted separately.",
+    "The cell dimensions and camera pose are engineering assumptions, not measurements.",
+    "No real robot, DDS domain or device is involved."
+  ],
+  "metric_results": {
+    "completion_time_s": {
+      "count": 10,
+      "kind": "duration_s",
+      "max": 2.92,
+      "mean": 2.898,
+      "min": 2.88,
+      "missing": 0,
+      "p50": 2.9,
+      "p95": 2.92,
+      "unit": "s"
+    },
+    "ik_residual_mm": {
+      "count": 10,
+      "kind": "error_mm",
+      "max": 7.445169155917425,
+      "mean": 7.43746792303961,
+      "min": 7.429086403144216,
+      "missing": 0,
+      "p50": 7.436696380235808,
+      "p95": 7.445169155917425,
+      "unit": "mm"
+    },
+    "placement_error_mm": {
+      "count": 10,
+      "kind": "error_mm",
+      "max": 8.891873484728738,
+      "mean": 6.222548397644061,
+      "min": 3.781444534078938,
+      "missing": 0,
+      "p50": 6.08703350628696,
+      "p95": 8.891873484728738,
+      "unit": "mm"
+    },
+    "task_success_rate": {
+      "count": 10,
+      "kind": "success_rate",
+      "missing": 0,
+      "rate": 1.0,
+      "unit": "ratio"
+    },
+    "timeout_rate": {
+      "count": 10,
+      "kind": "rate",
+      "missing": 0,
+      "rate": 0.0,
+      "unit": "ratio"
+    }
+  },
+  "notes": [],
+  "random_seed": 0,
+  "repository_sha": "b113e909e02d35b34c7a02174d38d65284791e96",
+  "result": "pass",
+  "result_reason": "all safety, contract and performance thresholds passed",
+  "run_id": "sha256:1f6f7723c57205b59b558f7bdf4eda4cb418bc405abfa5d78d29d6c60d019837",
+  "schema": "jcheng.benchmark.run.v2",
+  "suite": {
+    "data_source": "simulation",
+    "id": "ocu-simulation-cell-v1",
+    "level": "L1",
+    "path": "benchmarks/suites/ocu-simulation-cell-v1.yaml",
+    "sha256": "93cb9d45f10e790c84f29b691f7966d4ab642f63c5787b0e8de1f53a62f1cc84",
+    "title": "OCU offline cell pick/insert task"
+  },
+  "threshold_results": [
+    {
+      "actual": 0.0,
+      "aggregate": "rate",
+      "metric": "timeout_rate",
+      "op": "<=",
+      "pass": true,
+      "tier": "safety",
+      "value": 0.0
+    },
+    {
+      "actual": 7.445169155917425,
+      "aggregate": "max",
+      "metric": "ik_residual_mm",
+      "op": "<=",
+      "pass": true,
+      "tier": "contract",
+      "value": 10.0
+    },
+    {
+      "actual": 1.0,
+      "aggregate": "rate",
+      "metric": "task_success_rate",
+      "op": ">=",
+      "pass": true,
+      "tier": "performance",
+      "value": 0.9
+    },
+    {
+      "actual": 8.891873484728738,
+      "aggregate": "p95",
+      "metric": "placement_error_mm",
+      "op": "<=",
+      "pass": true,
+      "tier": "performance",
+      "value": 15.0
+    }
+  ]
+}
