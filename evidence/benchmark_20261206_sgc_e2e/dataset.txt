@@ -1,8 +1,8 @@
 path: ../../benchmark-data/20261206_sgc_e2e/samples.jsonl
-sha256: 0b0330ac986d6dfa3226d573e74aa14d6797d4762325e21a3a58c305ad3c21da
+sha256: 8c087bd29d7e1ffb5bd44d21d7931326b6666a4d2c25d8c188fe36e5a60a8b2e
 samples: 4
 trial: sgc-e2e-20261206
 capture: generated 2026-12-06 by the research experiment; no hardware
-source_records: jcheng-skills replay/manifest.yaml (gen1.replay.20261206); canonical record hashes in the samples
+source_records: jcheng-skills replay/manifest.yaml (gen1.replay.20261206)
 scenario: reagent_transfer 0.1.0 (tray/frame proxy; success conditions not assessed)
-note: producer replay now exposes record_sha256 and dataset_sha256 and reports physical=not_assessed
+note: the dataset is exported outside the repository and is not committed.

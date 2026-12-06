@@ -9,7 +9,7 @@
 | Item | Value |
 |---|---|
 | Suite | `sgc-offline-e2e-v1` (L4, recorded) |
-| Dataset | 4 samples, one run, `sha256:0b0330ac…3c21da` |
+| Dataset | 4 samples, one run, `sha256:8c087bd2…a60a8b2e` |
 | Metric | `classification_match` rate 1.0 (4/4) |
 | Threshold | `rate >= 1.0` (pre-registered plumbing gate) |
 | Result | `pass` |
@@ -22,15 +22,13 @@ evidence JSONL → this benchmark report.
 
 | Sample | Skill | Record | Recorded | Expected | Match |
 |---|---|---|---|---|---|
-| `rec.align.five-point-20261205` | `precision.align` 0.2.0 | canonical `sha256:b8993a…` | failed | failed | yes |
-| `rec.grasp.close581-20261201` | `verify_grasp` 0.1.0 | canonical `sha256:1d0856…` | succeeded | succeeded | yes |
-| `rec.insertion.side-seated-20261205` | `verify_insertion` 0.2.0 | canonical `sha256:3ac217…` | succeeded | succeeded | yes |
-| `rec.place.tray-failed-20261201` | `place` 0.1.0 | canonical `sha256:9aac09…` | failed | failed | yes |
+| `rec.align.five-point-20261205` | `precision.align` 0.2.0 | `sha256:dabb31…` | failed | failed | yes |
+| `rec.grasp.close581-20261201` | `verify_grasp` 0.1.0 | `sha256:7c1375…` | succeeded | succeeded | yes |
+| `rec.insertion.side-seated-20261205` | `verify_insertion` 0.2.0 | `sha256:ceeef4…` | succeeded | succeeded | yes |
+| `rec.place.tray-failed-20261201` | `place` 0.1.0 | `sha256:93b404…` | failed | failed | yes |
 
 All four consumer checks passed: identity, observation, postconditions,
-evidence, status, replay. The producer now supplies the canonical
-`record_sha256` and the manifest `dataset_sha256`; the adapter does not repair
-them.
+evidence, status, replay.
 
 ## What this supports
 
@@ -50,8 +48,7 @@ them.
 - A physical task success or a robot capability; every sample is a replay.
 - Contract acceptance: the applications adapter is a candidate for an
   unaccepted contract, and the skills result is mapped to the candidate shape
-  explicitly (including `physical: not_assessed` for a replay; the producer now sets that
-value itself).
+  explicitly (including `physical: not_assessed` for a replay).
 - A statistical claim; four different records are a plumbing check, not four
   independent trials of one task.
 
