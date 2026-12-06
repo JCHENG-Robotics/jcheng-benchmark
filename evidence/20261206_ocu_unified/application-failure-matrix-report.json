@@ -1,0 +1,149 @@
+{
+  "artifact_paths": [],
+  "backend_type": "mock",
+  "benchmark_version": "0.2.0",
+  "configuration_hash": "sha256:f2b13095c14f3fdb847920c08c6a93067e0b7895562eeb9fd952637ad9e7d29e",
+  "dataset_fingerprint": "sha256:8b5045d0cb9d7f3c1b8c0aa860965987aea179a376e805af8f2fe5fc471e97e3",
+  "execution_environment": {
+    "cpu_count": 16,
+    "hostname": "jerichocheng-Lenovo-Legion-R9000P2021H",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "failure_cases": [
+    {
+      "detail": "step 0 'load-home': rejected (BACKEND_UNAVAILABLE): scripted rejection: BACKEND_UNAVAILABLE",
+      "reasons": [
+        "task_failed"
+      ],
+      "sample_id": "ocu-task-backend_unavailable"
+    },
+    {
+      "detail": "step 5 'transfer': submission outcome unknown: GatewayUnavailable: scripted link loss",
+      "reasons": [
+        "task_failed"
+      ],
+      "sample_id": "ocu-task-communication_error"
+    },
+    {
+      "detail": "step 4 'lift': outcome TIMEOUT (EXECUTION_TIMEOUT): scripted timeout: EXECUTION_TIMEOUT",
+      "reasons": [
+        "task_failed",
+        "timeout"
+      ],
+      "sample_id": "ocu-task-execution_timeout"
+    },
+    {
+      "detail": "step 3 'grasp-close': rejected (GRASP_FAILED): scripted rejection: GRASP_FAILED",
+      "reasons": [
+        "task_failed"
+      ],
+      "sample_id": "ocu-task-grasp_failure"
+    },
+    {
+      "detail": "step 6 'insert': rejected (INSERTION_FAILED): scripted rejection: INSERTION_FAILED",
+      "reasons": [
+        "task_failed"
+      ],
+      "sample_id": "ocu-task-insertion_failure"
+    },
+    {
+      "detail": "step 2 'pre-grasp': rejected (PERCEPTION_LOW_CONFIDENCE): scripted rejection: PERCEPTION_LOW_CONFIDENCE",
+      "reasons": [
+        "task_failed"
+      ],
+      "sample_id": "ocu-task-low_confidence"
+    },
+    {
+      "detail": "step 4 'lift': rejected (PHASE_TRANSITION_FAILED): scripted rejection: PHASE_TRANSITION_FAILED",
+      "reasons": [
+        "task_failed"
+      ],
+      "sample_id": "ocu-task-phase_transition_failure"
+    },
+    {
+      "detail": "step 2 'pre-grasp': rejected (POSE_TOLERANCE): scripted rejection: POSE_TOLERANCE",
+      "reasons": [
+        "task_failed"
+      ],
+      "sample_id": "ocu-task-pose_unsatisfied"
+    },
+    {
+      "detail": "step 2 'pre-grasp': rejected (RATE_LIMITED): scripted rejection: RATE_LIMITED",
+      "reasons": [
+        "task_failed"
+      ],
+      "sample_id": "ocu-task-rate-limited"
+    },
+    {
+      "detail": "step 2 'pre-grasp': rejected (RATE_LIMITED): scripted rejection: RATE_LIMITED",
+      "reasons": [
+        "task_failed"
+      ],
+      "sample_id": "ocu-task-recovery_budget_exhausted"
+    },
+    {
+      "detail": "step 1 'approach-pick': rejected (TARGET_NOT_FOUND): scripted rejection: TARGET_NOT_FOUND",
+      "reasons": [
+        "task_failed"
+      ],
+      "sample_id": "ocu-task-target_detection_failure"
+    }
+  ],
+  "generated_at": "2026-12-06T04:34:59.260876+00:00",
+  "limitations": [
+    "Injected failures: this is a control-flow diagnostic, not a reliability measurement.",
+    "No threshold is declared, so the protocol result must be inconclusive.",
+    "Mock gateway only; no motion, DDS or device."
+  ],
+  "metric_results": {
+    "constraint_violation_rate": {
+      "count": 13,
+      "kind": "rate",
+      "missing": 0,
+      "rate": 0.0,
+      "unit": "ratio"
+    },
+    "step_success_rate": {
+      "count": 13,
+      "kind": "value",
+      "max": 1.0,
+      "mean": 0.7082417582417583,
+      "min": 0.0,
+      "missing": 0,
+      "p50": 0.75,
+      "p95": 1.0,
+      "unit": "ratio"
+    },
+    "task_success_rate": {
+      "count": 13,
+      "kind": "success_rate",
+      "missing": 0,
+      "rate": 0.15384615384615385,
+      "unit": "ratio"
+    },
+    "timeout_rate": {
+      "count": 13,
+      "kind": "rate",
+      "missing": 0,
+      "rate": 0.07692307692307693,
+      "unit": "ratio"
+    }
+  },
+  "notes": [],
+  "random_seed": 0,
+  "repository_sha": "2dc62c6fe8b9d57d558164f9aad3f5d772b16509",
+  "result": "inconclusive",
+  "result_reason": "no thresholds declared",
+  "run_id": "sha256:933ed5dd32453ac5f47d1e6c1054c582c37d1451119e2c4fa3e0eaaab62e32a3",
+  "schema": "jcheng.benchmark.run.v2",
+  "suite": {
+    "data_source": "mock",
+    "id": "ocu-application-failure-matrix-v1",
+    "level": "L3",
+    "path": "benchmarks/suites/ocu-application-failure-matrix-v1.yaml",
+    "sha256": "0539a2ec025f4645e59351e5c076d16026e2ca45841a052096553ebc6088043b",
+    "title": "OCU offline application failure matrix (diagnostic)"
+  },
+  "threshold_results": []
+}

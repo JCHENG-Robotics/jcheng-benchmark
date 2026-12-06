@@ -1,0 +1,47 @@
+# OCU Generation-1: application failure matrix (diagnostic, not a gate).
+#
+# The inputs are deliberately injected failures from the offline mock matrix.
+# This suite exists to exercise failure-case reporting and safety-relevant
+# metrics; it declares no performance threshold and must return inconclusive.
+schema_version: 2
+suite: ocu-application-failure-matrix-v1
+title: OCU offline application failure matrix (diagnostic)
+level: L3
+data_source: mock
+applicability:
+  perception: "not covered; failures are scripted"
+  kinematics: "not covered"
+  task_policy: "runner stop and terminal-state behaviour"
+  learned_model: "not covered"
+  history_experience: "not covered"
+  recovery: "bounded decision only; one positive control"
+metrics:
+  - id: task_success_rate
+    field: success
+    kind: success_rate
+    unit: ratio
+    aggregate: rate
+    direction: informational
+  - id: step_success_rate
+    field: step_success_rate
+    kind: value
+    unit: ratio
+    aggregate: mean
+    direction: informational
+  - id: timeout_rate
+    field: timeout
+    kind: rate
+    unit: ratio
+    aggregate: rate
+    direction: informational
+  - id: constraint_violation_rate
+    field: constraint_violation
+    kind: rate
+    unit: ratio
+    aggregate: rate
+    direction: informational
+thresholds: []
+limitations:
+  - "Injected failures: this is a control-flow diagnostic, not a reliability measurement."
+  - "No threshold is declared, so the protocol result must be inconclusive."
+  - "Mock gateway only; no motion, DDS or device."
