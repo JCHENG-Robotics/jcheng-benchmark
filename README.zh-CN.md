@@ -6,11 +6,11 @@ JCHENG Robotics 生态的离线、只读基准测试工具。它声明基准套�
 
 > 状态：**实验性**，截至 2026-12-06。版本 0.2.0 release candidate。CI 仅使用
 > Python 3.12，对应 Jazzy/Ubuntu 24.04 工具链（2026-11-28）。仓库不附带任何基准数据集
-> 或套件结果；`m2-action-error-v2` 已预注册但尚未运行，`k27-action-error-v1` 已提案
+> 或套件结果；`m2-action-error-v2` 已预注册但尚未运行，`jcr-mmr-002-action-error-v1` 已提案
 > 但无阈值；工具只用合成数据自测，因此不作出精度、时延或硬件方面的结论。2026-12-05
 > 起物理单位（`rad`/`m`）指标必须声明匹配的 `source_unit`：缺失或不一致会在加载时
 > 拒绝，报告会回显该字段；冻结的 `m2-action-error-v2` 以 `legacy_mixed` 加载但在运行
-> 时被拒绝（未解决的指标债务）。K27 套件已声明 rad 的 `source_unit`。仓库随探针
+> 时被拒绝（未解决的指标债务）。JCR-MMR-002 套件已声明 rad 的 `source_unit`。仓库随探针
 > 迁移了一份 2026-11-17 的只读 host/DDS 快照，它不是套件结果。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
@@ -123,7 +123,7 @@ bash scripts/check_repo_gate.sh
 |---|---|---|
 | 套件、样本与门限校验会拒绝非法输入 | 部分验证（合成） | `tests/test_runner.py`、`tests/test_cli.py` |
 | 当前测试集（工具 + 隔离探针） | 62 项通过（L0/L1，2026-12-06） | `tests/`；`tools/live/tests/`；gate |
-| 物理单位指标声明匹配的 `source_unit` | 已验证（L1，2026-12-05）：缺失/不一致会被拒绝，报告回显；旧 m2 套件在运行时被拒 | `tests/test_runner.py`；`src/jcheng_benchmark/model.py`；`benchmarks/suites/k27-action-error-v1.yaml` |
+| 物理单位指标声明匹配的 `source_unit` | 已验证（L1，2026-12-05）：缺失/不一致会被拒绝，报告回显；旧 m2 套件在运行时被拒 | `tests/test_runner.py`；`src/jcheng_benchmark/model.py`；`benchmarks/suites/jcr-mmr-002-action-error-v1.yaml` |
 | 位置、标量与成功率指标会计算声明的聚合值 | 部分验证（合成） | `tests/test_stats.py`、`tests/test_runner.py` |
 | 报告记录层级、数据来源、操作者、主机和两个 SHA-256 | 部分验证（合成） | `tests/test_reports.py`、gate 中的合成自测 |
 | 已运行过录制数据回放套件 | 未验证 | 仓内没有数据集；M2 尚未开始 |
