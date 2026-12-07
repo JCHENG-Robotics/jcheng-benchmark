@@ -6,7 +6,7 @@
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: the offline benchmark harness, its protocol, the repository gate, the
 > quarantined live probe migrated from the baseline, and the two declared
-> recorded-data suites (`m2-action-error-v2`, `k27-action-error-v1`).
+> recorded-data suites (`m2-action-error-v2`, `jcr-mmr-002-action-error-v1`).
 > The harness passes its unit and synthetic self-tests, but no recorded dataset
 > has been processed and no suite has run on hardware. The only hardware record
 > is the migrated 2026-11-17 host/DDS snapshot, which is not a suite result.
@@ -20,7 +20,7 @@
 | Repository structure and boundary | `bash scripts/check_repo_gate.sh` | L0 | pass (local, 2026-11-26) | `scripts/check_repo_gate.sh` |
 | Shipped suite validation | `jcheng-benchmark validate --spec benchmarks/suites/*.yaml` | L0 | pass | `benchmarks/suites/` |
 | Unit and CLI tests | `python3 -m pytest -q` | L1 | pass (62 tests, 2026-12-06; 50 at the first snapshot) | `tests/`; `tools/live/tests/` |
-| Declared suites validate | `jcheng-benchmark validate --spec benchmarks/suites/*.yaml` | L0 | pass (`m2-action-error-v2`, `k27-action-error-v1`) | `benchmarks/suites/` |
+| Declared suites validate | `jcheng-benchmark validate --spec benchmarks/suites/*.yaml` | L0 | pass (`m2-action-error-v2`, `jcr-mmr-002-action-error-v1`) | `benchmarks/suites/` |
 | Physical-unit guard | `python3 -m pytest -q tests/test_runner.py` | L1 | pass — `rad`/`m` without `source_unit` rejected; mismatch rejected; reports echo it; legacy m2 is `legacy_mixed` and refused at run | `src/jcheng_benchmark/model.py`; `src/jcheng_benchmark/runner.py`; `tests/test_runner.py` |
 | Synthetic self-test | `jcheng-benchmark run --spec tests/fixtures/synthetic/suite.yaml ...` | L2 | pass (synthetic data only) | `tests/fixtures/synthetic/`; gate output |
 | Live-probe confinement | `python3 -m pytest -q tests/test_live_probe_boundary.py` | L0 | pass (local, 2026-11-26) | `tests/test_live_probe_boundary.py`; `tools/live/` |
@@ -45,7 +45,7 @@
 | Item | Reason | Risk |
 |---|---|---|
 | Any fixed-point, cross-view, latency or success benchmark | No recorded dataset is committed | No benchmark number exists |
-| K27 cross-session action error as a physical/task metric | `k27-action-error-v1` targets the teleop command cache, not a measured joint state; it has no threshold and no shipped dataset/report | The number would measure command-target prediction only |
+| JCR-MMR-002 cross-session action error as a physical/task metric | `jcr-mmr-002-action-error-v1` targets the teleop command cache, not a measured joint state; it has no threshold and no shipped dataset/report | The number would measure command-target prediction only |
 | Threshold provenance for a real suite | Templates have no thresholds; a real threshold needs a cited source | A copied threshold could misrepresent the source gate |
 | Replay of a real recording | M2 is not started | Export and schema compatibility are untested |
 | Re-run of the live probe in this repository | The tool and its 2026-11-17 snapshot were migrated; no hardware session was held here | The snapshot may drift with RMW, link or image changes |

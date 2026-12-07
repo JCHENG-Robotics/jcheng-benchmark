@@ -35,7 +35,7 @@ All notable changes to this project are documented here. Format based on
   threshold of ≤1° for the next PiPER X holdout, with the source in
   `limitations`. No dataset or report ships; do not run it against the
   2026-11-30 learning samples.
-- Proposed `k27-action-error-v1` (L4, recorded): a K27 cross-session
+- Proposed `jcr-mmr-002-action-error-v1` (L4, recorded): a JCR-MMR-002 cross-session
   action-error replay suite for the legacy 16-D teleop command target, with a
   session-held-out split (0813/0814/0815/0817 → 0818 → 0826). No threshold,
   dataset or report ships; the state channel is a command cache, so the suite
@@ -58,7 +58,7 @@ All notable changes to this project are documented here. Format based on
   loader rejects a physical unit without a matching `source_unit`, and a
   mismatch between `unit` and `source_unit` is rejected so a metre/radian
   source cannot be thresholded. Reports echo `source_unit`.
-  `k27-action-error-v1` declares its radian `source_unit`. The frozen
+  `jcr-mmr-002-action-error-v1` declares its radian `source_unit`. The frozen
   `m2-action-error-v2` keeps its bytes, loads as `legacy_mixed` and is refused
   at run time (unresolved metric debt) until a unit-consistent suite replaces
   it. Tests: `tests/test_runner.py`.
