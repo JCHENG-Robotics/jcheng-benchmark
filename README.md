@@ -12,8 +12,7 @@ not installed, not imported by the harness and produces raw snapshots rather
 than benchmark reports.
 
 > Status: **Experimental** as of 2026-12-06. Version 0.2.0 release candidate. CI targets Python
-> 3.12 only on the Jazzy/Ubuntu 24.04 toolchain (2026-11-28). No benchmark
-> dataset or suite result ships with the repository; the `m2-action-error-v2`
+> 3.12 only on the Jazzy/Ubuntu 24.04 toolchain (2026-11-28). The SGC replay report ships with the repository; its source dataset is external. The `m2-action-error-v2`
 > and `jcr-mmr-002-action-error-v1` suites are declared but unrun (JCR-MMR-002 is proposed with
 > no threshold), and the harness is exercised
 > only by synthetic self-tests, so no accuracy, latency or hardware claim is
@@ -24,6 +23,10 @@ than benchmark reports.
 > its radian `source_unit`. One read-only host/DDS snapshot (2026-11-17) was
 > migrated with its probe from the frozen `jcheng-manipulation` baseline; it is
 > not a suite result. English canonical; the Chinese README is a translation.
+
+## Scenario–skill replay evidence (2026-12-07)
+
+The [SGC recorded-data rerun](evidence/benchmark_20261206_sgc_e2e_r2/report.md) passed its classification-preservation threshold on four samples from one trial.
 
 ## Scope and boundary
 
