@@ -1,0 +1,139 @@
+# GSH grasp-stability suite (L2, MuJoCo physics).
+#
+# Definitional companion to dtc-crm-contact-v1. That suite gates the *task*
+# (pick / carry / insert). This one gates the *object-to-gripper relationship*,
+# which is where the DTC-CRM failure actually lived: the tray arrived 7.12 mm
+# off while the arm tracked its own waypoint to better than 0.3 mm.
+#
+# Thresholds are set from the measured fixture, not from what the controller
+# achieves. Level D (0.4 mm) is the alignment the measured 0.5 mm/side slot
+# clearance buys before the tray jams; it is NOT a verified real insertion
+# requirement.
+#
+# The declared baseline below is the DTC-CRM configuration (original pad
+# collision boxes, joint-space step command). The GSH campaign measured that
+# configuration as FAILING level D and a trajectory-shaped configuration as
+# PASSING it on the same engine and fixture. Both results are recorded, and the
+# suite stays declared against the frozen baseline until a reviewer accepts the
+# alternative as the new reference.
+#
+# Level L2 = rigid-body contact physics in one engine. Not L3, not hardware.
+schema_version: 2
+suite: gsh-grasp-stability-v1
+title: GSH object-pose preservation under grasp and transport (measured tray)
+level: L2
+data_source: simulation
+applicability:
+  perception: "not covered (privileged simulator pose; ORACLE drift signal only in T4)"
+  kinematics: "repo piper_x chain, joint6=0 branch, link6 tool frame"
+  task_policy: "fixed waypoint sequence with convergence-gated phase transitions"
+  learned_model: "not covered"
+  history_experience: "not covered"
+  recovery: "T4 slow-down/stop on oracle drift; bounded, measured"
+  contact: "one engine only (MuJoCo mjData.contact, condim=6 elliptic cone)"
+metrics:
+  - id: grasp_detected
+    field: hold_samples_with_contact
+    kind: count
+    unit: samples
+    aggregate: count
+    direction: higher_is_better
+  - id: grasp_success
+    field: grasp_present
+    kind: success_rate
+    unit: ratio
+    aggregate: rate
+    direction: higher_is_better
+  - id: lift_success
+    field: lift_height_mm
+    kind: value
+    unit: mm
+    aggregate: min
+    direction: higher_is_better
+  - id: static_hold_slip_mm
+    field: hold_slip_mm
+    kind: value
+    unit: mm
+    aggregate: max
+    direction: lower_is_better
+  - id: object_relative_drift_mm
+    field: transport_drift_mm
+    kind: value
+    unit: mm
+    aggregate: max
+    direction: lower_is_better
+  - id: rotation_drift_deg
+    field: rotation_drift_deg
+    kind: value
+    unit: deg
+    aggregate: max
+    direction: lower_is_better
+  - id: transport_error_mm
+    field: transport_error_mm
+    kind: value
+    unit: mm
+    aggregate: max
+    direction: lower_is_better
+  - id: transport_time_s
+    field: transport_duration_s
+    kind: duration_s
+    unit: s
+    aggregate: max
+    direction: lower_is_better
+thresholds:
+  - metric: grasp_detected
+    aggregate: count
+    op: ">="
+    value: 1
+    tier: contract
+  - metric: lift_success
+    aggregate: min
+    op: ">="
+    value: 100.0
+    tier: contract
+  - metric: static_hold_slip_mm
+    aggregate: max
+    op: "<="
+    value: 0.5
+    tier: contract
+  - metric: rotation_drift_deg
+    aggregate: max
+    op: "<="
+    value: 1.0
+    tier: contract
+  - metric: transport_error_mm
+    aggregate: max
+    op: "<="
+    value: 5.0
+    tier: contract
+  - metric: transport_error_mm
+    aggregate: max
+    op: "<="
+    value: 1.0
+    tier: performance
+  - metric: transport_error_mm
+    aggregate: max
+    op: "<="
+    value: 0.4
+    tier: performance
+  - metric: object_relative_drift_mm
+    aggregate: max
+    op: "<="
+    value: 0.5
+    tier: performance
+  - metric: grasp_success
+    aggregate: rate
+    op: ">="
+    value: 0.9
+    tier: performance
+limitations:
+  - "L2 only: one engine, rigid bodies, engine-default contact stiffness."
+  - "Pad collision geometry is two boxes per finger (G0). The measured 55.25 x 20.85 mm face (G1) is available as a variant and changed transport error by 0.69 mm, far less than the trajectory change."
+  - "Pad thickness 3.0 mm and mounting offset are ASSUMED/UNKNOWN, not measured."
+  - "Friction 0.30 is a literature value. MuJoCo's geom priority=1 on the pad means the effective contact coefficient follows the PAD geom; the tray value has no effect (measured)."
+  - "The gripper position servo is force-saturated at +-20 N in every grasp, so closure is a command, not a calibrated force. Simulated clamp force is not a hardware rating."
+  - "Arm endpoint accuracy under vertical load is ~4 mm at this model's joint friction; horizontal tracking is sub-millimetre. Only the horizontal metric is thresholded here."
+  - "Tray corner radius / chamfer is unknown; the self-centering variants are SIMULATION CONCEPTS and NOT HARDWARE VALIDATED."
+  - "Verification uses simulator pose, not perception. ORACLE drift/pose usages are labelled."
+  - "Gazebo disagrees with MuJoCo on the grasp outcome (register X-002); no engine is authoritative."
+  - "Frozen baseline (DTC-CRM, 2026-12-08): transport 4.97 mm at mu=0.30 step motion, level A only. GSH trajectory-shaped configuration measured 0.03-0.25 mm (level D) on the same engine; not yet accepted as the reference."
