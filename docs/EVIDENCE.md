@@ -1,7 +1,8 @@
 # Evidence storage
 
-> Status: **v0.1.0 plus one migrated live snapshot** as of 2026-11-26. No
-> `benchmark-report` v1 result has been recorded.
+> Status: **four harness report bundles and one migrated live snapshot** as of
+> 2026-12-06. The replay bundles are `inconclusive` (no threshold); the SGC E2E
+> closure rerun passes a pre-registered plumbing gate. None is a hardware result.
 
 ## 1. Directory naming
 
@@ -69,14 +70,26 @@ Reports are append-only:
 
 ## 6. Current contents
 
-- `host_benchmark_20261117_session4/` — the only evidence bundle; a read-only
-  host/DDS snapshot migrated on 2026-11-26 from the frozen
-  `jcheng-manipulation` baseline. It is not a harness report and no suite
-  threshold was evaluated.
+- `host_benchmark_20261117_session4/` — a read-only host/DDS snapshot migrated
+  on 2026-11-26 from the frozen `jcheng-manipulation` baseline. It is not a
+  harness report and no suite threshold was evaluated.
+- `benchmark_20261206_skill_replay/` — the first harness report. Suite
+  `skill-replay-agreement-v1`, 8 rows, 3 trials, no threshold, result
+  `inconclusive`. The eight rows are correlated and are not eight independent
+  experiments; the bundle's README states this.
+- `benchmark_20261206_skill_replay_groups/` — the group-aware rerun. Suite
+  `skill-replay-agreement-by-trial-v1`, `sample_unit: trial`, 8 rows in 3
+  groups, independent count 3, no threshold, result `inconclusive`. This
+  bundle closes H-05.
+- `benchmark_20261206_sgc_e2e/` — the first `sgc-offline-e2e-v1` run; kept but
+  superseded by the closure rerun.
+- `benchmark_20261206_sgc_e2e_r2/` — the closure rerun after the producer fix:
+  4 replay records, `classification_match` 1.0, threshold `rate >= 1.0`
+  (plumbing only), `pass`, reproducible. The scenario's vial/rack conditions are
+  not assessed.
 
-`v0.1.0` has no recorded dataset and no harness benchmark result. The synthetic
-fixture under `tests/fixtures/synthetic/` is a harness self-test and is not
-stored here as evidence.
+The synthetic fixture under `tests/fixtures/synthetic/` is a harness self-test
+and is not stored here as evidence.
 
 ## 7. Migrated live-probe snapshots
 

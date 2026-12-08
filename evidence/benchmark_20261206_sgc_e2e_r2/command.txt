@@ -1,0 +1,5 @@
+# SGC closure rerun after the producer fix.
+# Dataset SHA-256: 0b0330ac986d6dfa3226d573e74aa14d6797d4762325e21a3a58c305ad3c21da
+cd jcheng-benchmark
+PYTHONPATH=src python3 -m jcheng_benchmark validate --spec benchmarks/suites/sgc-offline-e2e-v1.yaml
+PYTHONPATH=src python3 -m jcheng_benchmark run --spec benchmarks/suites/sgc-offline-e2e-v1.yaml --data ../../benchmark-data/20261206_sgc_e2e/samples.jsonl --json evidence/benchmark_20261206_sgc_e2e_r2/report.json --markdown evidence/benchmark_20261206_sgc_e2e_r2/report.md --operator "automated ZCode session" --host "operator workstation" --note "SGC closure rerun after the producer fix; scenario conditions not assessed"

@@ -1,0 +1,9 @@
+path: ../../benchmark-data/20261206_skill_replay/samples.jsonl
+sha256: c67d1746b90a36b7930beb83539a9ce1ada7d7a4d1cbc68cc5a45d2d72c3a5eb
+bytes: 748
+samples: 8
+groups: 3 (align-20261205, grasp-20261201, side-20261205)
+capture: derived from the jcheng-skills Generation-1 replay corpus, 2026-12-01..2026-12-05
+source_repository: jcheng-skills
+source_commit: merged main f97f1b7 (skills #2/#3/#4)
+note: the dataset is exported outside the repository and is not committed.

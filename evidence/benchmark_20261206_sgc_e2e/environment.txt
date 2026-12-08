@@ -1,0 +1,7 @@
+host: operator workstation
+os: Linux (workstation)
+python: 3.12.3
+PyYAML: 6.0.1
+container: none
+load: none; offline CPU-only harness
+dependencies: skills replay provider from .worktrees/skills-sgc-20261206; applications adapter from .worktrees/applications-sgc-20261206

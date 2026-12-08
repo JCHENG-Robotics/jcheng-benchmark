@@ -1,0 +1,8 @@
+host: operator workstation
+os: Linux (workstation)
+python: 3.12.3
+PyYAML: 6.0.1
+container: none
+load: none; offline CPU-only harness
+producer: jcheng-skills 07c4080f02abe002b01c784432f483b148623e8c
+consumer: jcheng-applications 3744656

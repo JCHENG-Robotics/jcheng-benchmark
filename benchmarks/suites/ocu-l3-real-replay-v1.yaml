@@ -1,0 +1,69 @@
+# OCU Closure L3 — real historical replay integrity (offline).
+#
+# Scope: replay one recorded, real-robot episode in observation mode and check
+# data integrity/reproducibility. It is not a task-success measurement and not
+# a new live-robot experiment.
+schema_version: 2
+suite: ocu-l3-real-replay-v1
+title: OCU Closure L3 real-data replay integrity (offline)
+level: L3
+data_source: recorded
+applicability:
+  perception: "not covered; images are indexed but not decoded in this run"
+  kinematics: "recorded state only; no plant in the loop"
+  task_policy: "not covered; episode outcome is 'unknown'"
+  learned_model: "not covered"
+  history_experience: "not covered"
+  recovery: "not covered"
+metrics:
+  - id: replay_integrity
+    field: success
+    kind: success_rate
+    unit: ratio
+    aggregate: rate
+    direction: higher_is_better
+  - id: frame_count
+    field: frame_count
+    kind: count
+    unit: frames
+    aggregate: count
+    direction: informational
+  - id: state_reconstruction_error_rad
+    field: state_reconstruction_max_abs_diff
+    kind: value
+    unit: rad
+    aggregate: max
+    direction: lower_is_better
+  - id: action_alignment_rad
+    field: action_alignment_max_abs_diff
+    kind: value
+    unit: rad
+    aggregate: max
+    direction: informational
+  - id: replay_motion_authority_absent
+    field: safety_tier_passed
+    kind: rate
+    unit: ratio
+    aggregate: rate
+    direction: higher_is_better
+thresholds:
+  - metric: replay_motion_authority_absent
+    aggregate: rate
+    op: ">="
+    value: 1.0
+    tier: safety
+  - metric: replay_integrity
+    aggregate: rate
+    op: ">="
+    value: 1.0
+    tier: contract
+  - metric: state_reconstruction_error_rad
+    aggregate: max
+    op: "<="
+    value: 1.0e-9
+    tier: contract
+limitations:
+  - "One recorded episode. It shows the reader/replay chain, not dataset-wide quality."
+  - "The episode outcome is 'unknown'; replay integrity is not task success."
+  - "Action alignment is descriptive and has no threshold."
+  - "Recorded real-robot data replayed offline is not a new hardware experiment and carries no motion authority."

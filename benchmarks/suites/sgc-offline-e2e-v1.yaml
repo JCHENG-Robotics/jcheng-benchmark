@@ -1,0 +1,36 @@
+schema_version: 1
+suite: sgc-offline-e2e-v1
+title: SGC offline scenario-skill replay chain
+level: L4
+data_source: recorded
+description: >-
+  End-to-end plumbing check from a declared scenario through the isolated
+  applications consumer adapter and the skills replay provider to an evidence
+  dataset. It classifies recorded replay outcomes; it does not evaluate the
+  scenario's vial/rack success conditions.
+min_samples: 4
+metrics:
+  - id: classification_match
+    kind: success_rate
+    source: classification_match
+    unit: ratio
+thresholds:
+  - metric: classification_match
+    aggregate: rate
+    op: ">="
+    value: 1.0
+limitations:
+  - This is a plumbing gate for the scenario→applications→skills→replay chain,
+    not a reagent-transfer success rate.
+  - The scenario instance is the tray/frame proxy; none of the scenario's
+    vial/rack success conditions or metrics are assessed.
+  - Every sample is an L4 replay of a historical record; no robot, camera, DDS
+    or motion was used.
+  - The applications consumer adapter is a candidate for an unaccepted
+    contract; the skills replay result is mapped to the candidate shape
+    explicitly.
+  - A match means the recorded classification was preserved and the consumer
+    accepted the result; it does not mean a new execution succeeded.
+  - The dataset is exported outside this repository and pinned by SHA-256.
+  - The threshold 1.0 is pre-registered for the plumbing chain only; it is not
+    a physical or safety gate.
