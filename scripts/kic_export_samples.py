@@ -64,14 +64,16 @@ def _historical_rows(path: Path) -> list[dict[str, object]]:
                 "frames_below_base_plane": int(episode["frames_below_base_plane"]),
                 "state_firmware_violations": int(episode["state_firmware_violations"]),
                 "state_urdf_violations": int(episode["state_urdf_violations"]),
-                "k1_translation_max_m": k1_t if k1_t is not None else 0.0,
-                "k1_orientation_max_rad": k1_r if k1_r is not None else 0.0,
+                "k1_translation_max_m": k1_t,
+                "k1_orientation_max_rad": k1_r,
                 "success": bool(
                     frames > 0
                     and valid == frames
                     and episode["state_firmware_violations"] == 0
-                    and (k1_t is None or k1_t <= TOL_M)
-                    and (k1_r is None or k1_r <= TOL_RAD)
+                    and k1_t is not None
+                    and k1_r is not None
+                    and k1_t <= TOL_M
+                    and k1_r <= TOL_RAD
                 ),
             }
         )
@@ -93,9 +95,14 @@ def main() -> int:
     parser.add_argument("--out-dir", required=True)
     args = parser.parse_args()
     out = Path(args.out_dir)
-    engine_rows = _engine_rows(Path(args.mujoco_json), "mujoco") + _engine_rows(
-        Path(args.gazebo_json), "gazebo-sdf"
-    )
+    mujoco_rows = _engine_rows(Path(args.mujoco_json), "mujoco")
+    gazebo_rows = _engine_rows(Path(args.gazebo_json), "gazebo-sdf")
+    if not mujoco_rows or not gazebo_rows:
+        raise SystemExit(
+            "both engines must contribute measurements: "
+            f"mujoco={len(mujoco_rows)} gazebo-sdf={len(gazebo_rows)}"
+        )
+    engine_rows = mujoco_rows + gazebo_rows
     historical_rows = _historical_rows(Path(args.historical_json))
     _write(out / "engine-consistency.jsonl", engine_rows)
     _write(out / "historical-reconstruction.jsonl", historical_rows)
