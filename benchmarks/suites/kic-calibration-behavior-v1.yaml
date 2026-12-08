@@ -1,0 +1,32 @@
+# KIC-20261208-G1.1 — synthetic calibration behavior gate.
+#
+# Each sample is one synthetic experiment. Success means the solver behaved
+# correctly: recovered an identifiable case within the declared tolerance, or
+# refused/flagged a gauge or poor-excitation case. This is a behavior gate,
+# not a physical accuracy or calibration claim.
+schema_version: 1
+suite: kic-calibration-behavior-v1
+title: KIC synthetic calibration behavior (offset/TCP/gauge/outlier)
+level: L1
+data_source: mock
+description: >-
+  Six deterministic synthetic calibration experiments exercising identifiable
+  recovery, base/TCP gauge, robust outliers, poor excitation and sign search.
+min_samples: 6
+metrics:
+  - id: calibration_behavior
+    kind: success_rate
+    source: success
+    unit: ratio
+    source_unit: ratio
+thresholds:
+  - metric: calibration_behavior
+    aggregate: rate
+    op: ">="
+    value: 1.0
+limitations:
+  - "Synthetic observations only; no real robot, camera, tracker or calibration."
+  - "Success is correct solver behavior, not parameter accuracy; actual errors and conditioning are in calibration_synthetic.json."
+  - "The gauge and poor-excitation cases are expected to be non-identifiable; their success means the solver did not claim a false 9/12-parameter recovery."
+  - "No candidate calibration is written to a production model or controller."
+  - "Threshold is a behavior gate fixed before the run; do not reinterpret it as physical accuracy."

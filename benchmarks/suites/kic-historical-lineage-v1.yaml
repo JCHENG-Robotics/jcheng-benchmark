@@ -1,0 +1,42 @@
+# KIC-20261208-G1.1 — historical 94-state lineage gate.
+#
+# The samples are the 94 skipped raw frames whose state is unique after the
+# documented 586-frame image dedup. They are evidence of data lineage, not 94
+# independent experiments and not a mapping-error metric.
+schema_version: 1
+suite: kic-historical-lineage-v1
+title: KIC 1127-20/reference residual lineage attribution
+level: L4
+data_source: recorded
+description: >-
+  Verifies that each of the 94 "residual" reference states is a unique-state
+  frame skipped by the documented image dedup, and that no native state is
+  unmatched.
+min_samples: 94
+metrics:
+  - id: unmatched_native_max
+    kind: scalar
+    source: unmatched_native
+    aggregate: max
+    unit: count
+    source_unit: count
+  - id: lineage_attributed
+    kind: success_rate
+    source: success
+    unit: ratio
+    source_unit: ratio
+thresholds:
+  - metric: unmatched_native_max
+    aggregate: max
+    op: "<="
+    value: 0
+  - metric: lineage_attributed
+    aggregate: rate
+    op: ">="
+    value: 1.0
+limitations:
+  - "The 94 rows are correlated skipped frames, not independent experiments."
+  - "Nearest-state distances are recorded but not thresholded; they are not mapping errors."
+  - "The attribution is a data-lineage result, not physical validation."
+  - "The 1127-20 mapping remains INFERRED; this suite does not change that."
+  - "No real robot, device or motion was used."
