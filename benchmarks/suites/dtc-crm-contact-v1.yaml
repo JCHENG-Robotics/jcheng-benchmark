@@ -1,0 +1,99 @@
+# DTC-CRM contact-rich tray pick/insert suite (L2, MuJoCo physics).
+#
+# Thresholds are set from MEASURED geometry, not from what the current controller
+# achieves: the slot allows 0.4 mm lateral error before it jams, so the gates are
+# expressed against that and the current system is expected to FAIL them until
+# the grasp is rigid or in-hand pose feedback exists.
+#
+# Level L2 = rigid-body contact physics in one engine. It is not L3 (no real
+# trajectory) and not hardware. A pass would still not be a real-robot claim.
+schema_version: 2
+suite: dtc-crm-contact-v1
+title: DTC-CRM tray pick / carry / insert on the measured fixture
+level: L2
+data_source: simulation
+applicability:
+  perception: "not covered (privileged simulator pose)"
+  kinematics: "repo piper_x chain, joint6=0 branch"
+  task_policy: "fixed waypoint sequence, bounded x correction"
+  learned_model: "not covered"
+  history_experience: "not covered"
+  recovery: "bounded +-3 mm arm correction; measured ineffective"
+  contact: "one engine only (MuJoCo mjData.contact)"
+metrics:
+  - id: contact_detected
+    field: c2_contact_pairs
+    kind: count
+    unit: pairs
+    aggregate: count
+    direction: higher_is_better
+  - id: lift_success
+    field: lift_m
+    kind: value
+    unit: m
+    aggregate: min
+    direction: higher_is_better
+  - id: hold_slip_mm
+    field: hold_slip_m
+    kind: error_mm
+    unit: mm
+    aggregate: max
+    direction: lower_is_better
+  - id: transport_error_mm
+    field: transport_error_mm
+    kind: value
+    unit: mm
+    aggregate: max
+    direction: lower_is_better
+  - id: seat_error_mm
+    field: seat_error_mm
+    kind: value
+    unit: mm
+    aggregate: max
+    direction: lower_is_better
+  - id: insertion_success_rate
+    field: seated
+    kind: success_rate
+    unit: ratio
+    aggregate: rate
+    direction: higher_is_better
+thresholds:
+  - metric: contact_detected
+    aggregate: count
+    op: ">="
+    value: 1
+    tier: contract
+  - metric: lift_success
+    aggregate: min
+    op: ">="
+    value: 0.03
+    tier: contract
+  - metric: hold_slip_mm
+    aggregate: max
+    op: "<="
+    value: 1.0
+    tier: contract
+  - metric: transport_error_mm
+    aggregate: max
+    op: "<="
+    value: 0.4
+    tier: performance
+  - metric: seat_error_mm
+    aggregate: max
+    op: "<="
+    value: 0.8
+    tier: performance
+  - metric: insertion_success_rate
+    aggregate: rate
+    op: ">="
+    value: 0.9
+    tier: performance
+limitations:
+  - "L2 only: one engine, rigid bodies, engine-default contact stiffness."
+  - "Finger contact is two boxes per finger, not the measured 55.25 x 20.85 mm pad face."
+  - "Friction 0.30 is a literature value; PETG-HF pair friction is unmeasured."
+  - "Finger stroke / grip-force calibration is unresolved (PARAM-GRIP-STROKE), so closure is a command, not a force."
+  - "Tray corner radius / chamfer is unknown; no lead-in is modelled."
+  - "Verification uses simulator pose, not perception."
+  - "Gazebo disagrees with MuJoCo on the grasp outcome (register X-002); no engine is authoritative yet."
+  - "Baseline measured on 2026-12-08: transport 7.12 mm, seat error 2.45 mm, insertion 0.0 - this suite currently FAILS."
