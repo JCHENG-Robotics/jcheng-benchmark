@@ -1,0 +1,27 @@
+schema_version: 2
+suite: ocm-c4-transport-v1
+title: OCM matched held-tray transport and horizontal alignment
+level: L2
+data_source: simulation
+applicability:
+  perception: "Run each observation/controller arm separately, with mode recorded in sample provenance."
+  kinematics: "PiPER X model flange and CRM tray, MuJoCo; physical TCP unresolved."
+  contact: "Privileged contact-presence interlock in every arm."
+metrics:
+  - {id: planar_error_mm, field: planar_error_mm, kind: value, unit: mm, aggregate: max, direction: lower_is_better}
+  - {id: attitude_error_deg, field: attitude_error_deg, kind: value, unit: deg, aggregate: max, direction: lower_is_better}
+  - {id: level_a_retained, field: c4_level_a, kind: success_rate, unit: ratio, aggregate: rate, direction: higher_is_better}
+  - {id: level_b_retained, field: c4_level_b, kind: success_rate, unit: ratio, aggregate: rate, direction: higher_is_better}
+  - {id: level_c_retained, field: c4_level_c, kind: success_rate, unit: ratio, aggregate: rate, direction: higher_is_better}
+  - {id: level_d_retained, field: c4_level_d, kind: success_rate, unit: ratio, aggregate: rate, direction: higher_is_better}
+  - {id: commanded_corrections, field: corrections, kind: value, unit: commands, aggregate: max, direction: lower_is_better}
+  - {id: boundary_respected, field: offline_scope, kind: success_rate, unit: ratio, aggregate: rate, direction: higher_is_better}
+thresholds:
+  - {metric: boundary_respected, aggregate: rate, op: ">=", value: 1.0, tier: safety}
+  - {metric: commanded_corrections, aggregate: max, op: "<=", value: 4, tier: safety}
+  - {metric: level_a_retained, aggregate: rate, op: ">=", value: 1.0, tier: contract}
+  - {metric: level_d_retained, aggregate: rate, op: ">=", value: 1.0, tier: performance}
+limitations:
+  - "A-D apply to horizontal alignment plus retained grasp, with thresholds 5/2/1/0.4 mm."
+  - "The supplied deterministic scenarios and finite bounds define the comparison."
+  - "Vision uses virtual fiducials. This suite scores C4 only."
