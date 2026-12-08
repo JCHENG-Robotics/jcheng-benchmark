@@ -1,0 +1,88 @@
+{
+  "dataset": {
+    "group_field": null,
+    "groups": null,
+    "path": "/tmp/kic-g11-benchmark/historical-lineage.jsonl",
+    "samples": 94,
+    "sha256": "e8937ebc8f770851d4b1f913ca351b6dd0d49b33957176c0393eb37a059d1ff6",
+    "trials": 30
+  },
+  "generated_at": "2026-12-08T04:15:29Z",
+  "groups": null,
+  "host": "jerichocheng-linux",
+  "limitations": [
+    "The 94 rows are correlated skipped frames, not independent experiments.",
+    "Nearest-state distances are recorded but not thresholded; they are not mapping errors.",
+    "The attribution is a data-lineage result, not physical validation.",
+    "The 1127-20 mapping remains INFERRED; this suite does not change that.",
+    "No real robot, device or motion was used.",
+    "The dataset is an external recording identified by SHA-256; the report does not verify how it was captured.",
+    "A benchmark threshold is a project gate, not a safety certification.",
+    "Thresholds apply to the declared aggregates only and do not replace the source repository's acceptance criteria."
+  ],
+  "metrics": {
+    "lineage_attributed": {
+      "count": 94,
+      "declared_aggregate": "rate",
+      "kind": "success_rate",
+      "rate": 1.0,
+      "source": "success",
+      "unit": "ratio"
+    },
+    "unmatched_native_max": {
+      "count": 94,
+      "declared_aggregate": "max",
+      "kind": "scalar",
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "source": "unmatched_native",
+      "source_unit": "count",
+      "unit": "count"
+    }
+  },
+  "notes": [
+    "KIC G1.1 94-state lineage; no hardware"
+  ],
+  "operator": "zcode-kic",
+  "report_kind": "benchmark-report",
+  "result": "pass",
+  "result_reason": "all 2 threshold(s) passed with 94 samples",
+  "schema_version": 1,
+  "suite": {
+    "data_source": "recorded",
+    "description": "Verifies that each of the 94 \"residual\" reference states is a unique-state frame skipped by the documented image dedup, and that no native state is unmatched.",
+    "id": "kic-historical-lineage-v1",
+    "level": "L4",
+    "min_groups": null,
+    "min_samples": 94,
+    "path": "benchmarks/suites/kic-historical-lineage-v1.yaml",
+    "sample_unit": "sample",
+    "sha256": "ef5fbb280dbf548c87af15267075ce02555072b366bd282b39b1e2ec8e7ba163",
+    "title": "KIC 1127-20/reference residual lineage attribution"
+  },
+  "thresholds": [
+    {
+      "actual": 0.0,
+      "aggregate": "max",
+      "metric": "unmatched_native_max",
+      "op": "<=",
+      "pass": true,
+      "value": 0.0
+    },
+    {
+      "actual": 1.0,
+      "aggregate": "rate",
+      "metric": "lineage_attributed",
+      "op": ">=",
+      "pass": true,
+      "value": 1.0
+    }
+  ],
+  "tool": {
+    "name": "jcheng-benchmark",
+    "version": "0.2.0"
+  }
+}

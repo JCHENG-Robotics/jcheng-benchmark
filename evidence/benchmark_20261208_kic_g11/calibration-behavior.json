@@ -1,0 +1,67 @@
+{
+  "dataset": {
+    "group_field": null,
+    "groups": null,
+    "path": "/tmp/kic-g11-benchmark/calibration-behavior.jsonl",
+    "samples": 6,
+    "sha256": "b1030e314e9e7ebe00e70d2624bec35054ec1320319c6a519437a685d869de35",
+    "trials": 6
+  },
+  "generated_at": "2026-12-08T04:15:29Z",
+  "groups": null,
+  "host": "jerichocheng-linux",
+  "limitations": [
+    "Synthetic observations only; no real robot, camera, tracker or calibration.",
+    "Success is correct solver behavior, not parameter accuracy; actual errors and conditioning are in calibration_synthetic.json.",
+    "The gauge and poor-excitation cases are expected to be non-identifiable; their success means the solver did not claim a false 9/12-parameter recovery.",
+    "No candidate calibration is written to a production model or controller.",
+    "Threshold is a behavior gate fixed before the run; do not reinterpret it as physical accuracy.",
+    "Data source is mock; this result is not a hardware or recorded-data result and must not be reported as one.",
+    "A benchmark threshold is a project gate, not a safety certification.",
+    "Thresholds apply to the declared aggregates only and do not replace the source repository's acceptance criteria."
+  ],
+  "metrics": {
+    "calibration_behavior": {
+      "count": 6,
+      "declared_aggregate": "rate",
+      "kind": "success_rate",
+      "rate": 1.0,
+      "source": "success",
+      "unit": "ratio"
+    }
+  },
+  "notes": [
+    "KIC G1.1 synthetic calibration behavior; no hardware"
+  ],
+  "operator": "zcode-kic",
+  "report_kind": "benchmark-report",
+  "result": "pass",
+  "result_reason": "all 1 threshold(s) passed with 6 samples",
+  "schema_version": 1,
+  "suite": {
+    "data_source": "mock",
+    "description": "Six deterministic synthetic calibration experiments exercising identifiable recovery, base/TCP gauge, robust outliers, poor excitation and sign search.",
+    "id": "kic-calibration-behavior-v1",
+    "level": "L1",
+    "min_groups": null,
+    "min_samples": 6,
+    "path": "benchmarks/suites/kic-calibration-behavior-v1.yaml",
+    "sample_unit": "sample",
+    "sha256": "5cf0a0808b56e770080e4dbd46793fad92013f561bc65e288cd4b04aae089f6b",
+    "title": "KIC synthetic calibration behavior (offset/TCP/gauge/outlier)"
+  },
+  "thresholds": [
+    {
+      "actual": 1.0,
+      "aggregate": "rate",
+      "metric": "calibration_behavior",
+      "op": ">=",
+      "pass": true,
+      "value": 1.0
+    }
+  ],
+  "tool": {
+    "name": "jcheng-benchmark",
+    "version": "0.2.0"
+  }
+}
