@@ -9,6 +9,10 @@
 > physical-unit (`rad`/`m`) metrics require a matching `source_unit`; the legacy
 > m2 suite is frozen as `legacy_mixed` and refused at run time.
 
+## Scenario–skill replay evidence (2026-12-07)
+
+The [SGC recorded-data rerun](evidence/benchmark_20261206_sgc_e2e_r2/report.md) passed its classification-preservation threshold on four samples from one trial. Scenario metrics and physical success remain unverified.
+
 ## Current state
 
 | Item | State | Evidence |
