@@ -41,13 +41,13 @@ metrics:
     direction: lower_is_better
   - id: transport_error_mm
     field: transport_error_mm
-    kind: error_mm
+    kind: value
     unit: mm
     aggregate: max
     direction: lower_is_better
   - id: seat_error_mm
     field: seat_error_mm
-    kind: error_mm
+    kind: value
     unit: mm
     aggregate: max
     direction: lower_is_better
