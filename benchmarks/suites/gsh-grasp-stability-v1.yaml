@@ -52,25 +52,25 @@ metrics:
     direction: higher_is_better
   - id: static_hold_slip_mm
     field: hold_slip_mm
-    kind: error_mm
+    kind: value
     unit: mm
     aggregate: max
     direction: lower_is_better
   - id: object_relative_drift_mm
     field: transport_drift_mm
-    kind: error_mm
+    kind: value
     unit: mm
     aggregate: max
     direction: lower_is_better
   - id: rotation_drift_deg
     field: rotation_drift_deg
-    kind: orientation_deg
+    kind: value
     unit: deg
     aggregate: max
     direction: lower_is_better
   - id: transport_error_mm
     field: transport_error_mm
-    kind: error_mm
+    kind: value
     unit: mm
     aggregate: max
     direction: lower_is_better
