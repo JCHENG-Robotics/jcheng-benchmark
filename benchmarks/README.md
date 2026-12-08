@@ -22,6 +22,8 @@
 | `suites/kic-historical-reconstruction-v1.yaml` | `scalar`, `success_rate` | L4 | `recorded` | valid ratio 1.0; base-plane/firmware 0; K1 <= 1e-4 |
 | `suites/kic-calibration-behavior-v1.yaml` | `success_rate` | L1 | `mock` | behavior rate 1.0 |
 | `suites/kic-historical-lineage-v1.yaml` | `scalar`, `success_rate` | L4 | `recorded` | unmatched 0; attribution rate 1.0 |
+| `suites/kic-image-lineage-v1.yaml` | `success_rate`, `scalar` | L4 | `recorded` | attribution rate 1.0 |
+| `suites/kic-calibration-validation-v1.yaml` | `success_rate` | L1 | `mock` | behavior rate 1.0 |
 
 A template with zero thresholds produces an `inconclusive`, informational
 report. That is intentional: a threshold must be registered before the data is

@@ -1,0 +1,38 @@
+# KIC-20261208-G1.2 — image-level dedup lineage gate.
+#
+# One row per dropped raw frame. The suite verifies that the dedup attribution
+# is complete for all 586 drops; it does not treat the drops as independent
+# experiments or as a mapping-error metric.
+schema_version: 1
+suite: kic-image-lineage-v1
+title: KIC image-level dedup and temporal-lineage attribution
+level: L4
+data_source: recorded
+description: >-
+  Reproduces the importer's consecutive-frame duplicate-image rule on the
+  actual reference videos and attributes all 586 drops, including 94 unique
+  states, against the canonical native sequence.
+min_samples: 586
+metrics:
+  - id: lineage_attribution
+    kind: success_rate
+    source: success
+    unit: ratio
+    source_unit: ratio
+  - id: temporal_compression_max
+    kind: scalar
+    source: temporal_compression_s
+    aggregate: max
+    unit: s
+    source_unit: s
+thresholds:
+  - metric: lineage_attribution
+    aggregate: rate
+    op: ">="
+    value: 1.0
+limitations:
+  - "The 586 rows are correlated dropped frames, not independent experiments."
+  - "The suite verifies attribution, not that dropping frames is harmless."
+  - "Ninety-four unique-state drops and five gripper-motion drops are retained as limitations."
+  - "Native re-timing compresses the timeline; static states remain exact."
+  - "No real robot or physical calibration was used."
