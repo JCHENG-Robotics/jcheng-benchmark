@@ -1,0 +1,186 @@
+{
+  "dataset": {
+    "group_field": null,
+    "groups": null,
+    "path": "/tmp/kic-benchmark/historical-reconstruction.jsonl",
+    "samples": 20,
+    "sha256": "dead4d09c19837ca0064804f9a8761b3ab869a16cda7af9b4f52652ca2b5293f",
+    "trials": 20
+  },
+  "generated_at": "2026-12-08T03:26:21Z",
+  "groups": null,
+  "host": "jerichocheng-linux",
+  "limitations": [
+    "The 1127-20 recorder mapping is INFERRED; no recorder manifest or calibration file was found.",
+    "K1 compares two implementations on the same canonical states; it does not prove physical accuracy.",
+    "K2 independent historical pose validation is BLOCKED (no independent pose observation).",
+    "K3 command replay is BLOCKED (control mode and action semantics unconfirmed).",
+    "63 frames exceed the narrower URDF J4 limit while remaining inside the recorder/firmware envelope; this is recorded by urdf_violation_frames_max, which has no threshold and is not hidden.",
+    "No real robot, device, CAN, serial or hardware access was used.",
+    "The dataset is an external recording identified by SHA-256; the report does not verify how it was captured.",
+    "A benchmark threshold is a project gate, not a safety certification.",
+    "Thresholds apply to the declared aggregates only and do not replace the source repository's acceptance criteria."
+  ],
+  "metrics": {
+    "episode_success": {
+      "count": 20,
+      "declared_aggregate": "rate",
+      "kind": "success_rate",
+      "rate": 1.0,
+      "source": "success",
+      "unit": "ratio"
+    },
+    "episode_valid_ratio_min": {
+      "count": 20,
+      "declared_aggregate": "min",
+      "kind": "scalar",
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "p50": 1.0,
+      "p95": 1.0,
+      "source": "valid_ratio",
+      "source_unit": "ratio",
+      "unit": "ratio"
+    },
+    "frames_below_base_plane_max": {
+      "count": 20,
+      "declared_aggregate": "max",
+      "kind": "scalar",
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "source": "frames_below_base_plane",
+      "source_unit": "count",
+      "unit": "count"
+    },
+    "k1_orientation_max_rad": {
+      "count": 20,
+      "declared_aggregate": "max",
+      "kind": "scalar",
+      "max": 8.373869251148419e-07,
+      "mean": 8.346494364107013e-07,
+      "min": 8.309986289500646e-07,
+      "p50": 8.349970415903513e-07,
+      "p95": 8.368564297020066e-07,
+      "source": "k1_orientation_max_rad",
+      "source_unit": "rad",
+      "unit": "rad"
+    },
+    "k1_translation_max_m": {
+      "count": 20,
+      "declared_aggregate": "max",
+      "kind": "scalar",
+      "max": 4.315137563213728e-07,
+      "mean": 4.287396177463553e-07,
+      "min": 4.246435960040036e-07,
+      "p50": 4.2863158551491506e-07,
+      "p95": 4.307436776062317e-07,
+      "source": "k1_translation_max_m",
+      "source_unit": "m",
+      "unit": "m"
+    },
+    "state_firmware_violations_max": {
+      "count": 20,
+      "declared_aggregate": "max",
+      "kind": "scalar",
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "source": "state_firmware_violations",
+      "source_unit": "count",
+      "unit": "count"
+    },
+    "urdf_violation_frames_max": {
+      "count": 20,
+      "declared_aggregate": "max",
+      "kind": "scalar",
+      "max": 34.0,
+      "mean": 3.15,
+      "min": 0.0,
+      "p50": 0.0,
+      "p95": 15.0,
+      "source": "state_urdf_violations",
+      "source_unit": "count",
+      "unit": "count"
+    }
+  },
+  "notes": [
+    "KIC-20261208-G1; 1127-20 inferred mapping; K1 only; no hardware"
+  ],
+  "operator": "zcode-kic",
+  "report_kind": "benchmark-report",
+  "result": "pass",
+  "result_reason": "all 6 threshold(s) passed with 20 samples",
+  "schema_version": 1,
+  "suite": {
+    "data_source": "recorded",
+    "description": "Per-episode coverage, valid-frame ratio, base-plane result and K1 reference-FK versus MuJoCo errors for the canonical 1127-20 reconstruction.",
+    "id": "kic-historical-reconstruction-v1",
+    "level": "L4",
+    "min_groups": null,
+    "min_samples": 20,
+    "path": "benchmarks/suites/kic-historical-reconstruction-v1.yaml",
+    "sample_unit": "sample",
+    "sha256": "90a309a5c70a8f3b8c09e239be1f00323c82b570ddece78ca8e5cc18fcc19f69",
+    "title": "PiPER X 1127-20 canonical reconstruction and K1 consistency"
+  },
+  "thresholds": [
+    {
+      "actual": 1.0,
+      "aggregate": "min",
+      "metric": "episode_valid_ratio_min",
+      "op": ">=",
+      "pass": true,
+      "value": 1.0
+    },
+    {
+      "actual": 0.0,
+      "aggregate": "max",
+      "metric": "frames_below_base_plane_max",
+      "op": "<=",
+      "pass": true,
+      "value": 0.0
+    },
+    {
+      "actual": 0.0,
+      "aggregate": "max",
+      "metric": "state_firmware_violations_max",
+      "op": "<=",
+      "pass": true,
+      "value": 0.0
+    },
+    {
+      "actual": 4.315137563213728e-07,
+      "aggregate": "max",
+      "metric": "k1_translation_max_m",
+      "op": "<=",
+      "pass": true,
+      "value": 0.0001
+    },
+    {
+      "actual": 8.373869251148419e-07,
+      "aggregate": "max",
+      "metric": "k1_orientation_max_rad",
+      "op": "<=",
+      "pass": true,
+      "value": 0.0001
+    },
+    {
+      "actual": 1.0,
+      "aggregate": "rate",
+      "metric": "episode_success",
+      "op": ">=",
+      "pass": true,
+      "value": 1.0
+    }
+  ],
+  "tool": {
+    "name": "jcheng-benchmark",
+    "version": "0.2.0"
+  }
+}

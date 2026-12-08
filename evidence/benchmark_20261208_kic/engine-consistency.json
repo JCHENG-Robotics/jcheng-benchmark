@@ -1,0 +1,109 @@
+{
+  "dataset": {
+    "group_field": null,
+    "groups": null,
+    "path": "/tmp/kic-benchmark/engine-consistency.jsonl",
+    "samples": 5344,
+    "sha256": "6b4f71bfc0e40cf5d55e15d37bf2e07c37f04aa1d8add7f70bfb91897b19a588",
+    "trials": 668
+  },
+  "generated_at": "2026-12-08T03:26:21Z",
+  "groups": null,
+  "host": "jerichocheng-linux",
+  "limitations": [
+    "All engines share the same upstream URDF geometry; agreement verifies conversion and implementation, not physical dimensions.",
+    "The Gazebo row is the SDFormat converter output, not an arbitrary-state Gazebo runtime read.",
+    "Rows from the same configuration are correlated; the sample count is not an independent population.",
+    "No dynamics, contact, actuator tracking, real robot or hardware claim is made.",
+    "Thresholds are the pre-registered 1e-4 m / 1e-4 rad engine tolerances from jcheng-simulation/docs/KIC-ACCEPTANCE-PROTOCOL.md.",
+    "Data source is mock; this result is not a hardware or recorded-data result and must not be reported as one.",
+    "A benchmark threshold is a project gate, not a safety certification.",
+    "Thresholds apply to the declared aggregates only and do not replace the source repository's acceptance criteria."
+  ],
+  "metrics": {
+    "engine_consistency_success": {
+      "count": 5344,
+      "declared_aggregate": "rate",
+      "kind": "success_rate",
+      "rate": 1.0,
+      "source": "success",
+      "unit": "ratio"
+    },
+    "orientation_error_max_rad": {
+      "count": 5344,
+      "declared_aggregate": "max",
+      "kind": "scalar",
+      "max": 8.885891148970165e-07,
+      "mean": 3.210444225122696e-07,
+      "min": 0.0,
+      "p50": 2.9802322387695312e-08,
+      "p95": 8.870885411583009e-07,
+      "source": "orientation_error_rad",
+      "source_unit": "rad",
+      "unit": "rad"
+    },
+    "translation_error_max_m": {
+      "count": 5344,
+      "declared_aggregate": "max",
+      "kind": "scalar",
+      "max": 4.7430460166539644e-07,
+      "mean": 1.0192059739760339e-07,
+      "min": 0.0,
+      "p50": 3.448677990009227e-11,
+      "p95": 3.9581800945599514e-07,
+      "source": "translation_error_m",
+      "source_unit": "m",
+      "unit": "m"
+    }
+  },
+  "notes": [
+    "KIC-20261208-G1; offline numerical consistency; no hardware"
+  ],
+  "operator": "zcode-kic",
+  "report_kind": "benchmark-report",
+  "result": "pass",
+  "result_reason": "all 3 threshold(s) passed with 5344 samples",
+  "schema_version": 1,
+  "suite": {
+    "data_source": "mock",
+    "description": "Per-link translation and orientation errors for deterministic and seeded legal joint configurations, comparing the independent URDF reference FK against MuJoCo and the Gazebo/SDFormat conversion.",
+    "id": "kic-kinematic-consistency-v1",
+    "level": "L1",
+    "min_groups": null,
+    "min_samples": 100,
+    "path": "benchmarks/suites/kic-kinematic-consistency-v1.yaml",
+    "sample_unit": "sample",
+    "sha256": "7ae7d28b6ed6e12130189e54fd8978f43451be6ec2d04effc0563816abf2cf83",
+    "title": "PiPER X reference-FK vs engine kinematic consistency (offline)"
+  },
+  "thresholds": [
+    {
+      "actual": 4.7430460166539644e-07,
+      "aggregate": "max",
+      "metric": "translation_error_max_m",
+      "op": "<=",
+      "pass": true,
+      "value": 0.0001
+    },
+    {
+      "actual": 8.885891148970165e-07,
+      "aggregate": "max",
+      "metric": "orientation_error_max_rad",
+      "op": "<=",
+      "pass": true,
+      "value": 0.0001
+    },
+    {
+      "actual": 1.0,
+      "aggregate": "rate",
+      "metric": "engine_consistency_success",
+      "op": ">=",
+      "pass": true,
+      "value": 1.0
+    }
+  ],
+  "tool": {
+    "name": "jcheng-benchmark",
+    "version": "0.2.0"
+  }
+}
