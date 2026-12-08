@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-08.** The [KIC benchmarks](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/26) add an L4 recorded-data image-lineage suite and an L1 mock solver-validation suite. Both passed in their stated scope.
+
 - OCU Closure L2/L3 evidence (2026-12-06, offline): `l2`/`l3` adapters and
   three v2 suites integrating real Gazebo and real replay evidence. Contact is
   never imputed and replay authority must be `none`. Reports are generated from
