@@ -10,6 +10,9 @@
 - **Image lineage:** all 586 dropped reference frames are attributed by the
   reproduced image-dedup rule; 94 unique-state drops and 5 gripper-motion drops
   remain recorded limitations. The suite is not a claim that dedup is harmless.
+  The exporter requires a v2 audit with episode/state agreement, matching
+  top-camera PNG samples from all 51 episodes and matching current/previous
+  kept-frame hashes for each drop. The rerun produced the same JSONL digest.
 - **Calibration validation:** the solver passes multi-start, covariance,
   held-out, robust-loss, gauge-detection and sign-search behavior checks. It is
   synthetic behavior, not physical calibration.
