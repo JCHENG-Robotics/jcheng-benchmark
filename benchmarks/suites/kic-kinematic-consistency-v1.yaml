@@ -1,0 +1,52 @@
+# KIC-20261208-G1 — numerical kinematic consistency.
+#
+# This suite consumes per-link errors from the reference URDF FK, MuJoCo
+# mj_forward and the Gazebo/SDFormat converter. It is a numerical conversion
+# gate, not physical calibration, dynamics or hardware validation.
+schema_version: 1
+suite: kic-kinematic-consistency-v1
+title: PiPER X reference-FK vs engine kinematic consistency (offline)
+level: L1
+data_source: mock
+description: >-
+  Per-link translation and orientation errors for deterministic and seeded
+  legal joint configurations, comparing the independent URDF reference FK
+  against MuJoCo and the Gazebo/SDFormat conversion.
+min_samples: 100
+metrics:
+  - id: translation_error_max_m
+    kind: scalar
+    source: translation_error_m
+    aggregate: max
+    unit: m
+    source_unit: m
+  - id: orientation_error_max_rad
+    kind: scalar
+    source: orientation_error_rad
+    aggregate: max
+    unit: rad
+    source_unit: rad
+  - id: engine_consistency_success
+    kind: success_rate
+    source: success
+    unit: ratio
+    source_unit: ratio
+thresholds:
+  - metric: translation_error_max_m
+    aggregate: max
+    op: "<="
+    value: 0.0001
+  - metric: orientation_error_max_rad
+    aggregate: max
+    op: "<="
+    value: 0.0001
+  - metric: engine_consistency_success
+    aggregate: rate
+    op: ">="
+    value: 1.0
+limitations:
+  - "All engines share the same upstream URDF geometry; agreement verifies conversion and implementation, not physical dimensions."
+  - "The Gazebo row is the SDFormat converter output, not an arbitrary-state Gazebo runtime read."
+  - "Rows from the same configuration are correlated; the sample count is not an independent population."
+  - "No dynamics, contact, actuator tracking, real robot or hardware claim is made."
+  - "Thresholds are the pre-registered 1e-4 m / 1e-4 rad engine tolerances from jcheng-simulation/docs/KIC-ACCEPTANCE-PROTOCOL.md."

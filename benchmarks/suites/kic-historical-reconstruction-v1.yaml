@@ -1,0 +1,88 @@
+# KIC-20261208-G1 — historical K1 reconstruction.
+#
+# The dataset is 1127-20 reconstructed with an INFERRED recorder mapping. This
+# suite tests internal reconstruction and FK/engine consistency only; it does
+# not claim an independent physical pose match (K2) or command replay (K3).
+schema_version: 1
+suite: kic-historical-reconstruction-v1
+title: PiPER X 1127-20 canonical reconstruction and K1 consistency
+level: L4
+data_source: recorded
+description: >-
+  Per-episode coverage, valid-frame ratio, base-plane result and K1 reference-FK
+  versus MuJoCo errors for the canonical 1127-20 reconstruction.
+min_samples: 20
+metrics:
+  - id: episode_valid_ratio_min
+    kind: scalar
+    source: valid_ratio
+    aggregate: min
+    unit: ratio
+    source_unit: ratio
+  - id: frames_below_base_plane_max
+    kind: scalar
+    source: frames_below_base_plane
+    aggregate: max
+    unit: count
+    source_unit: count
+  - id: state_firmware_violations_max
+    kind: scalar
+    source: state_firmware_violations
+    aggregate: max
+    unit: count
+    source_unit: count
+  - id: k1_translation_max_m
+    kind: scalar
+    source: k1_translation_max_m
+    aggregate: max
+    unit: m
+    source_unit: m
+  - id: k1_orientation_max_rad
+    kind: scalar
+    source: k1_orientation_max_rad
+    aggregate: max
+    unit: rad
+    source_unit: rad
+  - id: episode_success
+    kind: success_rate
+    source: success
+    unit: ratio
+    source_unit: ratio
+  - id: urdf_violation_frames_max
+    kind: scalar
+    source: state_urdf_violations
+    aggregate: max
+    unit: count
+    source_unit: count
+thresholds:
+  - metric: episode_valid_ratio_min
+    aggregate: min
+    op: ">="
+    value: 1.0
+  - metric: frames_below_base_plane_max
+    aggregate: max
+    op: "<="
+    value: 0
+  - metric: state_firmware_violations_max
+    aggregate: max
+    op: "<="
+    value: 0
+  - metric: k1_translation_max_m
+    aggregate: max
+    op: "<="
+    value: 0.0001
+  - metric: k1_orientation_max_rad
+    aggregate: max
+    op: "<="
+    value: 0.0001
+  - metric: episode_success
+    aggregate: rate
+    op: ">="
+    value: 1.0
+limitations:
+  - "The 1127-20 recorder mapping is INFERRED; no recorder manifest or calibration file was found."
+  - "K1 compares two implementations on the same canonical states; it does not prove physical accuracy."
+  - "K2 independent historical pose validation is BLOCKED (no independent pose observation)."
+  - "K3 command replay is BLOCKED (control mode and action semantics unconfirmed)."
+  - "63 frames exceed the narrower URDF J4 limit while remaining inside the recorder/firmware envelope; this is recorded by urdf_violation_frames_max, which has no threshold and is not hidden."
+  - "No real robot, device, CAN, serial or hardware access was used."
