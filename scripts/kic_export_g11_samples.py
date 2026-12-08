@@ -61,16 +61,31 @@ def _calibration_rows(path: Path) -> list[dict[str, object]]:
 
 def _residual_rows(path: Path) -> list[dict[str, object]]:
     payload = json.loads(path.read_text(encoding="utf-8"))
+    if "native_states_unmatched" not in payload:
+        raise SystemExit(
+            f"{path}: residual analysis does not report native_states_unmatched, "
+            "so the lineage gate cannot be derived from it"
+        )
+    unmatched = int(payload["native_states_unmatched"])
+    declared_unique = payload.get("skipped_unique_state_frames")
+    frames = payload["unique_skipped_frames"]
+    if declared_unique is not None and int(declared_unique) != len(frames):
+        raise SystemExit(
+            f"{path}: skipped_unique_state_frames={declared_unique} but "
+            f"{len(frames)} unique frames are listed"
+        )
     rows = []
-    for item in payload["unique_skipped_frames"]:
+    for item in frames:
         rows.append(
             {
                 "sample_id": f"ep{item['episode']:02d}-f{item['raw_frame_index']:04d}",
                 "trial": f"ep{item['episode']:02d}",
                 "unique_state_in_native": True,
-                "unmatched_native": 0,
+                # The source analysis's unmatched count, not a manufactured
+                # zero: the gate must fail when the analysis shows a regression.
+                "unmatched_native": unmatched,
                 "nearest_state_distance": float(item["nearest_distance"]),
-                "success": True,
+                "success": unmatched == 0,
             }
         )
     return rows
