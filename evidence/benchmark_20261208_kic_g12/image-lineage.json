@@ -1,0 +1,80 @@
+{
+  "dataset": {
+    "group_field": null,
+    "groups": null,
+    "path": "/tmp/kic-g12-benchmark/image-lineage.jsonl",
+    "samples": 586,
+    "sha256": "dd2e1d6d2e3931bb85ce195d3215f6a9cc54bae928d5def2554abadf0d44ea8e",
+    "trials": 51
+  },
+  "generated_at": "2026-12-08T05:45:12Z",
+  "groups": null,
+  "host": "jerichocheng-linux",
+  "limitations": [
+    "The 586 rows are correlated dropped frames, not independent experiments.",
+    "The suite verifies attribution, not that dropping frames is harmless.",
+    "Ninety-four unique-state drops and five gripper-motion drops are retained as limitations.",
+    "Native re-timing compresses the timeline; static states remain exact.",
+    "No real robot or physical calibration was used.",
+    "The dataset is an external recording identified by SHA-256; the report does not verify how it was captured.",
+    "A benchmark threshold is a project gate, not a safety certification.",
+    "Thresholds apply to the declared aggregates only and do not replace the source repository's acceptance criteria."
+  ],
+  "metrics": {
+    "lineage_attribution": {
+      "count": 586,
+      "declared_aggregate": "rate",
+      "kind": "success_rate",
+      "rate": 1.0,
+      "source": "success",
+      "unit": "ratio"
+    },
+    "temporal_compression_max": {
+      "count": 586,
+      "declared_aggregate": "max",
+      "kind": "scalar",
+      "max": 0.9333330793535168,
+      "mean": 0.5270762567824473,
+      "min": 0.03333346082324162,
+      "p50": 0.5,
+      "p95": 0.8666674299394543,
+      "source": "temporal_compression_s",
+      "source_unit": "s",
+      "unit": "s"
+    }
+  },
+  "notes": [
+    "KIC G1.2 image-level lineage; no hardware"
+  ],
+  "operator": "zcode-kic",
+  "report_kind": "benchmark-report",
+  "result": "pass",
+  "result_reason": "all 1 threshold(s) passed with 586 samples",
+  "schema_version": 1,
+  "suite": {
+    "data_source": "recorded",
+    "description": "Reproduces the importer's consecutive-frame duplicate-image rule on the actual reference videos and attributes all 586 drops, including 94 unique states, against the canonical native sequence.",
+    "id": "kic-image-lineage-v1",
+    "level": "L4",
+    "min_groups": null,
+    "min_samples": 586,
+    "path": "benchmarks/suites/kic-image-lineage-v1.yaml",
+    "sample_unit": "sample",
+    "sha256": "1049093431474102259a7860146df0ee08a72306579c5a0f1f001bd12e8b85ec",
+    "title": "KIC image-level dedup and temporal-lineage attribution"
+  },
+  "thresholds": [
+    {
+      "actual": 1.0,
+      "aggregate": "rate",
+      "metric": "lineage_attribution",
+      "op": ">=",
+      "pass": true,
+      "value": 1.0
+    }
+  ],
+  "tool": {
+    "name": "jcheng-benchmark",
+    "version": "0.2.0"
+  }
+}

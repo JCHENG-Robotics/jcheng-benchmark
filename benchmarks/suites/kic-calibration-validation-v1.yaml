@@ -1,0 +1,31 @@
+# KIC-20261208-G1.2 — solver robustness behavior gate.
+#
+# Each sample is one synthetic validation check. Success means the solver
+# behaved correctly under the declared noise/outlier/gauge conditions. This is
+# not physical calibration or accuracy.
+schema_version: 1
+suite: kic-calibration-validation-v1
+title: KIC calibration solver robustness and held-out behavior
+level: L1
+data_source: mock
+description: >-
+  Multi-start consistency, covariance coverage, held-out residual, robust loss,
+  gauge detection and sign search on deterministic synthetic observations.
+min_samples: 7
+metrics:
+  - id: validation_behavior
+    kind: success_rate
+    source: success
+    unit: ratio
+    source_unit: ratio
+thresholds:
+  - metric: validation_behavior
+    aggregate: rate
+    op: ">="
+    value: 1.0
+limitations:
+  - "Synthetic observations only; no physical robot, camera or tracker."
+  - "Covariance coverage uses 90 synthetic standardized errors; not a physical interval."
+  - "The held-out set is synthetic and shares the same URDF/model generator."
+  - "Gauge/poor-excitation checks succeed by detecting non-identifiability, not by recovering parameters."
+  - "No candidate calibration is applied to a model or controller."
