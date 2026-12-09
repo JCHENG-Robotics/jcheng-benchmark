@@ -13,6 +13,10 @@ JCHENG Robotics 生态的离线、只读基准测试工具。它声明基准套�
 > 迁移了一份 2026-11-17 的只读 host/DDS 快照，它不是套件结果。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
+## 运动学基准证据 (2026-12-08)
+
+[KIC benchmarks](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/26) 增加 L4 录制数据图像溯源套件和 L1 Mock 求解器验证套件，两项均在各自范围内通过。
+
 ## 场景与技能回放证据（2026-12-07）
 
 [SGC 录制数据回放复跑](evidence/benchmark_20261206_sgc_e2e_r2/report.md)在单次试验的四个样本上通过分类保留门限，结果仅覆盖回放链路。

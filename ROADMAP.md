@@ -9,6 +9,10 @@
 > physical-unit (`rad`/`m`) metrics require a matching `source_unit`; the legacy
 > m2 suite is frozen as `legacy_mixed` and refused at run time.
 
+## Kinematic benchmark evidence (2026-12-08)
+
+The [KIC benchmarks](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/26) add an L4 recorded-data image-lineage suite and an L1 mock solver-validation suite. Both passed in their stated scope. Use the lineage check to audit removed frames and the synthetic suite to check solver behavior. Physical calibration acceptance remains open.
+
 ## Scenario–skill replay evidence (2026-12-07)
 
 The [SGC recorded-data rerun](evidence/benchmark_20261206_sgc_e2e_r2/report.md) passed its classification-preservation threshold on four samples from one trial. Scenario metrics and physical success remain unverified.

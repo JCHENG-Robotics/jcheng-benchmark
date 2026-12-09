@@ -13,6 +13,10 @@
 > This report makes no accuracy, latency or hardware benchmark claim.
 > No motion command is sent and no device is opened by this repository.
 
+## Kinematic benchmark evidence (2026-12-08)
+
+The [KIC benchmarks](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/26) report 586 attributed image drops and seven passing mock solver checks. Attribution does not establish that the removed frames are harmless. K2/K3 remain blocked.
+
 ## Scenario–skill replay evidence (2026-12-07)
 
 The [2026-12-06 report](evidence/benchmark_20261206_sgc_e2e_r2/report.md) records 4/4 preserved classifications from one historical trial at the declared L4 replay level. The tray/frame proxy did not assess vial/rack success conditions.

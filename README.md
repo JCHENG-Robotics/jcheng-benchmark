@@ -24,6 +24,10 @@ than benchmark reports.
 > migrated with its probe from the frozen `jcheng-manipulation` baseline; it is
 > not a suite result. English canonical; the Chinese README is a translation.
 
+## Kinematic benchmark evidence (2026-12-08)
+
+The [KIC benchmarks](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/26) add an L4 recorded-data image-lineage suite and an L1 mock solver-validation suite. Both passed in their stated scope.
+
 ## Scenario–skill replay evidence (2026-12-07)
 
 The [SGC recorded-data rerun](evidence/benchmark_20261206_sgc_e2e_r2/report.md) passed its classification-preservation threshold on four samples from one trial.
