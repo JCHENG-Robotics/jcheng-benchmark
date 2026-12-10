@@ -13,9 +13,14 @@ JCHENG Robotics 生态的离线、只读基准测试工具。它声明基准套�
 > 迁移了一份 2026-11-17 的只读 host/DDS 快照，它不是套件结果。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
-## 运动学基准证据 (2026-12-08)
+## 已运行的基准套件（2026-12-08，2026-12-10 同步）
 
-[KIC benchmarks](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/26) 增加 L4 录制数据图像溯源套件和 L1 Mock 求解器验证套件，两项均在各自范围内通过。
+套件均先于数据声明，并各自保留级别、数据集与阈值。以下没有任何硬件结果。
+
+- **接触与抓取（L2，MuJoCo，实测托盘/槽口夹具）。** [`dtc-crm-contact-v1`](benchmarks/suites/dtc-crm-contact-v1.yaml) 约束任务：接触 ≥1 对、抬升 ≥0.03 m、保持滑移 ≤1.0 mm（contract），以及运输 ≤0.4 mm、入座误差 ≤0.8 mm、入槽成功率 ≥0.9（performance）。2026-12-08 声明的基线未通过：运输 7.12 mm、入座误差 2.45 mm、入槽 0.0。[`gsh-grasp-stability-v1`](benchmarks/suites/gsh-grasp-stability-v1.yaml) 约束物体与夹爪关系，共三层九个阈值（contract：抬升 ≥100 mm、保持滑移 ≤0.5 mm、旋转漂移 ≤1.0°、运输 ≤5.0 mm；performance：运输 ≤1.0 mm 与 ≤0.4 mm、物体漂移 ≤0.5 mm、抓取成功率 ≥0.9）。冻结的 DTC-CRM 基线仅通过 contract（4.97 mm，level A）；轨迹整形后的 GSH 配置在同一引擎与夹具上实测 0.03–0.25 mm（level D），但尚未被接受为新基准，套件未因此重设阈值。[`ocm-c4-transport-v1`](benchmarks/suites/ocm-c4-transport-v1.yaml) 已声明，尚无报告。
+- **KIC 运动学套件。** 六个套件在各自范围内全部通过：`kic-kinematic-consistency-v1`（L1 mock，5,344 样本，0.1 mm / 0.1 mrad）、`kic-historical-reconstruction-v1`（L4 录制，20 集，K1 0.1 mm / 0.1 mrad）、`kic-calibration-behavior-v1`（L1 mock，6 例）、`kic-historical-lineage-v1`（L4 录制，94 帧，未匹配 0）、`kic-image-lineage-v1`（L4 录制，586 次丢弃，归因率 1.0，最大时间压缩 0.933 s）、`kic-calibration-validation-v1`（L1 mock，7 项检查）。历史重建只到 K1；K2/K3 仍 BLOCKED。
+- **回放一致性。** `skill-replay-agreement-v1` 及其按试验分组变体在 3 个试验组的 8 个可比 Generation-1 样本上运行：分类一致 8/8，但两个套件都未注册阈值，结果为 **inconclusive**。它衡量回放一致性，不是任务成功率。
+- **OCU v2 协议。** `ocu-simulation-cell-v1`（L1）及其 mock 变体均 10/10 通过，放置 p95 8.89 mm；`ocu-application-task-v1`（L3 mock）10/10 通过；故障矩阵按设计为 inconclusive（成功率 0.1538，注入 11 个故障）；L2 Gazebo 单元与 L3 回放套件的安全与契约门禁全部通过，但因未声明性能阈值，协议结果为 inconclusive。跨级报告保持 L0–L5 结果不可比较。
 
 ## 场景与技能回放证据（2026-12-07）
 
@@ -129,11 +134,11 @@ bash scripts/check_repo_gate.sh
 | 结论 | 状态 | 证据 |
 |---|---|---|
 | 套件、样本与门限校验会拒绝非法输入 | 部分验证（合成） | `tests/test_runner.py`、`tests/test_cli.py` |
-| 当前测试集（工具 + 隔离探针） | 62 项通过（L0/L1，2026-12-06） | `tests/`；`tools/live/tests/`；gate |
+| 当前测试集（工具 + 隔离探针） | 97 项通过（89 工具 + 8 探针；L0/L1，2026-12-10） | `tests/`；`tools/live/tests/`；gate |
 | 物理单位指标声明匹配的 `source_unit` | 已验证（L1，2026-12-05）：缺失/不一致会被拒绝，报告回显；旧 m2 套件在运行时被拒 | `tests/test_runner.py`；`src/jcheng_benchmark/model.py`；`benchmarks/suites/jcr-mmr-002-action-error-v1.yaml` |
 | 位置、标量与成功率指标会计算声明的聚合值 | 部分验证（合成） | `tests/test_stats.py`、`tests/test_runner.py` |
 | 报告记录层级、数据来源、操作者、主机和两个 SHA-256 | 部分验证（合成） | `tests/test_reports.py`、gate 中的合成自测 |
-| 已运行过录制数据回放套件 | 未验证 | 仓内没有数据集；M2 尚未开始 |
+| 已运行过录制数据回放套件 | 在范围内已验证：SGC 端到端（4 样本、1 次试验）、KIC 溯源（586 次丢弃、94 帧）、技能回放一致性（8 样本、3 组，inconclusive） | `evidence/`；`benchmarks/suites/` |
 | 已运行过硬件基准 | 未验证 | 设计上无硬件访问 |
 | 已测量只读 host/DDS 快照 | 已验证（硬件，只读；2026-11-17） | [`evidence/host_benchmark_20261117_session4/`](evidence/host_benchmark_20261117_session4/README.md)；迁移所得，未在本仓重跑 |
 

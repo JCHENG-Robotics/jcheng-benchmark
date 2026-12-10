@@ -9,9 +9,38 @@
 > physical-unit (`rad`/`m`) metrics require a matching `source_unit`; the legacy
 > m2 suite is frozen as `legacy_mixed` and refused at run time.
 
-## Kinematic benchmark evidence (2026-12-08)
+## Benchmarked suites (2026-12-08, synced 2026-12-10)
 
-The [KIC benchmarks](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/26) add an L4 recorded-data image-lineage suite and an L1 mock solver-validation suite. Both passed in their stated scope. Use the lineage check to audit removed frames and the synthetic suite to check solver behavior. Physical calibration acceptance remains open.
+The suite catalogue grew from the two pre-registered suites to twenty-four
+declarations, sixteen of which have produced reports under `evidence/`.
+Measured outcomes:
+
+- `dtc-crm-contact-v1` (L2 MuJoCo, measured tray/slot) is declared against
+  measured geometry — transport ≤0.4 mm, seat error ≤0.8 mm, insertion rate ≥0.9
+  — and the 2026-12-08 baseline **fails** at 7.12 mm, 2.45 mm and 0.0.
+- `gsh-grasp-stability-v1` (L2 MuJoCo) adds nine thresholds in three tiers for
+  the object-to-gripper relation; the frozen DTC-CRM baseline passes contract
+  only at 4.97 mm, while the trajectory-shaped GSH configuration measured
+  0.03–0.25 mm (level D) and is deliberately not accepted as the reference.
+- `ocm-c4-transport-v1` is declared with safety and level-A/level-D gates and
+  has no report yet.
+- The six KIC suites pass in scope (5,344 L1 samples; 20 recorded episodes;
+  94 and 586 recorded lineage rows; 6 and 7 mock checks), with K1 only and
+  K2/K3 still BLOCKED.
+- `skill-replay-agreement-v1` and its by-trial variant report 8/8 classification
+  agreement from 3 trial groups and stay inconclusive because no threshold is
+  registered.
+- OCU protocol v2 records three passing suites at their actual levels —
+  `ocu-simulation-cell-v1` (L1), `ocu-simulation-cell-mock-v1` (L0 mock) and
+  `ocu-application-task-v1` (L3 mock, 10/10, placement p95 8.89 mm) — plus
+  `ocu-application-failure-matrix-v1`, which stays **inconclusive** (0.1538
+  success, no performance threshold). Two Closure suites have safety/contract
+  gates pass while the protocol result is inconclusive for want of a threshold.
+
+Next: run `ocm-c4-transport-v1` against a recorded export, decide whether the
+GSH trajectory configuration replaces the frozen baseline, and pre-register the
+thresholds that the replay-agreement suites currently lack. Physical
+calibration acceptance remains open; no hardware suite exists.
 
 ## Scenario–skill replay evidence (2026-12-07)
 

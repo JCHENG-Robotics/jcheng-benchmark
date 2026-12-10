@@ -24,9 +24,46 @@ than benchmark reports.
 > migrated with its probe from the frozen `jcheng-manipulation` baseline; it is
 > not a suite result. English canonical; the Chinese README is a translation.
 
-## Kinematic benchmark evidence (2026-12-08)
+## Benchmarked suites (2026-12-08, synced 2026-12-10)
 
-The [KIC benchmarks](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/26) add an L4 recorded-data image-lineage suite and an L1 mock solver-validation suite. Both passed in their stated scope.
+Suites were declared before their data and keep their own level, dataset and
+thresholds. Nothing here is a hardware result.
+
+- **Contact and grasp (L2, MuJoCo, measured tray/slot fixture).**
+  [`dtc-crm-contact-v1`](benchmarks/suites/dtc-crm-contact-v1.yaml) gates the
+  task: contact ≥1 pair, lift ≥0.03 m, hold slip ≤1.0 mm (contract) and
+  transport ≤0.4 mm, seat error ≤0.8 mm, insertion rate ≥0.9 (performance). The
+  declared 2026-12-08 baseline fails it: 7.12 mm transport, 2.45 mm seat error,
+  0.0 insertion.
+  [`gsh-grasp-stability-v1`](benchmarks/suites/gsh-grasp-stability-v1.yaml)
+  gates the object-to-gripper relation with nine thresholds in three tiers
+  (lift ≥100 mm, hold slip ≤0.5 mm, rotation drift ≤1.0°, transport ≤5.0 mm at
+  contract; transport ≤1.0 mm and ≤0.4 mm, object drift ≤0.5 mm, grasp success
+  ≥0.9 at performance). The frozen DTC-CRM baseline passes contract only
+  (4.97 mm, level A); the trajectory-shaped GSH configuration measured
+  0.03–0.25 mm (level D) on the same engine and fixture but is not accepted as
+  the reference, so the suite is not re-based.
+  [`ocm-c4-transport-v1`](benchmarks/suites/ocm-c4-transport-v1.yaml) is
+  declared and has no report yet.
+- **KIC kinematic suites.** Six suites, all passing in their declared scope:
+  `kic-kinematic-consistency-v1` (L1 mock, 5,344 samples, 0.1 mm / 0.1 mrad),
+  `kic-historical-reconstruction-v1` (L4 recorded, 20 episodes, K1 0.1 mm /
+  0.1 mrad), `kic-calibration-behavior-v1` (L1 mock, 6 cases),
+  `kic-historical-lineage-v1` (L4 recorded, 94 frames, 0 unmatched),
+  `kic-image-lineage-v1` (L4 recorded, 586 drops, attribution 1.0, maximum
+  temporal compression 0.933 s) and `kic-calibration-validation-v1` (L1 mock,
+  7 checks). Reconstruction is K1 only; K2/K3 stay BLOCKED.
+- **Replay agreement.** `skill-replay-agreement-v1` and its by-trial variant
+  ran on 8 comparable Generation-1 samples from 3 trial groups: 8/8
+  classification match, **inconclusive** because neither suite registers a
+  threshold. It measures replay agreement, not task success.
+- **OCU protocol v2.** `ocu-simulation-cell-v1` (L1) and its mock variant both
+  pass 10/10 with placement p95 8.89 mm; `ocu-application-task-v1` (L3 mock)
+  passes 10/10; the failure matrix is inconclusive by design (0.1538 success,
+  11 injected failures); the L2 Gazebo cell and L3 replay suites record all
+  safety and contract gates passing while the protocol result is inconclusive
+  for want of a performance threshold. The cross-level report keeps L0–L5
+  results incomparable.
 
 ## Scenario–skill replay evidence (2026-12-07)
 
@@ -163,10 +200,10 @@ means "the declared gate passed for the declared data source"; it does not mean
 | Claim | Status | Evidence |
 |---|---|---|
 | Suite, sample and threshold validation rejects malformed input | Partially verified (synthetic) | `tests/test_runner.py`, `tests/test_cli.py` |
-| Current suite (harness + quarantined probe tests) | 62 tests pass (L0/L1, 2026-12-06) | `tests/`; `tools/live/tests/`; gate |
+| Current suite (harness + quarantined probe tests) | 97 tests pass (89 harness + 8 probe; L0/L1, 2026-12-10) | `tests/`; `tools/live/tests/`; gate |
 | Position, scalar and success metrics compute the declared aggregates | Partially verified (synthetic) | `tests/test_stats.py`, `tests/test_runner.py` |
 | A report records level, data source, operator, host and both SHA-256 hashes | Partially verified (synthetic) | `tests/test_reports.py`, synthetic self-test in the gate |
-| A recorded-data replay suite has been run | Unverified (suites declared; no dataset/report yet) | `benchmarks/suites/m2-action-error-v2.yaml`; `benchmarks/suites/jcr-mmr-002-action-error-v1.yaml` |
+| A recorded-data replay suite has been run | Verified in scope: SGC e2e (4 samples, 1 trial), KIC lineage (586 drops, 94 frames), skill-replay agreement (8 samples, 3 trials, inconclusive) | `evidence/`; `benchmarks/suites/` |
 | Physical-unit metrics declare a matching `source_unit` | Verified (L1, 2026-12-05): missing/mismatched `source_unit` rejected, reports echo it, the legacy m2 suite is refused at run time | `tests/test_runner.py`; `src/jcheng_benchmark/model.py`; `benchmarks/suites/jcr-mmr-002-action-error-v1.yaml` |
 | JCR-MMR-002 cross-session suite is proposed without a threshold | Proposed, unrun (2026-12-02) | `benchmarks/suites/jcr-mmr-002-action-error-v1.yaml`; split 0813/0814/0815/0817→0818→0826; command-target only |
 | A hardware benchmark has been run | Unverified | No hardware access by design |
