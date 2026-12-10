@@ -6,6 +6,36 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-10 (sync).** Documentation sync through 2026-12-10 for the 15
+  commits after the 2026-12-06 sync. All results stay offline; no hardware or
+  DDS access.
+
+  - New L2 contact/grasp suites on the measured tray and slot:
+    `dtc-crm-contact-v1` (contract: contact ≥1 pair, lift ≥0.03 m, hold slip
+    ≤1.0 mm; performance: transport ≤0.4 mm, seat error ≤0.8 mm, insertion rate
+    ≥0.9) whose declared 2026-12-08 MuJoCo baseline fails at 7.12 mm / 2.45 mm /
+    0.0, and `gsh-grasp-stability-v1` (nine thresholds in three tiers; the DTC
+    baseline passes contract only at 4.97 mm, the trajectory-shaped GSH
+    configuration measured 0.03–0.25 mm at level D without becoming the
+    reference). `ocm-c4-transport-v1` is declared and unrun.
+  - KIC suites: `kic-kinematic-consistency-v1`, `kic-historical-reconstruction-v1`,
+    `kic-calibration-behavior-v1`, `kic-historical-lineage-v1`,
+    `kic-image-lineage-v1` and `kic-calibration-validation-v1` all pass in scope
+    (5,344 L1 samples; 20 recorded episodes; 94 and 586 recorded lineage rows;
+    6 and 7 mock checks). The lineage suite attributes all 586 drops with a
+    0.933 s maximum temporal compression; K1 only, K2/K3 BLOCKED.
+  - `skill-replay-agreement-v1` and the by-trial variant ran on 8 comparable
+    Generation-1 samples from 3 trial groups (8/8 match) and stay inconclusive
+    because no threshold is registered.
+  - OCU protocol v2 evidence: L1 and L0 mock cell suites pass 10/10 (placement
+    p95 8.89 mm), the L3 mock application suite passes 10/10, and the failure
+    matrix is inconclusive by design at 0.1538 success over 11 injected
+    failures. The L2 Gazebo and L3 replay Closure suites pass every
+    safety/contract gate and remain protocol-inconclusive.
+  - Harness: `scripts/kic_export_g11_samples.py`, `kic_export_g12_samples.py`
+    and `tools/ocm_c4_samples.py` add offline dataset exporters. Test suite now
+    89 harness + 8 probe tests.
+
 - **2026-12-08.** The [KIC benchmarks](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/26) add an L4 recorded-data image-lineage suite and an L1 mock solver-validation suite. Both passed in their stated scope.
 
 - OCU Closure L2/L3 evidence (2026-12-06, offline): `l2`/`l3` adapters and

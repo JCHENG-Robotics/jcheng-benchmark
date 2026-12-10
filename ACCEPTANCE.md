@@ -5,17 +5,38 @@
 > (Jazzy/Ubuntu 24.04 toolchain, 2026-11-28).
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: the offline benchmark harness, its protocol, the repository gate, the
-> quarantined live probe migrated from the baseline, and the two declared
-> recorded-data suites (`m2-action-error-v2`, `jcr-mmr-002-action-error-v1`).
-> The harness passes its unit and synthetic self-tests, but no recorded dataset
-> has been processed and no suite has run on hardware. The only hardware record
-> is the migrated 2026-11-17 host/DDS snapshot, which is not a suite result.
+> quarantined live probe migrated from the baseline, and the suites declared and
+> run through 2026-12-10. Sixteen declarations have produced offline reports at
+> L0–L4; no suite has run on hardware. The only hardware record is the migrated
+> 2026-11-17 host/DDS snapshot, which is not a suite result.
 > This report makes no accuracy, latency or hardware benchmark claim.
 > No motion command is sent and no device is opened by this repository.
 
-## Kinematic benchmark evidence (2026-12-08)
+## Suite results through 2026-12-10
 
-The [KIC benchmarks](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/26) report 586 attributed image drops and seven passing mock solver checks. Attribution does not establish that the removed frames are harmless. K2/K3 remain blocked.
+Offline only. Every row states its level, dataset and threshold basis; a pass
+here is a project gate, not a hardware or safety result.
+
+| Suite | Level / data | Dataset | Threshold basis and result |
+|---|---|---|---|
+| `dtc-crm-contact-v1` | L2 simulation (MuJoCo) | 2026-12-08 DTC-CRM fixture runs | contract: contact ≥1 pair, lift ≥0.03 m, hold slip ≤1.0 mm; performance: transport ≤0.4 mm, seat ≤0.8 mm, insertion ≥0.9 — **baseline fails** (7.12 mm, 2.45 mm, 0.0) |
+| `gsh-grasp-stability-v1` | L2 simulation (MuJoCo) | DTC-CRM baseline + GSH campaign | nine thresholds in three tiers; frozen baseline passes contract only (4.97 mm, level A); GSH trajectory configuration 0.03–0.25 mm (level D), not accepted as reference |
+| `ocm-c4-transport-v1` | L2 simulation | none yet | safety boundary rate 1.0, ≤4 corrections; level A rate 1.0; level D rate 1.0 — **declared, unrun** |
+| `kic-kinematic-consistency-v1` | L1 mock | 5,344 engine/link samples | translation ≤0.1 mm, orientation ≤0.1 mrad — pass |
+| `kic-historical-reconstruction-v1` | L4 recorded | 20 episodes (1127-20, INFERRED mapping) | K1 ≤0.1 mm / ≤0.1 mrad, episode validity 1.0 — pass (K1 only) |
+| `kic-calibration-behavior-v1` | L1 mock | 6 synthetic cases | behavior rate 1.0 — pass |
+| `kic-historical-lineage-v1` | L4 recorded | 94 unique-state frames | attribution 1.0, unmatched native ≤0 — pass |
+| `kic-image-lineage-v1` | L4 recorded | 586 drops from 51 episodes | attribution 1.0; temporal compression max 0.933 s — pass |
+| `kic-calibration-validation-v1` | L1 mock | 7 solver checks | behavior rate 1.0 — pass |
+| `skill-replay-agreement-v1` (+ by-trial) | L4 recorded | 8 samples, 3 trial groups | no threshold registered — 8/8 match, **inconclusive** |
+| `ocu-simulation-cell-v1` / mock | L1 / L0 simulation | 10 seed-sweep runs | success 1.0, placement p95 8.89 mm — pass |
+| `ocu-application-task-v1` | L3 mock | 10 application runs | success 1.0, step success 1.0 — pass |
+| `ocu-application-failure-matrix-v1` | L3 mock | 13-run failure matrix | no performance threshold — 0.1538 success, **inconclusive** |
+| `ocu-l2-gazebo-cell-v1`, `ocu-l2-failclosed-v1`, `ocu-l3-real-replay-v1` | L2/L3 simulation + recorded | 1 Gazebo sub-task, 1 missing-world control, 1 episode (511 frames) | safety/contract gates pass; no performance threshold — **inconclusive** |
+
+Cross-level caveat: L0–L5 results are not comparable and are never combined
+into one score. The KIC lineage and reconstruction suites use recorded or mock
+data and grant no physical calibration; K2/K3 remain BLOCKED.
 
 ## Scenario–skill replay evidence (2026-12-07)
 
@@ -27,12 +48,12 @@ The [2026-12-06 report](evidence/benchmark_20261206_sgc_e2e_r2/report.md) record
 |---|---|---|---|---|
 | Repository structure and boundary | `bash scripts/check_repo_gate.sh` | L0 | pass (local, 2026-11-26) | `scripts/check_repo_gate.sh` |
 | Shipped suite validation | `jcheng-benchmark validate --spec benchmarks/suites/*.yaml` | L0 | pass | `benchmarks/suites/` |
-| Unit and CLI tests | `python3 -m pytest -q` | L1 | pass (62 tests, 2026-12-06; 50 at the first snapshot) | `tests/`; `tools/live/tests/` |
+| Unit and CLI tests | `python3 -m pytest -q` | L1 | pass (89 harness + 8 probe tests, 2026-12-10) | `tests/`; `tools/live/tests/` |
 | Declared suites validate | `jcheng-benchmark validate --spec benchmarks/suites/*.yaml` | L0 | pass (`m2-action-error-v2`, `jcr-mmr-002-action-error-v1`) | `benchmarks/suites/` |
 | Physical-unit guard | `python3 -m pytest -q tests/test_runner.py` | L1 | pass — `rad`/`m` without `source_unit` rejected; mismatch rejected; reports echo it; legacy m2 is `legacy_mixed` and refused at run | `src/jcheng_benchmark/model.py`; `src/jcheng_benchmark/runner.py`; `tests/test_runner.py` |
 | Synthetic self-test | `jcheng-benchmark run --spec tests/fixtures/synthetic/suite.yaml ...` | L2 | pass (synthetic data only) | `tests/fixtures/synthetic/`; gate output |
 | Live-probe confinement | `python3 -m pytest -q tests/test_live_probe_boundary.py` | L0 | pass (local, 2026-11-26) | `tests/test_live_probe_boundary.py`; `tools/live/` |
-| Recorded-data replay | `jcheng-benchmark run ...` with a recorded dataset | L4 | not run | No dataset ships; `m2-action-error-v2` is pre-registered but unrun |
+| Recorded-data replay | `jcheng-benchmark run ...` with a recorded dataset | L4 | pass in scope (SGC 4 samples; KIC 586 drops / 94 frames; skill replay 8 samples, inconclusive) | `evidence/`; see the suite table above |
 | Hardware suite benchmark | — | L5 | not applicable (no suite) | The migrated probe snapshot is not a suite result; see below |
 
 ## 2. Verified claims
