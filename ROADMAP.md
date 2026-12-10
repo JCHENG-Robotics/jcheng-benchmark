@@ -30,9 +30,12 @@ Measured outcomes:
 - `skill-replay-agreement-v1` and its by-trial variant report 8/8 classification
   agreement from 3 trial groups and stay inconclusive because no threshold is
   registered.
-- OCU protocol v2 runs four suites that pass at L1/L3 mock (10/10, placement p95
-  8.89 mm) and two Closure suites whose safety/contract gates pass while the
-  protocol result is inconclusive for want of a performance threshold.
+- OCU protocol v2 records three passing suites at their actual levels —
+  `ocu-simulation-cell-v1` (L1), `ocu-simulation-cell-mock-v1` (L0 mock) and
+  `ocu-application-task-v1` (L3 mock, 10/10, placement p95 8.89 mm) — plus
+  `ocu-application-failure-matrix-v1`, which stays **inconclusive** (0.1538
+  success, no performance threshold). Two Closure suites have safety/contract
+  gates pass while the protocol result is inconclusive for want of a threshold.
 
 Next: run `ocm-c4-transport-v1` against a recorded export, decide whether the
 GSH trajectory configuration replaces the frozen baseline, and pre-register the
