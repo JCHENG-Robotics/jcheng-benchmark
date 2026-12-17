@@ -11,7 +11,7 @@ probe under [`tools/live/`](tools/live/README.md) is the only live path; it is
 not installed, not imported by the harness and produces raw snapshots rather
 than benchmark reports.
 
-> Status: **Experimental** as of 2026-12-06. Version 0.2.0 release candidate. CI targets Python
+> Status: **Experimental** as of 2026-12-17. Version 0.2.0 release candidate. CI targets Python
 > 3.12 only on the Jazzy/Ubuntu 24.04 toolchain (2026-11-28). The SGC replay report ships with the repository; its source dataset is external. The `m2-action-error-v2`
 > and `jcr-mmr-002-action-error-v1` suites are declared but unrun (JCR-MMR-002 is proposed with
 > no threshold), and the harness is exercised
@@ -23,6 +23,20 @@ than benchmark reports.
 > its radian `source_unit`. One read-only host/DDS snapshot (2026-11-17) was
 > migrated with its probe from the frozen `jcheng-manipulation` baseline; it is
 > not a suite result. English canonical; the Chinese README is a translation.
+
+## Fixed-cell transfer draft suite (2026-12-17)
+
+[`fixed-cell-transfer-v1`](benchmarks/suites/fixed-cell-transfer-v1.yaml)
+([#30](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/30), 2026-12-17)
+is a **draft** L3/mock suite for the SCEN-01 fixed-cell single-part transfer and
+seating task. It ships offline positive and negative fixtures covering seated
+success (`formal_mock.jsonl`: 9/10 trials → 0.9), edge-only, slipped after
+release, duplicate trial, missing side view, historical mix, pre-sign threshold
+edit and safety abort. This is offline classification and counting only: no
+motion is executed, no hardware is contacted and no independent seat witness is
+evaluated. The declared `safety_abort_rate <= 0.0` and `task_success_rate >= 0.9`
+bounds are proposed defaults to be frozen by the owner and independent QA
+before a formal batch (E09); no formal threshold or hardware result applies.
 
 ## Benchmarked suites (2026-12-08, synced 2026-12-10)
 
@@ -200,7 +214,8 @@ means "the declared gate passed for the declared data source"; it does not mean
 | Claim | Status | Evidence |
 |---|---|---|
 | Suite, sample and threshold validation rejects malformed input | Partially verified (synthetic) | `tests/test_runner.py`, `tests/test_cli.py` |
-| Current suite (harness + quarantined probe tests) | 97 tests pass (89 harness + 8 probe; L0/L1, 2026-12-10) | `tests/`; `tools/live/tests/`; gate |
+| Current suite (harness + quarantined probe tests) | 93 tests pass (85 harness + 8 probe; L0/L1, 2026-12-17) | `tests/`; `tools/live/tests/`; gate |
+| Fixed-cell transfer draft suite | Draft, offline/mock fixtures only (2026-12-17): positive fixture 9/10 and negative classes separable; no hardware or formal threshold | `benchmarks/suites/fixed-cell-transfer-v1.yaml`; `tests/fixtures/fixed_cell_transfer/`; `tests/test_fixed_cell_transfer_fixture.py` |
 | Position, scalar and success metrics compute the declared aggregates | Partially verified (synthetic) | `tests/test_stats.py`, `tests/test_runner.py` |
 | A report records level, data source, operator, host and both SHA-256 hashes | Partially verified (synthetic) | `tests/test_reports.py`, synthetic self-test in the gate |
 | A recorded-data replay suite has been run | Verified in scope: SGC e2e (4 samples, 1 trial), KIC lineage (586 drops, 94 frames), skill-replay agreement (8 samples, 3 trials, inconclusive) | `evidence/`; `benchmarks/suites/` |

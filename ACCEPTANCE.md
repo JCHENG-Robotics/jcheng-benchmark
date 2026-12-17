@@ -6,11 +6,16 @@
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: the offline benchmark harness, its protocol, the repository gate, the
 > quarantined live probe migrated from the baseline, and the suites declared and
-> run through 2026-12-10. Sixteen declarations have produced offline reports at
-> L0–L4; no suite has run on hardware. The only hardware record is the migrated
-> 2026-11-17 host/DDS snapshot, which is not a suite result.
+> run through 2026-12-10, plus the 2026-12-17 fixed-cell transfer draft suite
+> (offline mock fixtures only). Sixteen declarations have produced offline
+> reports at L0–L4; no suite has run on hardware. The only hardware record is
+> the migrated 2026-11-17 host/DDS snapshot, which is not a suite result.
 > This report makes no accuracy, latency or hardware benchmark claim.
 > No motion command is sent and no device is opened by this repository.
+
+## Draft suite through 2026-12-17
+
+`fixed-cell-transfer-v1` ([#30](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/30), 2026-12-17) is a draft L3/mock suite for SCEN-01 fixed-cell single-part transfer and seating. Its offline fixtures cover a positive `formal_mock.jsonl` (9/10 trials → 0.9) and negative classes: edge-only mislabel, slipped-after-release mislabel, duplicate trial, missing side view, historical mix, pre-sign threshold edit and safety abort. Tests assert the proposed safety bound `safety_abort_rate <= 0.0` and performance bound `task_success_rate >= 0.9`, and that the negative classes stay separable. This is offline classification/counting only: no motion executes, no hardware is contacted and no independent seat witness is evaluated. The bounds are proposed defaults frozen by the owner and independent QA before a formal batch (E09); no formal threshold or hardware result applies. Local suite on 2026-12-17: **93 tests pass** (85 harness + 8 probe).
 
 ## Suite results through 2026-12-10
 
@@ -22,6 +27,7 @@ here is a project gate, not a hardware or safety result.
 | `dtc-crm-contact-v1` | L2 simulation (MuJoCo) | 2026-12-08 DTC-CRM fixture runs | contract: contact ≥1 pair, lift ≥0.03 m, hold slip ≤1.0 mm; performance: transport ≤0.4 mm, seat ≤0.8 mm, insertion ≥0.9 — **baseline fails** (7.12 mm, 2.45 mm, 0.0) |
 | `gsh-grasp-stability-v1` | L2 simulation (MuJoCo) | DTC-CRM baseline + GSH campaign | nine thresholds in three tiers; frozen baseline passes contract only (4.97 mm, level A); GSH trajectory configuration 0.03–0.25 mm (level D), not accepted as reference |
 | `ocm-c4-transport-v1` | L2 simulation | none yet | safety boundary rate 1.0, ≤4 corrections; level A rate 1.0; level D rate 1.0 — **declared, unrun** |
+| `fixed-cell-transfer-v1` | L3 mock | 1 positive + 7 negative offline fixtures (mock) | **draft**: proposed `safety_abort_rate <= 0.0`, `task_success_rate >= 0.9`; positive fixture 9/10 (0.9), negative classes separable; thresholds pending owner/QA sign-off (E09); no hardware or formal result |
 | `kic-kinematic-consistency-v1` | L1 mock | 5,344 engine/link samples | translation ≤0.1 mm, orientation ≤0.1 mrad — pass |
 | `kic-historical-reconstruction-v1` | L4 recorded | 20 episodes (1127-20, INFERRED mapping) | K1 ≤0.1 mm / ≤0.1 mrad, episode validity 1.0 — pass (K1 only) |
 | `kic-calibration-behavior-v1` | L1 mock | 6 synthetic cases | behavior rate 1.0 — pass |
@@ -48,7 +54,8 @@ The [2026-12-06 report](evidence/benchmark_20261206_sgc_e2e_r2/report.md) record
 |---|---|---|---|---|
 | Repository structure and boundary | `bash scripts/check_repo_gate.sh` | L0 | pass (local, 2026-11-26) | `scripts/check_repo_gate.sh` |
 | Shipped suite validation | `jcheng-benchmark validate --spec benchmarks/suites/*.yaml` | L0 | pass | `benchmarks/suites/` |
-| Unit and CLI tests | `python3 -m pytest -q` | L1 | pass (89 harness + 8 probe tests, 2026-12-10) | `tests/`; `tools/live/tests/` |
+| Unit and CLI tests | `python3 -m pytest -q` | L1 | pass (93 tests: 85 harness + 8 probe, 2026-12-17) | `tests/`; `tools/live/tests/` |
+| Fixed-cell transfer draft suite | `python3 -m pytest -q tests/test_fixed_cell_transfer_fixture.py` | L1 (offline mock) | pass (4 tests, 2026-12-17): bounds declared; positive fixture 9/10; negative classes separable | `tests/test_fixed_cell_transfer_fixture.py`; `tests/fixtures/fixed_cell_transfer/` |
 | Declared suites validate | `jcheng-benchmark validate --spec benchmarks/suites/*.yaml` | L0 | pass (`m2-action-error-v2`, `jcr-mmr-002-action-error-v1`) | `benchmarks/suites/` |
 | Physical-unit guard | `python3 -m pytest -q tests/test_runner.py` | L1 | pass — `rad`/`m` without `source_unit` rejected; mismatch rejected; reports echo it; legacy m2 is `legacy_mixed` and refused at run | `src/jcheng_benchmark/model.py`; `src/jcheng_benchmark/runner.py`; `tests/test_runner.py` |
 | Synthetic self-test | `jcheng-benchmark run --spec tests/fixtures/synthetic/suite.yaml ...` | L2 | pass (synthetic data only) | `tests/fixtures/synthetic/`; gate output |
@@ -68,6 +75,7 @@ The [2026-12-06 report](evidence/benchmark_20261206_sgc_e2e_r2/report.md) record
 | The harness has no ROS, DDS, device, subprocess or network path | L0 | `tests/test_no_hardware.py`; `capability.yaml` |
 | The quarantined live probe has no publisher, device, container-restart or motion path, and `src/` never references it | L0 | `tests/test_live_probe_boundary.py` |
 | A host/DDS snapshot was measured read-only on 2026-11-17 | L5 (read-only snapshot, not a suite) | `evidence/host_benchmark_20261117_session4/`; migrated, not re-run here |
+| The fixed-cell transfer draft suite declares its L3/mock bounds and separates the positive 9/10 fixture from the seven negative failure classes | L1 (offline mock fixtures only) | `tests/test_fixed_cell_transfer_fixture.py`; `tests/fixtures/fixed_cell_transfer/`; `benchmarks/suites/fixed-cell-transfer-v1.yaml` |
 
 ## 3. Not verified
 
@@ -82,6 +90,7 @@ The [2026-12-06 report](evidence/benchmark_20261206_sgc_e2e_r2/report.md) record
 | Report-schema compatibility with another repository | Repo-local v1 only | A future consumer may need a promoted contract |
 | Long-run or large-dataset behaviour | Only small synthetic fixtures were run | Memory and runtime at production scale are unknown |
 | CI Python 3.12 target | The workflow targets 3.12 only (2026-11-28); the local 2026-11-30 run used the same interpreter, but CI itself was not re-observed here | A 3.10-only consumer is no longer covered by CI |
+| Fixed-cell transfer formal result | The suite is a draft over mock fixtures; formal thresholds and the trial denominator require owner/QA sign-off (E09), and no hardware or independent seat witness is evaluated | No task-success, edge-only, slip or safety-abort rate on real trials |
 
 ## 4. Limitations
 
@@ -98,6 +107,9 @@ The [2026-12-06 report](evidence/benchmark_20261206_sgc_e2e_r2/report.md) record
   an inconclusive, informational result.
 - The migrated 2026-11-17 snapshot has no suite, threshold or dataset hash; it
   cannot be promoted to a `benchmark-report` v1 claim and is not a suite pass.
+- The fixed-cell transfer draft suite is a classification/counting fixture set,
+  not hardware evidence. Its 9/10 positive fixture result is a fixture-check
+  expectation, not an evaluated trial result.
 
 ## 5. Sign-off
 
