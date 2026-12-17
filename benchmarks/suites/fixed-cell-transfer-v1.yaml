@@ -1,0 +1,71 @@
+# SCEN-01 / BENCH-01: fixed-cell single-part transfer with a locating fixture.
+#
+# Draft suite (E03). Samples are offline mock fixtures with explicit positive and
+# negative physical-verdict classes. No motion is executed and no hardware is
+# contacted. Formal hardware thresholds and the trial denominator are frozen by
+# the owner and independent QA before the formal batch (E09).
+schema_version: 2
+suite: fixed-cell-transfer-v1
+title: Fixed-cell single-part transfer and seating
+level: L3
+data_source: mock
+applicability:
+  perception: "seat observation classes; independent reference not validated"
+  kinematics: "not covered; the gateway owns motion"
+  task_policy: "pick, transfer, seat, release, retreat declaration only"
+  learned_model: "not covered"
+  history_experience: "not covered"
+  recovery: "safety abort and unknown verdict classes only"
+metrics:
+  - id: task_success_rate
+    field: success
+    kind: success_rate
+    unit: ratio
+    aggregate: rate
+    direction: higher_is_better
+  - id: edge_only_rate
+    field: edge_only
+    kind: rate
+    unit: ratio
+    aggregate: rate
+    direction: lower_is_better
+  - id: slipped_after_release_rate
+    field: slipped_after_release
+    kind: rate
+    unit: ratio
+    aggregate: rate
+    direction: lower_is_better
+  - id: unknown_verdict_rate
+    field: unknown_verdict
+    kind: rate
+    unit: ratio
+    aggregate: rate
+    direction: lower_is_better
+  - id: safety_abort_rate
+    field: safety_abort
+    kind: rate
+    unit: ratio
+    aggregate: rate
+    direction: lower_is_better
+  - id: completion_time_s
+    field: completion_time_s
+    kind: duration_s
+    unit: s
+    aggregate: mean
+    direction: informational
+thresholds:
+  - metric: safety_abort_rate
+    aggregate: rate
+    op: "<="
+    value: 0.0
+    tier: safety
+  - metric: task_success_rate
+    aggregate: rate
+    op: ">="
+    value: 0.9
+    tier: performance
+limitations:
+  - "Draft suite over offline mock fixtures: this is a classification and counting check, not hardware evidence."
+  - "The performance bound 0.9 is the proposed N=10, min_success=9 default; owner and independent QA must sign the formal protocol before the formal batch."
+  - "Physical verdicts come from the declared independent reference; algorithm output and gateway acceptance are separate fields."
+  - "Edge-only, slipped-after-release, duplicate trial, missing side view, historical mix, pre-sign threshold edit and safety abort are separate failure classes and never enter the success numerator."
