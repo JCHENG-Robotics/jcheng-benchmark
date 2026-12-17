@@ -12,6 +12,9 @@ All notable changes to this project are documented here. Format based on
   release, duplicate trial, missing side view, historical mix, pre-sign
   threshold edit and safety abort. Offline classification/counting only; no
   hardware evidence or formal threshold applies until E09 sign-off.
+  Documentation sync through 2026-12-17 records the draft suite, its fixtures
+  and the local suite count (93 tests: 85 harness + 8 probe); the thresholds
+  remain proposed pending owner/QA sign-off.
 
 - **2026-12-10 (sync).** Documentation sync through 2026-12-10 for the 15
   commits after the 2026-12-06 sync. All results stay offline; no hardware or

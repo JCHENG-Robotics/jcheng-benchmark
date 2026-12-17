@@ -4,7 +4,7 @@
 
 JCHENG Robotics 生态的离线、只读基准测试工具。它声明基准套件，读取由能力仓或系统仓导出的录制 JSONL 数据集，计算预先注册的指标并生成带来源标注的报告。工具本身不加入 DDS、不打开设备、不读取传感器、不发送运动命令。唯一实时路径是 [`tools/live/`](tools/live/README.md) 下隔离的、仅由操作者运行的 host/DDS 探针；它不被安装、不被工具导入，产出原始快照而不是基准报告。
 
-> 状态：**实验性**，截至 2026-12-06。版本 0.2.0 release candidate。CI 仅使用
+> 状态：**实验性**，截至 2026-12-17。版本 0.2.0 release candidate。CI 仅使用
 > Python 3.12，对应 Jazzy/Ubuntu 24.04 工具链（2026-11-28）。仓库收录 SGC 回放报告，源数据集存放在仓库之外。`m2-action-error-v2` 已预注册但尚未运行，`jcr-mmr-002-action-error-v1` 已提案
 > 但无阈值；工具只用合成数据自测，因此不作出精度、时延或硬件方面的结论。2026-12-05
 > 起物理单位（`rad`/`m`）指标必须声明匹配的 `source_unit`：缺失或不一致会在加载时
@@ -12,6 +12,10 @@ JCHENG Robotics 生态的离线、只读基准测试工具。它声明基准套�
 > 时被拒绝（未解决的指标债务）。JCR-MMR-002 套件已声明 rad 的 `source_unit`。仓库随探针
 > 迁移了一份 2026-11-17 的只读 host/DDS 快照，它不是套件结果。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
+
+## 固定单元搬运草稿套件（2026-12-17）
+
+[`fixed-cell-transfer-v1`](benchmarks/suites/fixed-cell-transfer-v1.yaml)（[#30](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/30)，2026-12-17）是面向 SCEN-01 固定单元单件搬运与入座任务的**草稿** L3/mock 套件。它附带离线正例与反例夹具，覆盖入座成功（`formal_mock.jsonl`：9/10 次试验 → 0.9）、仅接触边缘、释放后滑移、重复试验、缺少侧视图、历史数据混入、签署前修改阈值与安全中止。这里只做离线分类与计数：不执行运动、不接触硬件，也未评测独立的入座见证。声明的 `safety_abort_rate <= 0.0` 与 `task_success_rate >= 0.9` 是提议默认值，须在正式批次（E09）前由所有者和独立 QA 冻结；不适用任何正式阈值或硬件结果。
 
 ## 已运行的基准套件（2026-12-08，2026-12-10 同步）
 
@@ -134,7 +138,8 @@ bash scripts/check_repo_gate.sh
 | 结论 | 状态 | 证据 |
 |---|---|---|
 | 套件、样本与门限校验会拒绝非法输入 | 部分验证（合成） | `tests/test_runner.py`、`tests/test_cli.py` |
-| 当前测试集（工具 + 隔离探针） | 97 项通过（89 工具 + 8 探针；L0/L1，2026-12-10） | `tests/`；`tools/live/tests/`；gate |
+| 当前测试集（工具 + 隔离探针） | 93 项通过（85 工具 + 8 探针；L0/L1，2026-12-17） | `tests/`；`tools/live/tests/`；gate |
+| 固定单元搬运草稿套件 | 草稿，仅离线/mock 夹具（2026-12-17）：正例夹具 9/10，反例类别可区分；无硬件或正式阈值 | `benchmarks/suites/fixed-cell-transfer-v1.yaml`；`tests/fixtures/fixed_cell_transfer/`；`tests/test_fixed_cell_transfer_fixture.py` |
 | 物理单位指标声明匹配的 `source_unit` | 已验证（L1，2026-12-05）：缺失/不一致会被拒绝，报告回显；旧 m2 套件在运行时被拒 | `tests/test_runner.py`；`src/jcheng_benchmark/model.py`；`benchmarks/suites/jcr-mmr-002-action-error-v1.yaml` |
 | 位置、标量与成功率指标会计算声明的聚合值 | 部分验证（合成） | `tests/test_stats.py`、`tests/test_runner.py` |
 | 报告记录层级、数据来源、操作者、主机和两个 SHA-256 | 部分验证（合成） | `tests/test_reports.py`、gate 中的合成自测 |

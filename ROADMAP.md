@@ -1,6 +1,6 @@
 # jcheng-benchmark roadmap
 
-> Status: **v0.2.0 release candidate** as of 2026-12-06. The offline harness and its protocol are
+> Status: **v0.2.0 release candidate** as of 2026-12-17. The offline harness and its protocol are
 > in place; no suite has run. `m2-action-error-v2` is pre-registered and
 > `jcr-mmr-002-action-error-v1` is proposed without a threshold. CI targets Python 3.12
 > only on the Jazzy/Ubuntu 24.04 toolchain (2026-11-28). A 2026-11-17 read-only
@@ -9,10 +9,24 @@
 > physical-unit (`rad`/`m`) metrics require a matching `source_unit`; the legacy
 > m2 suite is frozen as `legacy_mixed` and refused at run time.
 
+## Fixed-cell transfer draft suite (2026-12-17)
+
+`fixed-cell-transfer-v1` (#30, 2026-12-17) is a **draft** L3/mock suite for the
+SCEN-01 fixed-cell single-part transfer and seating task. It ships offline
+positive/negative fixtures for seated success (9/10 in the positive fixture),
+edge-only, slipped after release, duplicate trial, missing side view,
+historical mix, pre-sign threshold edit and safety abort; the tests check the
+declared safety (`safety_abort_rate <= 0.0`) and performance
+(`task_success_rate >= 0.9`) bounds and the fixture separation. No motion,
+hardware or independent seat witness is involved, and the thresholds remain
+proposed until owner/QA sign-off (E09). Local suite on 2026-12-17: 93 tests
+pass (85 harness + 8 probe).
+
 ## Benchmarked suites (2026-12-08, synced 2026-12-10)
 
-The suite catalogue grew from the two pre-registered suites to twenty-four
-declarations, sixteen of which have produced reports under `evidence/`.
+The suite catalogue grew from the two pre-registered suites to twenty-five
+declarations (including the 2026-12-17 fixed-cell draft), sixteen of which have
+produced reports under `evidence/`.
 Measured outcomes:
 
 - `dtc-crm-contact-v1` (L2 MuJoCo, measured tray/slot) is declared against
@@ -38,9 +52,11 @@ Measured outcomes:
   gates pass while the protocol result is inconclusive for want of a threshold.
 
 Next: run `ocm-c4-transport-v1` against a recorded export, decide whether the
-GSH trajectory configuration replaces the frozen baseline, and pre-register the
-thresholds that the replay-agreement suites currently lack. Physical
-calibration acceptance remains open; no hardware suite exists.
+GSH trajectory configuration replaces the frozen baseline, pre-register the
+thresholds that the replay-agreement suites currently lack, and obtain owner/QA
+sign-off on the `fixed-cell-transfer-v1` formal protocol and thresholds before
+any real batch (E09). Physical calibration acceptance remains open; no hardware
+suite exists.
 
 ## Scenario–skill replay evidence (2026-12-07)
 
@@ -59,6 +75,7 @@ The [SGC recorded-data rerun](evidence/benchmark_20261206_sgc_e2e_r2/report.md) 
 | Recorded-data replay benchmark | In progress (2026-11-30): `m2-action-error-v2` pre-registered; dataset/report pending | `benchmarks/suites/m2-action-error-v2.yaml` |
 | JCR-MMR-002 cross-session action-error suite | Proposed (2026-12-02), unrun; session-held-out 0813/0814/0815/0817→0818→0826; command-target only, no threshold; declares radian `source_unit` | `benchmarks/suites/jcr-mmr-002-action-error-v1.yaml` |
 | Physical-unit metric guard | Complete, offline (2026-12-05): `rad`/`m` metrics require a matching `source_unit`; mismatch rejected; reports echo it; legacy m2 is `legacy_mixed` and refused at run time | `src/jcheng_benchmark/model.py`; `src/jcheng_benchmark/runner.py`; `tests/test_runner.py` |
+| Fixed-cell transfer draft suite | Draft, offline/mock fixtures (2026-12-17): positive 9/10 and negative classes separable; thresholds proposed, pending E09 sign-off; no hardware result | `benchmarks/suites/fixed-cell-transfer-v1.yaml`; `tests/fixtures/fixed_cell_transfer/`; `tests/test_fixed_cell_transfer_fixture.py` |
 | Hardware benchmark | Not started | No hardware access by design |
 | Cross-repository report contract | Not started | Repo-local v1 only |
 
