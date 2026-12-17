@@ -6,6 +6,13 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-17 (E03 draft).** Added `fixed-cell-transfer-v1`, a draft L3/mock
+  suite for the fixed-cell single-part transfer scenario, with offline positive
+  and negative fixtures covering seated success, edge-only, slipped after
+  release, duplicate trial, missing side view, historical mix, pre-sign
+  threshold edit and safety abort. Offline classification/counting only; no
+  hardware evidence or formal threshold applies until E09 sign-off.
+
 - **2026-12-10 (sync).** Documentation sync through 2026-12-10 for the 15
   commits after the 2026-12-06 sync. All results stay offline; no hardware or
   DDS access.
