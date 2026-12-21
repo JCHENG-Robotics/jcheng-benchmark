@@ -354,15 +354,26 @@ def _result(thresholds: Sequence[Mapping[str, Any]], suite: SuiteV2) -> tuple[st
     return "pass", "all safety, contract and performance thresholds passed"
 
 
-def _evidence_limitations(suite: SuiteV2) -> list[str]:
-    limitations = [
-        f"Evidence class is {suite.data_source} ({suite.level}): this result is not a hardware or formal site-trial result."
-    ]
-    if suite.data_source in {"synthetic", "mock", "simulation"} or suite.level != "L5":
-        limitations.append(
-            "A mock/offline 'pass' is a fixture or classification check only; it must be reported as mock and never as hardware, formal or site acceptance."
-        )
-    return limitations
+def _evidence_limitations(
+    suite: SuiteV2, formal_gate: Mapping[str, Any] | None = None
+) -> list[str]:
+    eligible = suite.level == "L5" and suite.data_source == "hardware"
+    if not eligible:
+        return [
+            f"Evidence class is {suite.data_source} ({suite.level}): this result is not a hardware or formal site-trial result.",
+            "A mock/offline 'pass' is a fixture or classification check only; it must be reported as mock and never as hardware, formal or site acceptance.",
+        ]
+    if formal_gate is None:
+        return [
+            "Hardware (L5) evidence is formal-eligible, but no signed formal admission was evaluated; this run is not an accepted formal site-trial result."
+        ]
+    if formal_gate.get("status") != "accepted":
+        violations = ", ".join(formal_gate.get("violations") or [])
+        return [
+            "Hardware (L5) evidence is formal-eligible, but the formal admission gate refused it "
+            f"({violations}); this run is not an accepted formal site-trial result."
+        ]
+    return []
 
 
 def _hash_payload(payload: Mapping[str, Any]) -> str:
@@ -453,7 +464,7 @@ def run_unified(
             "hostname": platform.node(),
         },
         "artifact_paths": list(artifact_paths),
-        "limitations": list(suite.limitations) + _evidence_limitations(suite),
+        "limitations": list(suite.limitations) + _evidence_limitations(suite, formal_gate),
         "notes": list(notes),
         "result": result,
         "result_reason": reason,

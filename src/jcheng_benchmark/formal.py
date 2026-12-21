@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
@@ -131,11 +131,17 @@ def _raw_trials_problems(
     if any(SUMMARY_ONLY_KEYS & set(row) and not ({"trial_id", "trial"} & set(row)) for row in rows):
         return problems + ["summary_only_not_raw_trials"]
     trial_ids: set[str] = set()
+    duplicate_ids = False
     for row in rows:
         trial_id = row.get("trial_id") or row.get("trial")
         if not isinstance(trial_id, str) or not trial_id.strip():
             return problems + ["summary_only_not_raw_trials"]
-        trial_ids.add(trial_id.strip())
+        cleaned = trial_id.strip()
+        if cleaned in trial_ids:
+            duplicate_ids = True
+        trial_ids.add(cleaned)
+    if duplicate_ids:
+        problems.append("duplicate_trial_ids")
     if expected_count is None:
         problems.append("missing_trial_count")
     elif type(expected_count) is not int or expected_count < 1:
@@ -154,6 +160,7 @@ def evaluate_formal_gate(
     """Return an accepted/refused formal gate result for a suite run."""
 
     violations: list[str] = []
+    now = datetime.now(timezone.utc)
     if suite.level != "L5" or suite.data_source != "hardware":
         violations.append("offline_or_mock_suite_not_formal_eligible")
     if signoff_path is None or not str(signoff_path).strip():
@@ -249,6 +256,8 @@ def evaluate_formal_gate(
         violations.append("missing_effective_time")
     elif effective is None:
         violations.append("invalid_effective_time")
+    elif effective > now:
+        violations.append("admission_not_yet_effective")
 
     # Raw trials dataset (not a summary).
     trials = record.get("trials")
@@ -309,15 +318,18 @@ def evaluate_formal_gate(
                 continue
             role = item.get("role")
             name = item.get("name")
-            signed_at = item.get("signed_at")
+            signed_at = _parse_time(item.get("signed_at"))
             if (
                 isinstance(role, str)
                 and role in REQUIRED_SIGNOFF_ROLES
                 and isinstance(name, str)
                 and name.strip()
-                and _parse_time(signed_at) is not None
+                and signed_at is not None
             ):
-                roles_seen.add(role)
+                if signed_at > now:
+                    violations.append("signoff_in_future")
+                else:
+                    roles_seen.add(role)
             elif isinstance(role, str) and role in REQUIRED_SIGNOFF_ROLES:
                 violations.append("invalid_signoff")
     missing_roles = [role for role in REQUIRED_SIGNOFF_ROLES if role not in roles_seen]
