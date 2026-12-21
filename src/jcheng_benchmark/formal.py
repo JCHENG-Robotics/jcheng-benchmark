@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -104,7 +105,7 @@ def _parse_time(value: Any) -> datetime | None:
 
 
 def _raw_trials_problems(
-    path: Path, expected_sha: str | None, expected_count: Any
+    path: Path, expected_sha: str | None, expected_count: Any, suite: SuiteV2 | None = None
 ) -> list[str]:
     problems: list[str] = []
     if not path.is_file():
@@ -142,6 +143,31 @@ def _raw_trials_problems(
         trial_ids.add(cleaned)
     if duplicate_ids:
         problems.append("duplicate_trial_ids")
+    if suite is not None:
+        threshold_ids = {threshold.metric for threshold in suite.thresholds}
+        required = [
+            (metric.field, metric.kind)
+            for metric in suite.metrics if metric.id in threshold_ids
+        ]
+        if required:
+            missing_outcome = False
+            invalid_outcome = False
+            for row in rows:
+                for field, kind in required:
+                    value = row.get(field)
+                    if field not in row or value is None:
+                        missing_outcome = True
+                    elif kind in {"success_rate", "rate"}:
+                        if not isinstance(value, bool):
+                            invalid_outcome = True
+                    elif (isinstance(value, bool)
+                          or not isinstance(value, (int, float))
+                          or not math.isfinite(float(value))):
+                        invalid_outcome = True
+            if missing_outcome:
+                problems.append("missing_trial_outcomes")
+            if invalid_outcome:
+                problems.append("invalid_trial_outcome")
     if expected_count is None:
         problems.append("missing_trial_count")
     elif type(expected_count) is not int or expected_count < 1:
@@ -274,7 +300,7 @@ def evaluate_formal_gate(
         else:
             resolved_trials = _resolve(dataset_path, path.parent)
             problems = _raw_trials_problems(
-                resolved_trials, dataset_sha, trials.get("trial_count")
+                resolved_trials, dataset_sha, trials.get("trial_count"), suite
             )
             violations.extend(problems)
             # The evaluated dataset must be the signed raw trials dataset.

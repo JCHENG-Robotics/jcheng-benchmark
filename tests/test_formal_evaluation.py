@@ -229,6 +229,28 @@ def test_duplicate_trial_ids_refuse_formal_pass(tmp_path):
     assert "duplicate_trial_ids" in report["formal_gate"]["violations"]
 
 
+def test_missing_thresholded_trial_outcome_refuses_formal_pass(tmp_path):
+    suite = _formal_suite(tmp_path)
+    rows = []
+    for index in range(1, 11):
+        row = {
+            "sample_id": f"sample-{index:03d}",
+            "trial_id": f"trial-{index:03d}",
+            "safety_abort": False,
+        }
+        if index <= 8:
+            row["success"] = True
+        rows.append(row)
+    trials = tmp_path / "trials.jsonl"
+    trials.write_text("\n".join(json.dumps(row) for row in rows) + "\n", encoding="utf-8")
+    signoff = _signoff(tmp_path, suite, trials, trials={
+        "dataset_path": trials.name, "sha256": _sha(trials), "trial_count": 10,
+    })
+    report = _run(suite, trials, signoff)
+    assert report["result"] == "inconclusive"
+    assert "missing_trial_outcomes" in report["formal_gate"]["violations"]
+
+
 def test_future_effective_time_and_signatures_refuse_formal_pass(tmp_path):
     suite = _formal_suite(tmp_path)
     trials = _trials(tmp_path)
