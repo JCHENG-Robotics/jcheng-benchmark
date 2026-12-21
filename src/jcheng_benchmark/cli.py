@@ -86,6 +86,15 @@ def _parser() -> argparse.ArgumentParser:
     unified_parser.add_argument("--markdown", help="write the v2 human-readable report here")
     unified_parser.add_argument("--artifact", action="append", default=[], help="artifact path")
     unified_parser.add_argument("--note", action="append", default=[], help="repeatable note")
+    unified_parser.add_argument(
+        "--formal",
+        action="store_true",
+        help="require a signed formal admission record; refusal forces inconclusive",
+    )
+    unified_parser.add_argument(
+        "--signoff",
+        help="path to a jcheng.benchmark.formal-signoff.v1 JSON admission record",
+    )
 
     adapt_parser = subparsers.add_parser(
         "adapt", help="convert repository-native records to v2 JSONL samples"
@@ -217,11 +226,14 @@ def _unified(args: argparse.Namespace) -> int:
         random_seed=args.seed,
         artifact_paths=tuple(args.artifact),
         notes=tuple(args.note),
+        formal=bool(args.formal or args.signoff),
+        signoff_path=args.signoff,
     )
     write_unified_report(report, args.json)
     if args.markdown:
         Path(args.markdown).write_text(render_unified_markdown(report), encoding="utf-8")
     print(f"suite: {report['suite']['id']} ({report['suite']['level']}, {report['suite']['data_source']})")
+    print(f"evidence class: {report['evidence_class']} (formal eligible: {report['formal_eligible']})")
     print(f"result: {report['result']} — {report['result_reason']}")
     for metric_id, metric in report["metric_results"].items():
         if "rate" in metric:

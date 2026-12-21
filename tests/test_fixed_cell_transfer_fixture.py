@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -98,6 +99,9 @@ def test_positive_fixture_matches_manual_fraction_and_runner() -> None:
     assert report["metric_results"]["edge_only_rate"]["rate"] == 0.1
     assert report["metric_results"]["safety_abort_rate"]["rate"] == 0.0
     assert report["result"] == "pass"
+    assert report["evidence_class"] == "mock"
+    assert report["formal_eligible"] is False
+    assert any("mock" in item.lower() for item in report["limitations"])
 
 
 def test_negative_fixtures_are_separable() -> None:
@@ -124,3 +128,31 @@ def test_fixture_classes_are_all_distinct_and_marked_mock() -> None:
         for line in (FIXTURES / name).read_text(encoding="utf-8").splitlines():
             payload = json.loads(line)
             assert payload["source"] in {"mock", "historical"}
+
+
+ADMISSION = ROOT / "benchmarks" / "admissions" / "fixed-cell-transfer-v1.json"
+
+
+def test_admission_separates_offline_mock_from_unverified_site_trials() -> None:
+    payload = json.loads(ADMISSION.read_text(encoding="utf-8"))
+    assert payload["schema"] == "jcheng.benchmark.admission.v1"
+    assert payload["offline_suite"]["status"] == "draft"
+    assert payload["offline_suite"]["level"] == "L3"
+    assert payload["offline_suite"]["data_source"] == "mock"
+    assert payload["site_trials"]["status"] == "unverified"
+    missing = set(payload["site_trials"]["missing"])
+    assert {
+        "signed_protocol",
+        "signed_thresholds",
+        "effective_time",
+        "raw_trials_dataset",
+        "executor_identity",
+        "report_reference",
+        "owner_signoff",
+        "independent_qa_signoff",
+    } <= missing
+    actual = hashlib.sha256(SUITE.read_bytes()).hexdigest()
+    assert payload["suite_sha256"] == f"sha256:{actual}"
+    spec = load_suite(SUITE)
+    assert spec.level == "L3"
+    assert spec.data_source == "mock"

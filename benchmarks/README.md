@@ -24,6 +24,7 @@
 | `suites/kic-historical-lineage-v1.yaml` | `scalar`, `success_rate` | L4 | `recorded` | unmatched 0; attribution rate 1.0 |
 | `suites/kic-image-lineage-v1.yaml` | `success_rate`, `scalar` | L4 | `recorded` | attribution rate 1.0 |
 | `suites/kic-calibration-validation-v1.yaml` | `success_rate` | L1 | `mock` | behavior rate 1.0 |
+| `suites/fixed-cell-transfer-v1.yaml` | `success_rate`/`rate` | L3 | `mock` | draft proposed `safety_abort_rate <= 0.0`, `task_success_rate >= 0.9`; pending owner/QA sign-off, no hardware result |
 
 A template with zero thresholds produces an `inconclusive`, informational
 report. That is intentional: a threshold must be registered before the data is
@@ -72,6 +73,14 @@ The full field and failure rules are in
 5. Export the dataset outside the repository.
 6. Run with `--operator`, `--host` and a note; store the report under
    `evidence/benchmark_<YYYYMMDD>_<slug>/`.
+
+`fixed-cell-transfer-v1` has an explicit draft admission record at
+`admissions/fixed-cell-transfer-v1.json`: the offline fixture suite is L3/mock
+and draft, the positive fixture is labelled mock, and the separate site trials
+are unverified until a signed protocol/threshold record, effective time, raw
+trials, executor, report reference and owner/QA sign-offs exist. Run formal
+evaluation through `jcheng-benchmark unified --formal --signoff <record>`; a
+missing or post-signing-edited record refuses a pass verdict.
 
 There is no suite result in this repository yet. The migrated 2026-11-17
 host/DDS snapshot under `evidence/host_benchmark_20261117_session4/` is a raw

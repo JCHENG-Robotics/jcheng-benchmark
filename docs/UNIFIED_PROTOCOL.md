@@ -150,3 +150,64 @@ PYTHONPATH=src python3 -m jcheng_benchmark unified \
   human review, not by a schema rule; the report records the identities so a
   reviewer can check.
 - No hardware run is present; hardware fields are accepted but unexercised.
+
+
+## 9. Formal site-trial evaluation gate
+
+An offline fixture result and a formal site-trial result are different claims.
+The v2 runner records `evidence_class` and `formal_eligible` in every report;
+a `mock` or non-L5 suite always has `formal_eligible: false`, and its report
+limitations state that a mock `pass` is never hardware, formal or site
+acceptance.
+
+Formal evaluation is requested explicitly:
+
+```bash
+PYTHONPATH=src python3 -m jcheng_benchmark unified \
+  --spec <L5 hardware suite.yaml> \
+  --data <raw trials.jsonl> \
+  --repository-sha <sha> --backend hardware --seed 0 \
+  --formal --signoff <formal-signoff.json> \
+  --json report.json --markdown report.md
+```
+
+The sign-off record is separate from the suite (`jcheng.benchmark.formal-signoff.v1`):
+
+```json
+{
+  "schema": "jcheng.benchmark.formal-signoff.v1",
+  "suite": "fixed-cell-transfer-v1",
+  "status": "signed",
+  "suite_sha256": "sha256:<suite file hash>",
+  "thresholds": [
+    {"metric": "safety_abort_rate", "aggregate": "rate", "op": "<=", "value": 0.0, "tier": "safety"},
+    {"metric": "task_success_rate", "aggregate": "rate", "op": ">=", "value": 0.9, "tier": "performance"}
+  ],
+  "thresholds_sha256": "sha256:<canonical threshold hash>",
+  "protocol": {"path": "...", "sha256": "sha256:..."},
+  "effective_time": "2026-12-17T00:00:00Z",
+  "trials": {"dataset_path": "...", "sha256": "sha256:...", "trial_count": 10},
+  "executor": {"identity": "...", "role": "..."},
+  "report": {"path": "...", "sha256": "sha256:..."},
+  "signoffs": [
+    {"role": "owner", "name": "...", "signed_at": "2026-12-17T00:00:00Z"},
+    {"role": "independent_qa", "name": "...", "signed_at": "2026-12-17T00:00:00Z"}
+  ]
+}
+```
+
+The gate refuses a pass verdict (forces `result: inconclusive` with
+`formal_gate.status: refused` and violation codes) when:
+
+- the suite is not L5/hardware, or the sign-off record/status is missing;
+- the signed protocol, owner or independent-QA sign-off is missing;
+- the effective time, executor identity/role, raw trials dataset or report
+  reference is missing;
+- the suite or its thresholds changed after signing (`threshold_changed_after_signing`,
+  `suite_changed_after_signing`) or a signed digest does not match;
+- only a summary is supplied instead of raw per-trial rows;
+- the evaluated dataset is not the signed raw trials dataset.
+
+No signed sign-off record is committed in this repository. The fixed-cell
+transfer suite remains a draft offline suite; see
+`benchmarks/admissions/fixed-cell-transfer-v1.json`.

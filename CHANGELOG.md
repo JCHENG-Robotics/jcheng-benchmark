@@ -6,6 +6,18 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-19 (formal evaluation gate).** Added an explicit signed-admission
+  gate (`jcheng.benchmark.formal-signoff.v1`) to the v2 runner and the
+  `unified --formal --signoff` CLI. A missing sign-off record or QA role,
+  missing protocol/effective time/raw trials/executor/report reference,
+  post-signing threshold or suite change, and summary-only datasets refuse a
+  pass verdict (`formal_gate.status: refused`, result `inconclusive`). Reports
+  now record `evidence_class` and `formal_eligible`; the fixed-cell positive
+  fixture is explicitly labelled `mock`. Added
+  `benchmarks/admissions/fixed-cell-transfer-v1.json` separating the draft
+  L3/mock offline suite from unverified site trials and listing missing signed
+  references. Suite: **101 tests pass** (93 harness + 8 probe; +8 new tests).
+
 - **2026-12-17 (E03 draft).** Added `fixed-cell-transfer-v1`, a draft L3/mock
   suite for the fixed-cell single-part transfer scenario, with offline positive
   and negative fixtures covering seated success, edge-only, slipped after

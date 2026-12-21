@@ -354,6 +354,28 @@ def _result(thresholds: Sequence[Mapping[str, Any]], suite: SuiteV2) -> tuple[st
     return "pass", "all safety, contract and performance thresholds passed"
 
 
+def _evidence_limitations(
+    suite: SuiteV2, formal_gate: Mapping[str, Any] | None = None
+) -> list[str]:
+    eligible = suite.level == "L5" and suite.data_source == "hardware"
+    if not eligible:
+        return [
+            f"Evidence class is {suite.data_source} ({suite.level}): this result is not a hardware or formal site-trial result.",
+            "A mock/offline 'pass' is a fixture or classification check only; it must be reported as mock and never as hardware, formal or site acceptance.",
+        ]
+    if formal_gate is None:
+        return [
+            "Hardware (L5) evidence is formal-eligible, but no signed formal admission was evaluated; this run is not an accepted formal site-trial result."
+        ]
+    if formal_gate.get("status") != "accepted":
+        violations = ", ".join(formal_gate.get("violations") or [])
+        return [
+            "Hardware (L5) evidence is formal-eligible, but the formal admission gate refused it "
+            f"({violations}); this run is not an accepted formal site-trial result."
+        ]
+    return []
+
+
 def _hash_payload(payload: Mapping[str, Any]) -> str:
     blob = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
     return "sha256:" + hashlib.sha256(blob).hexdigest()
@@ -369,14 +391,36 @@ def run_unified(
     benchmark_version: str = __version__,
     artifact_paths: Sequence[str] = (),
     notes: Sequence[str] = (),
+    formal: bool = False,
+    signoff_path: str | Path | None = None,
 ) -> dict[str, Any]:
-    """Run a v2 suite over a JSONL dataset and return a run-manifest report."""
+    """Run a v2 suite over a JSONL dataset and return a run-manifest report.
+
+    With ``formal=True`` the run is additionally gated by a separate signed
+    admission record. A missing sign-off, missing raw trials, missing report
+    reference or post-signing threshold change refuses a pass verdict and
+    forces the result to ``inconclusive``.
+    """
 
     suite = load_suite(suite_path)
     samples = read_samples(data_path)
     metrics = compute_metrics(samples, suite)
     thresholds = evaluate_thresholds(metrics, suite)
     result, reason = _result(thresholds, suite)
+    evidence_class = suite.data_source
+    formal_eligible = suite.level == "L5" and suite.data_source == "hardware"
+    formal_gate: dict[str, Any] | None = None
+    if formal:
+        from .formal import evaluate_formal_gate
+
+        formal_gate = evaluate_formal_gate(
+            suite=suite,
+            data_path=data_path,
+            signoff_path=signoff_path,
+        )
+        if formal_gate["status"] == "refused":
+            result = "inconclusive"
+            reason = "formal evaluation refused: " + ", ".join(formal_gate["violations"])
     dataset_sha = hashlib.sha256(Path(data_path).read_bytes()).hexdigest()
     configuration_hash = _hash_payload(
         {"suite_sha256": suite.sha256, "backend_type": backend_type, "random_seed": random_seed}
@@ -407,6 +451,9 @@ def run_unified(
             "sha256": suite.sha256,
             "path": suite.path,
         },
+        "evidence_class": evidence_class,
+        "formal_eligible": formal_eligible,
+        "formal_gate": formal_gate,
         "metric_results": metrics,
         "threshold_results": thresholds,
         "failure_cases": _failure_cases(samples),
@@ -417,7 +464,7 @@ def run_unified(
             "hostname": platform.node(),
         },
         "artifact_paths": list(artifact_paths),
-        "limitations": list(suite.limitations),
+        "limitations": list(suite.limitations) + _evidence_limitations(suite, formal_gate),
         "notes": list(notes),
         "result": result,
         "result_reason": reason,
@@ -444,12 +491,22 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         "> DDS domain or motion path is used.",
         "",
         f"- suite: `{suite['id']}` ({suite['level']}, {suite['data_source']})",
+        f"- evidence class: `{report['evidence_class']}`",
         f"- result: **{report['result']}** — {report['result_reason']}",
         f"- repository SHA: `{report['repository_sha']}`",
         f"- dataset fingerprint: `{report['dataset_fingerprint']}`",
         f"- configuration hash: `{report['configuration_hash']}`",
         f"- backend: `{report['backend_type']}`, seed `{report['random_seed']}`",
         f"- benchmark version: `{report['benchmark_version']}`",
+        "",
+    ]
+    if report.get("formal_gate"):
+        gate = report["formal_gate"]
+        lines.append(
+            f"- formal gate: **{gate['status']}**"
+            + (f" — {', '.join(gate.get('violations') or [])}" if gate.get("violations") else "")
+        )
+    lines += [
         "",
         "## Metrics",
         "",
