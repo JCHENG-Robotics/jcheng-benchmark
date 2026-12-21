@@ -15,7 +15,7 @@
 
 ## Draft suite through 2026-12-17
 
-`fixed-cell-transfer-v1` ([#30](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/30), 2026-12-17) is a draft L3/mock suite for SCEN-01 fixed-cell single-part transfer and seating. Its offline fixtures cover a positive `formal_mock.jsonl` (9/10 trials → 0.9) and negative classes: edge-only mislabel, slipped-after-release mislabel, duplicate trial, missing side view, historical mix, pre-sign threshold edit and safety abort. Tests assert the proposed safety bound `safety_abort_rate <= 0.0` and performance bound `task_success_rate >= 0.9`, and that the negative classes stay separable. This is offline classification/counting only: no motion executes, no hardware is contacted and no independent seat witness is evaluated. The bounds are proposed defaults frozen by the owner and independent QA before a formal batch (E09); no formal threshold or hardware result applies. Local suite on 2026-12-17: **93 tests pass** (85 harness + 8 probe).
+`fixed-cell-transfer-v1` ([#30](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/30), 2026-12-17) is a draft L3/mock suite for SCEN-01 fixed-cell single-part transfer and seating. Its offline fixtures cover a positive `formal_mock.jsonl` (9/10 trials → 0.9) and negative classes: edge-only mislabel, slipped-after-release mislabel, duplicate trial, missing side view, historical mix, pre-sign threshold edit and safety abort. Tests assert the proposed safety bound `safety_abort_rate <= 0.0` and performance bound `task_success_rate >= 0.9`, and that the negative classes stay separable. This is offline classification/counting only: no motion executes, no hardware is contacted and no independent seat witness is evaluated. The positive `formal_mock.jsonl` result is labelled `evidence_class: mock` and `formal_eligible: false`; it is a fixture check, not hardware acceptance. The bounds are proposed defaults frozen by the owner and independent QA before a formal batch (E09); no formal threshold or hardware result applies. [`benchmarks/admissions/fixed-cell-transfer-v1.json`](benchmarks/admissions/fixed-cell-transfer-v1.json) separates the draft L3/mock offline suite from unverified site trials and lists the missing signed protocol, signed thresholds, effective time, raw trials, executor, report reference and owner/QA sign-offs. `jcheng-benchmark unified --formal --signoff <record>` refuses a pass verdict (forces `inconclusive`) when any of those references is missing, when thresholds changed after signing, or when only a summary exists. Local suite on 2026-12-19: **101 tests pass** (93 harness + 8 probe).
 
 ## Suite results through 2026-12-10
 
@@ -54,8 +54,9 @@ The [2026-12-06 report](evidence/benchmark_20261206_sgc_e2e_r2/report.md) record
 |---|---|---|---|---|
 | Repository structure and boundary | `bash scripts/check_repo_gate.sh` | L0 | pass (local, 2026-11-26) | `scripts/check_repo_gate.sh` |
 | Shipped suite validation | `jcheng-benchmark validate --spec benchmarks/suites/*.yaml` | L0 | pass | `benchmarks/suites/` |
-| Unit and CLI tests | `python3 -m pytest -q` | L1 | pass (93 tests: 85 harness + 8 probe, 2026-12-17) | `tests/`; `tools/live/tests/` |
-| Fixed-cell transfer draft suite | `python3 -m pytest -q tests/test_fixed_cell_transfer_fixture.py` | L1 (offline mock) | pass (4 tests, 2026-12-17): bounds declared; positive fixture 9/10; negative classes separable | `tests/test_fixed_cell_transfer_fixture.py`; `tests/fixtures/fixed_cell_transfer/` |
+| Unit and CLI tests | `python3 -m pytest -q` | L1 | pass (101 tests: 93 harness + 8 probe, 2026-12-19) | `tests/`; `tools/live/tests/` |
+| Fixed-cell transfer draft suite | `python3 -m pytest -q tests/test_fixed_cell_transfer_fixture.py` | L1 (offline mock) | pass (5 tests, 2026-12-19): bounds declared; positive fixture 9/10 labelled mock; negative classes separable; admission is draft/unverified | `tests/test_fixed_cell_transfer_fixture.py`; `tests/fixtures/fixed_cell_transfer/`; `benchmarks/admissions/fixed-cell-transfer-v1.json` |
+| Formal evaluation refusal gate | `python3 -m pytest -q tests/test_formal_evaluation.py` | L1 (offline) | pass (7 tests, 2026-12-19): signed record accepted; missing sign-off/QA, post-signing threshold edit, summary-only dataset and missing report reference refused; mock suite not formal eligible | `tests/test_formal_evaluation.py`; `src/jcheng_benchmark/formal.py`; `docs/UNIFIED_PROTOCOL.md` |
 | Declared suites validate | `jcheng-benchmark validate --spec benchmarks/suites/*.yaml` | L0 | pass (`m2-action-error-v2`, `jcr-mmr-002-action-error-v1`) | `benchmarks/suites/` |
 | Physical-unit guard | `python3 -m pytest -q tests/test_runner.py` | L1 | pass — `rad`/`m` without `source_unit` rejected; mismatch rejected; reports echo it; legacy m2 is `legacy_mixed` and refused at run | `src/jcheng_benchmark/model.py`; `src/jcheng_benchmark/runner.py`; `tests/test_runner.py` |
 | Synthetic self-test | `jcheng-benchmark run --spec tests/fixtures/synthetic/suite.yaml ...` | L2 | pass (synthetic data only) | `tests/fixtures/synthetic/`; gate output |
@@ -76,6 +77,7 @@ The [2026-12-06 report](evidence/benchmark_20261206_sgc_e2e_r2/report.md) record
 | The quarantined live probe has no publisher, device, container-restart or motion path, and `src/` never references it | L0 | `tests/test_live_probe_boundary.py` |
 | A host/DDS snapshot was measured read-only on 2026-11-17 | L5 (read-only snapshot, not a suite) | `evidence/host_benchmark_20261117_session4/`; migrated, not re-run here |
 | The fixed-cell transfer draft suite declares its L3/mock bounds and separates the positive 9/10 fixture from the seven negative failure classes | L1 (offline mock fixtures only) | `tests/test_fixed_cell_transfer_fixture.py`; `tests/fixtures/fixed_cell_transfer/`; `benchmarks/suites/fixed-cell-transfer-v1.yaml` |
+| A formal evaluation refuses a pass verdict without signed protocol/thresholds, effective time, raw trials, executor, report reference and owner/QA sign-off; thresholds changed after signing and summary-only records are refused | L1 (offline gate) | `tests/test_formal_evaluation.py`; `src/jcheng_benchmark/formal.py`; `benchmarks/admissions/fixed-cell-transfer-v1.json` |
 
 ## 3. Not verified
 
@@ -90,7 +92,7 @@ The [2026-12-06 report](evidence/benchmark_20261206_sgc_e2e_r2/report.md) record
 | Report-schema compatibility with another repository | Repo-local v1 only | A future consumer may need a promoted contract |
 | Long-run or large-dataset behaviour | Only small synthetic fixtures were run | Memory and runtime at production scale are unknown |
 | CI Python 3.12 target | The workflow targets 3.12 only (2026-11-28); the local 2026-11-30 run used the same interpreter, but CI itself was not re-observed here | A 3.10-only consumer is no longer covered by CI |
-| Fixed-cell transfer formal result | The suite is a draft over mock fixtures; formal thresholds and the trial denominator require owner/QA sign-off (E09), and no hardware or independent seat witness is evaluated | No task-success, edge-only, slip or safety-abort rate on real trials |
+| Fixed-cell transfer formal result | The suite is a draft L3/mock suite over fixtures; site trials are unverified and formal thresholds require owner/QA sign-off (E09); the formal gate refuses a pass verdict while the signed references are missing; no hardware or independent seat witness is evaluated | No task-success, edge-only, slip or safety-abort rate on real trials |
 
 ## 4. Limitations
 
@@ -108,8 +110,11 @@ The [2026-12-06 report](evidence/benchmark_20261206_sgc_e2e_r2/report.md) record
 - The migrated 2026-11-17 snapshot has no suite, threshold or dataset hash; it
   cannot be promoted to a `benchmark-report` v1 claim and is not a suite pass.
 - The fixed-cell transfer draft suite is a classification/counting fixture set,
-  not hardware evidence. Its 9/10 positive fixture result is a fixture-check
-  expectation, not an evaluated trial result.
+  not hardware evidence. Its 9/10 positive fixture result is a mock fixture-check
+  expectation, not an evaluated trial result. The harness has no signed formal
+  admission record in the repository; formal evaluation refuses a pass verdict
+  until an external signed record pins the protocol, thresholds, effective time,
+  raw trials, executor, report reference and owner/QA sign-offs.
 
 ## 5. Sign-off
 

@@ -1,0 +1,26 @@
+{
+  "schema": "jcheng.benchmark.admission.v1",
+  "suite": "fixed-cell-transfer-v1",
+  "suite_sha256": "sha256:37b38f60bdf0da91b0296f6708aeb81c76ad0d9ad9c3432d3b8b25c46547a439",
+  "offline_suite": {
+    "level": "L3",
+    "data_source": "mock",
+    "status": "draft",
+    "note": "Offline classification/counting fixtures only. The positive formal_mock.jsonl fixture (9/10) is explicitly mock and is not a hardware, formal or site-trial result."
+  },
+  "site_trials": {
+    "status": "unverified",
+    "missing": [
+      "signed_protocol",
+      "signed_thresholds",
+      "thresholds_sha256",
+      "effective_time",
+      "raw_trials_dataset",
+      "executor_identity",
+      "report_reference",
+      "owner_signoff",
+      "independent_qa_signoff"
+    ],
+    "note": "No site trial or hardware run is recorded in this repository. No signed protocol/threshold admission record exists; thresholds are proposed defaults pending owner/QA sign-off (E09). Formal evaluation refuses a pass verdict while these references are missing."
+  }
+}

@@ -4,6 +4,12 @@
 # negative physical-verdict classes. No motion is executed and no hardware is
 # contacted. Formal hardware thresholds and the trial denominator are frozen by
 # the owner and independent QA before the formal batch (E09).
+#
+# Status: DRAFT offline suite (L3/mock). Site trials are unverified: there is no
+# signed protocol, signed threshold set, effective time, raw trial dataset,
+# executor, report reference or reviewer sign-off. See
+# benchmarks/admissions/fixed-cell-transfer-v1.json. Formal evaluation refuses a
+# pass verdict while any of those references is missing.
 schema_version: 2
 suite: fixed-cell-transfer-v1
 title: Fixed-cell single-part transfer and seating
@@ -66,6 +72,8 @@ thresholds:
     tier: performance
 limitations:
   - "Draft suite over offline mock fixtures: this is a classification and counting check, not hardware evidence."
+  - "The positive formal_mock.jsonl fixture (9/10) is explicitly mock; a mock pass is never a hardware, formal or site-trial result."
+  - "Site trials are separate and unverified: no signed protocol/thresholds, effective time, raw trial dataset, executor identity, report reference or owner/independent-QA sign-off is present (see benchmarks/admissions/fixed-cell-transfer-v1.json)."
   - "The performance bound 0.9 is the proposed N=10, min_success=9 default; owner and independent QA must sign the formal protocol before the formal batch."
   - "Physical verdicts come from the declared independent reference; algorithm output and gateway acceptance are separate fields."
   - "Edge-only, slipped-after-release, duplicate trial, missing side view, historical mix, pre-sign threshold edit and safety abort are separate failure classes and never enter the success numerator."

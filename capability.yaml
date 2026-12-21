@@ -60,6 +60,10 @@ safety:
   - A report is not an acceptance report and does not replace the source
     repository's ACCEPTANCE.md.
   - A benchmark pass is not a safety certification.
+  - Mock and offline fixtures are labelled mock; a formal site-trial pass
+    requires a separate signed admission record (protocol, thresholds hash,
+    effective time, raw trials, executor, report reference, owner/QA sign-off).
+    Formal evaluation refuses a pass verdict while any reference is missing.
 
 verification:
   repo_gate: >-
@@ -71,5 +75,6 @@ verification:
   not_verified:
     - no recorded dataset is committed, so no accuracy or latency claim exists
     - no suite has been run against hardware data
+    - no signed formal admission record exists; formal evaluation refuses a pass verdict
     - the quarantined probe produces snapshots, not datasets; it is not an acquisition adapter
     - the migrated 2026-11-17 snapshot has not been re-run in this repository

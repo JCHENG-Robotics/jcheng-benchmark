@@ -37,6 +37,14 @@ motion is executed, no hardware is contacted and no independent seat witness is
 evaluated. The declared `safety_abort_rate <= 0.0` and `task_success_rate >= 0.9`
 bounds are proposed defaults to be frozen by the owner and independent QA
 before a formal batch (E09); no formal threshold or hardware result applies.
+The positive fixture run is explicitly labelled `evidence_class: mock` and
+`formal_eligible: false`. [`benchmarks/admissions/fixed-cell-transfer-v1.json`](benchmarks/admissions/fixed-cell-transfer-v1.json)
+keeps the offline suite `draft` and the separate site trials `unverified`, with
+the missing signed protocol/thresholds, effective time, raw trials, executor,
+report reference and owner/QA sign-off listed. Formal evaluation
+(`unified --formal --signoff ...`) refuses a pass verdict while those references
+are missing, when thresholds changed after signing, or when only a summary
+exists.
 
 ## Benchmarked suites (2026-12-08, synced 2026-12-10)
 
@@ -214,8 +222,9 @@ means "the declared gate passed for the declared data source"; it does not mean
 | Claim | Status | Evidence |
 |---|---|---|
 | Suite, sample and threshold validation rejects malformed input | Partially verified (synthetic) | `tests/test_runner.py`, `tests/test_cli.py` |
-| Current suite (harness + quarantined probe tests) | 93 tests pass (85 harness + 8 probe; L0/L1, 2026-12-17) | `tests/`; `tools/live/tests/`; gate |
-| Fixed-cell transfer draft suite | Draft, offline/mock fixtures only (2026-12-17): positive fixture 9/10 and negative classes separable; no hardware or formal threshold | `benchmarks/suites/fixed-cell-transfer-v1.yaml`; `tests/fixtures/fixed_cell_transfer/`; `tests/test_fixed_cell_transfer_fixture.py` |
+| Current suite (harness + quarantined probe tests) | 101 tests pass (93 harness + 8 probe; L0/L1, 2026-12-19) | `tests/`; `tools/live/tests/`; gate |
+| Fixed-cell transfer draft suite | Draft, offline/mock fixtures only (2026-12-17): positive fixture 9/10 labelled mock and negative classes separable; site trials unverified; no hardware or formal threshold | `benchmarks/suites/fixed-cell-transfer-v1.yaml`; `tests/fixtures/fixed_cell_transfer/`; `tests/test_fixed_cell_transfer_fixture.py`; `benchmarks/admissions/fixed-cell-transfer-v1.json` |
+| Formal evaluation refusal gate | Pass (7 tests, 2026-12-19): missing sign-off/QA, post-signing threshold edit, summary-only or missing report references refused; mock suite not eligible | `tests/test_formal_evaluation.py`; `src/jcheng_benchmark/formal.py` |
 | Position, scalar and success metrics compute the declared aggregates | Partially verified (synthetic) | `tests/test_stats.py`, `tests/test_runner.py` |
 | A report records level, data source, operator, host and both SHA-256 hashes | Partially verified (synthetic) | `tests/test_reports.py`, synthetic self-test in the gate |
 | A recorded-data replay suite has been run | Verified in scope: SGC e2e (4 samples, 1 trial), KIC lineage (586 drops, 94 frames), skill-replay agreement (8 samples, 3 trials, inconclusive) | `evidence/`; `benchmarks/suites/` |

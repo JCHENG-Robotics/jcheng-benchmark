@@ -149,6 +149,13 @@ thresholds:
 one of `<=`, `<`, `>=`, `>` and `value` must be a finite number. Thresholds are
 evaluated exactly as written; there is no tolerance or rounding.
 
+A formal site-trial claim additionally requires a separate signed admission
+record that pins the protocol, thresholds hash, effective time, raw trials,
+executor, report reference and owner/independent-QA sign-offs; see
+[`UNIFIED_PROTOCOL.md`](UNIFIED_PROTOCOL.md) section 9. Without it, formal
+evaluation refuses a pass verdict instead of treating a summary or mock fixture
+as a formal result.
+
 ## 5. Dataset format
 
 The dataset is JSON Lines: one JSON object per line, blank lines ignored.
