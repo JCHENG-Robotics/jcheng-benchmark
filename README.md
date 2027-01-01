@@ -262,6 +262,5 @@ than `hardware`.
 
 ## License
 
-**Pending.** This repository has no `LICENSE` file; the third-party and
-copyright review is open. See [LICENSE-REVIEW.md](LICENSE-REVIEW.md). The
-runtime dependency is PyYAML (MIT); tests use pytest (MIT).
+MIT; see [LICENSE](LICENSE). The runtime dependency is PyYAML (MIT);
+tests use pytest (MIT). See [LICENSE-REVIEW.md](LICENSE-REVIEW.md).

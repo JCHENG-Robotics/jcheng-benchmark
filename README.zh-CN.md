@@ -174,4 +174,4 @@ bash scripts/check_repo_gate.sh
 
 ## 许可
 
-**待定。** 本仓库没有 `LICENSE` 文件；第三方与版权审查尚未关闭。详见 [LICENSE-REVIEW.md](LICENSE-REVIEW.md)。运行时依赖为 PyYAML（MIT），测试依赖为 pytest（MIT）。
+MIT，见 [LICENSE](LICENSE)。运行时依赖为 PyYAML（MIT），测试依赖为 pytest（MIT），详见 [LICENSE-REVIEW.md](LICENSE-REVIEW.md)。
