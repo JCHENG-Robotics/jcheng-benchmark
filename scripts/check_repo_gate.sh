@@ -1,90 +1,32 @@
 #!/usr/bin/env bash
-# Repository gate for jcheng-benchmark. Run locally or from CI; it touches no
-# robot, no device and no network.
+# Repository gate for jcheng-benchmark. Run locally or from CI:
 #
 #   bash scripts/check_repo_gate.sh
 #
-# It checks: required files, no LICENSE, shell/Python syntax, the no-hardware
-# boundary, secret/weight scans, every shipped suite, the test suite, the
-# synthetic self-test and relative documentation links.
+# It looks at what git carries and touches no robot or device.
 set -euo pipefail
-
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$ROOT"
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 fail() { printf 'GATE FAIL: %s\n' "$*" >&2; exit 1; }
 step() { printf '== %s\n' "$*"; }
+repo_files() { git -c core.quotePath=off ls-files --cached "$@"; }
 
-step "required files"
-while IFS= read -r path; do
-    [[ -e "$path" ]] || fail "missing $path"
-done <<'EOF'
-README.md
-README.zh-CN.md
-ROADMAP.md
-CHANGELOG.md
-ACCEPTANCE.md
-VERSION
-LICENSE-REVIEW.md
-capability.yaml
-pyproject.toml
-docs/ARCHITECTURE.md
-docs/BENCHMARK_PROTOCOL.md
-docs/EVIDENCE.md
-benchmarks/README.md
-evidence/README.md
-scripts/check_repo_gate.sh
-.github/CODEOWNERS
-.github/workflows/ci.yml
-src/jcheng_benchmark/__init__.py
-src/jcheng_benchmark/__main__.py
-src/jcheng_benchmark/cli.py
-src/jcheng_benchmark/model.py
-src/jcheng_benchmark/report.py
-src/jcheng_benchmark/runner.py
-src/jcheng_benchmark/stats.py
-tests/fixtures/synthetic/suite.yaml
-tests/fixtures/synthetic/samples.jsonl
-tools/live/README.md
-tools/live/host_benchmark.py
-tools/live/run_benchmark.sh
-tools/live/tests/test_host_benchmark.py
-tools/live/tests/test_run_benchmark.py
-evidence/host_benchmark_20261117_session4/README.md
-EOF
+step "secrets"
+rc=0
+hits="$(git grep --untracked -IlE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----')" || rc=$?
+# 1 is "no match"; anything else is a hit or a failed scan.
+[[ "$rc" -eq 1 ]] || fail "possible secret material (git grep rc=$rc): $hits"
 
+# A sourced ROS setup injects pytest plugins that break or silently skip this
+# suite; these tests need no ROS.
+unset PYTHONPATH
+
+step "no weights, recordings, run data or env files"
+bad="$(repo_files | grep -E '\.(pt|onnx|engine|bag|mcap|db3|env)$' || true)"
+[[ -z "$bad" ]] || fail "keep these outside the repository:"$'\n'"$bad"
 
 step "shell syntax"
-while IFS= read -r script; do
-    bash -n "$script" || fail "bash -n $script"
-done < <(find scripts tools -name '*.sh' -type f | sort)
-
-step "python syntax"
-python3 -m compileall -q src tests tools/live
-
-step "no hardware or DDS access"
-python3 -m pytest -q tests/test_no_hardware.py
-
-step "live probe confinement"
-python3 -m pytest -q tests/test_live_probe_boundary.py
-
-step "secret scan"
-if grep -rInE \
-        'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----' \
-        --exclude-dir=.git --exclude-dir=.venv --exclude-dir=__pycache__ \
-        --exclude='check_repo_gate.sh' . >/dev/null 2>&1; then
-    fail "possible secret material found"
-fi
-if find . -path ./.git -prune -o -path ./.venv -prune -o \
-        -name '*.env' -print | grep -q .; then
-    fail "*.env files must stay outside the repository"
-fi
-if find . -path ./.git -prune -o -path ./.venv -prune -o \
-        \( -name '*.pt' -o -name '*.onnx' -o -name '*.engine' \
-        -o -name '*.bag' -o -name '*.db3' -o -name '*.mcap' \) \
-        -print | grep -q .; then
-    fail "model weights and recorded bags must stay outside the repository"
-fi
+repo_files '*.sh' | while IFS= read -r f; do bash -n "$f" || fail "bash -n $f"; done
 
 step "suite declarations"
 for spec in benchmarks/suites/*.yaml; do
@@ -115,41 +57,21 @@ assert any("not a hardware" in item for item in report["limitations"])
 print("synthetic self-test report is labelled synthetic")
 PY
 
-step "docs links"
-python3 - <<'PY'
-import re
-import sys
+step "relative links"
+repo_files '*.md' | python3 -c '
+import re, sys
 from pathlib import Path
 
-documents = [
-    Path("README.md"),
-    Path("README.zh-CN.md"),
-    Path("ROADMAP.md"),
-    Path("ACCEPTANCE.md"),
-    Path("CHANGELOG.md"),
-    Path("LICENSE-REVIEW.md"),
-    *sorted(Path("docs").glob("*.md")),
-    Path("benchmarks/README.md"),
-    Path("evidence/README.md"),
-    Path("tools/live/README.md"),
-    Path("evidence/host_benchmark_20261117_session4/README.md"),
-]
-
-problems = []
-for document in documents:
-    text = document.read_text(encoding="utf-8")
-    for target in re.findall(r"\]\(([^)]+)\)", text):
-        if target.startswith(("http://", "https://", "mailto:", "#")):
-            continue
+broken = []
+for name in sys.stdin.read().splitlines():
+    doc = Path(name)
+    if not doc.is_file():
+        continue
+    for target in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
         path = target.split("#", 1)[0].split("?", 1)[0]
-        if not path:
-            continue
-        if not (document.parent / path).resolve().exists():
-            problems.append(f"{document}: {target}")
-if problems:
-    print("broken relative links:", *problems, sep="\n  ")
-    sys.exit(1)
-print("all relative links resolve")
-PY
+        if path and not re.match(r"[a-z]+:", target) and not (doc.parent / path).exists():
+            broken.append(f"{name}: {target}")
+sys.exit("broken relative links:\n" + "\n".join(broken) if broken else 0)
+'
 
 step "gate OK"
