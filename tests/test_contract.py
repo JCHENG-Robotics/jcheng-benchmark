@@ -58,10 +58,10 @@ def test_capability_manifest_is_offline_and_read_only() -> None:
     assert manifest["runtime_roles"]
 
 
-def test_no_license_before_review() -> None:
-    assert not (ROOT / "LICENSE").exists()
+def test_license_is_present() -> None:
+    lic = ROOT / "LICENSE"
+    assert lic.exists() and "MIT License" in lic.read_text(encoding="utf-8")
     text = (ROOT / "LICENSE-REVIEW.md").read_text(encoding="utf-8")
-    assert "does **not** ship a `LICENSE`" in text
 
 
 def test_no_model_weights_or_recorded_bags() -> None:
