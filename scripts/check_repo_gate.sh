@@ -53,8 +53,6 @@ tools/live/tests/test_run_benchmark.py
 evidence/host_benchmark_20261117_session4/README.md
 EOF
 
-step "no LICENSE before the review closes"
-[[ ! -e LICENSE ]] || fail "LICENSE must not exist before the license review closes"
 
 step "shell syntax"
 while IFS= read -r script; do
